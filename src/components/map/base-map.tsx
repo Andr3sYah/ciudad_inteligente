@@ -5,6 +5,9 @@ import { useEffect } from "react";
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { medellinBounds, type TerritoryCollection } from "@/config/map";
 
+import type { TransportStop } from "@/config/transport";
+import { TransportLayer } from "./transport-layer";
+
 type Feature = TerritoryCollection["features"][number];
 const bounds: LatLngBoundsExpression = [
   [medellinBounds.south, medellinBounds.west],
@@ -19,10 +22,13 @@ function FocusTerritory({ selected }: { selected: Feature | undefined }) {
   return null;
 }
 
-export default function BaseMap({ data, selected, select }: {
+export default function BaseMap({ data, selected, select, stops, selectedStop, selectStop }: {
   data: TerritoryCollection;
   selected: Feature | undefined;
   select: (feature: Feature) => void;
+  stops: TransportStop[];
+  selectedStop: TransportStop | undefined;
+  selectStop: (stop: TransportStop) => void;
 }) {
   return (
     <MapContainer bounds={bounds} minZoom={10} scrollWheelZoom={false} className="h-full w-full">
@@ -45,6 +51,7 @@ export default function BaseMap({ data, selected, select }: {
         } }}
       />
       <FocusTerritory selected={selected} />
+      {stops.length > 0 && <TransportLayer stops={stops} selected={selectedStop} select={selectStop} />}
     </MapContainer>
   );
 }

@@ -5,6 +5,12 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
 
+import transportData from "../../../public/datos/transport-osm.json";
+import type { TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
+import { TransportControls } from "./transport-controls";
+
+const transport = transportData as TransportSnapshot;
+
 const BaseMap = dynamic(() => import("./base-map"), {
   ssr: false,
   loading: () => <p className="p-5 text-sm text-stone-700">Cargando mapa…</p>,
@@ -18,6 +24,10 @@ export default function Explorer() {
   const [data, setData] = useState<TerritoryCollection>(empty);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [query, setQuery] = useState("");
+  const [showTransport, setShowTransport] = useState(false);
+  const [transportMode, setTransportMode] = useState<TransportMode>("metro");
+  const [selectedStop, setSelectedStop] = useState<TransportStop>();
+  const stops = showTransport ? transport.stops.filter((stop) => stop.mode === transportMode) : [];
   const [projectionYear, setProjectionYear] = useState(() => Math.min(2030, Math.max(2018, new Date().getUTCFullYear())));
   const [kind, setKind] = useState<TerritoryKind>("comuna");
   const [selected, setSelected] = useState<TerritoryCollection["features"][number]>();
@@ -101,7 +111,7 @@ export default function Explorer() {
           <ul className="max-h-48 overflow-y-auto lg:max-h-64">
             {visible.features.map((feature) => (
               <li key={feature.properties.code}>
-                <button type="button" aria-pressed={current === feature} onClick={() => setSelected(feature)}
+                <button type="button" aria-pressed={current === feature} onClick={() => { setSelected(feature); setSelectedStop(undefined); }}
                   className="w-full rounded px-2 py-2 text-left text-sm hover:bg-stone-100 aria-pressed:bg-emerald-50">
                   {feature.properties.name}
                 </button>
@@ -109,9 +119,14 @@ export default function Explorer() {
             ))}
           </ul>
         )}
+        <TransportControls enabled={showTransport}
+          toggle={(enabled) => { setShowTransport(enabled); setSelectedStop(undefined); }}
+          mode={transportMode} chooseMode={(mode) => { setTransportMode(mode); setSelectedStop(undefined); }}
+          selected={selectedStop} select={setSelectedStop} snapshot={transport} />
       </section>
       <section aria-label="Mapa interactivo de Medellín" className="isolate h-[55vh] min-h-96 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:h-[66vh]">
-        <BaseMap data={visible} selected={current} select={setSelected} />
+        <BaseMap data={visible} selected={current} select={(feature) => { setSelected(feature); setSelectedStop(undefined); }}
+          stops={stops} selectedStop={selectedStop} selectStop={setSelectedStop} />
       </section>
     </div>
   );

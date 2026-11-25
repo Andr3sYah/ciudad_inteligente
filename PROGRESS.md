@@ -50,3 +50,7 @@ F6-00 añade /comparador. La pantalla usa la referencia oficial del contrato DAN
 ## Seguridad municipal
 
 F4-05 añadió /seguridad con las siete conductas del consolidado anual SISC–MEData, 2003–2023. Se verificaron 147 filas y se añadió un comando reproducible de descarga. Las comparaciones son conteos municipales entre años consecutivos. La ingesta territorial de seguridad y las tasas quedan pendientes en F4-01.
+
+## Transporte en el mapa
+
+F4-06 añadió una capa opcional de OpenStreetMap, con 47 puntos de referencia, filtro por modo y descarga bajo ODbL. Se verificaron la descarga de Overpass, la conciliación de duplicados cercanos y el uso del filtro en navegador. La capa municipal y el análisis de accesibilidad de F4-02 siguen pendientes.

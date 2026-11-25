@@ -1,0 +1,382 @@
+{
+  "sourceTimestamp": "2026-11-25T19:27:59Z",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "stops": [
+    {
+      "id": "way/363347844",
+      "name": "Acevedo",
+      "mode": "metro",
+      "lat": 6.2998997,
+      "lon": -75.5586463,
+      "osmUrl": "https://www.openstreetmap.org/way/363347844"
+    },
+    {
+      "id": "way/935657177",
+      "name": "Aguacatala",
+      "mode": "metro",
+      "lat": 6.1939974,
+      "lon": -75.5817818,
+      "osmUrl": "https://www.openstreetmap.org/way/935657177"
+    },
+    {
+      "id": "relation/12616700",
+      "name": "Alejandro Echavarría",
+      "mode": "tram",
+      "lat": 6.2354872,
+      "lon": -75.541747,
+      "osmUrl": "https://www.openstreetmap.org/relation/12616700"
+    },
+    {
+      "id": "way/935493290",
+      "name": "Alpujarra",
+      "mode": "metro",
+      "lat": 6.2429322,
+      "lon": -75.5714158,
+      "osmUrl": "https://www.openstreetmap.org/way/935493290"
+    },
+    {
+      "id": "way/931878208",
+      "name": "Andalucía",
+      "mode": "cable",
+      "lat": 6.2963297,
+      "lon": -75.5518709,
+      "osmUrl": "https://www.openstreetmap.org/way/931878208"
+    },
+    {
+      "id": "way/258915044",
+      "name": "Arví",
+      "mode": "cable",
+      "lat": 6.2813439,
+      "lon": -75.5030071,
+      "osmUrl": "https://www.openstreetmap.org/way/258915044"
+    },
+    {
+      "id": "way/935663461",
+      "name": "Ayurá",
+      "mode": "metro",
+      "lat": 6.1861552,
+      "lon": -75.5860557,
+      "osmUrl": "https://www.openstreetmap.org/way/935663461"
+    },
+    {
+      "id": "way/607681834",
+      "name": "Bello",
+      "mode": "metro",
+      "lat": 6.3300912,
+      "lon": -75.553637,
+      "osmUrl": "https://www.openstreetmap.org/way/607681834"
+    },
+    {
+      "id": "relation/12606520",
+      "name": "Bicentenario",
+      "mode": "tram",
+      "lat": 6.2439429,
+      "lon": -75.5587636,
+      "osmUrl": "https://www.openstreetmap.org/relation/12606520"
+    },
+    {
+      "id": "relation/12616591",
+      "name": "Buenos Aires",
+      "mode": "tram",
+      "lat": 6.2413979,
+      "lon": -75.5538893,
+      "osmUrl": "https://www.openstreetmap.org/relation/12616591"
+    },
+    {
+      "id": "way/36836715",
+      "name": "Caribe",
+      "mode": "metro",
+      "lat": 6.2783177,
+      "lon": -75.5694061,
+      "osmUrl": "https://www.openstreetmap.org/way/36836715"
+    },
+    {
+      "id": "way/932492025",
+      "name": "Cisneros",
+      "mode": "metro",
+      "lat": 6.2490305,
+      "lon": -75.575114,
+      "osmUrl": "https://www.openstreetmap.org/way/932492025"
+    },
+    {
+      "id": "way/607398838",
+      "name": "El Pinal",
+      "mode": "cable",
+      "lat": 6.2452913,
+      "lon": -75.54455,
+      "osmUrl": "https://www.openstreetmap.org/way/607398838"
+    },
+    {
+      "id": "way/44685163",
+      "name": "Envigado",
+      "mode": "metro",
+      "lat": 6.1747012,
+      "lon": -75.5970571,
+      "osmUrl": "https://www.openstreetmap.org/way/44685163"
+    },
+    {
+      "id": "way/335384477",
+      "name": "Estación de Metro de la Estrella",
+      "mode": "metro",
+      "lat": 6.1527772,
+      "lon": -75.626334,
+      "osmUrl": "https://www.openstreetmap.org/way/335384477"
+    },
+    {
+      "id": "way/918213503",
+      "name": "Estadio",
+      "mode": "metro",
+      "lat": 6.2533474,
+      "lon": -75.588234,
+      "osmUrl": "https://www.openstreetmap.org/way/918213503"
+    },
+    {
+      "id": "way/935493298",
+      "name": "Exposiciones",
+      "mode": "metro",
+      "lat": 6.2384159,
+      "lon": -75.5731664,
+      "osmUrl": "https://www.openstreetmap.org/way/935493298"
+    },
+    {
+      "id": "way/918213505",
+      "name": "Floresta",
+      "mode": "metro",
+      "lat": 6.2587007,
+      "lon": -75.5977415,
+      "osmUrl": "https://www.openstreetmap.org/way/918213505"
+    },
+    {
+      "id": "way/921531897",
+      "name": "Hospital",
+      "mode": "metro",
+      "lat": 6.2638788,
+      "lon": -75.5633677,
+      "osmUrl": "https://www.openstreetmap.org/way/921531897"
+    },
+    {
+      "id": "way/935493310",
+      "name": "Industriales",
+      "mode": "metro",
+      "lat": 6.2300373,
+      "lon": -75.575633,
+      "osmUrl": "https://www.openstreetmap.org/way/935493310"
+    },
+    {
+      "id": "node/13968486424",
+      "name": "Itagüí",
+      "mode": "metro",
+      "lat": 6.1630006,
+      "lon": -75.6065851,
+      "osmUrl": "https://www.openstreetmap.org/node/13968486424"
+    },
+    {
+      "id": "way/294736620",
+      "name": "La Aurora",
+      "mode": "cable",
+      "lat": 6.2810723,
+      "lon": -75.6139313,
+      "osmUrl": "https://www.openstreetmap.org/way/294736620"
+    },
+    {
+      "id": "way/607465792",
+      "name": "Las Torres",
+      "mode": "cable",
+      "lat": 6.2365979,
+      "lon": -75.5363569,
+      "osmUrl": "https://www.openstreetmap.org/way/607465792"
+    },
+    {
+      "id": "relation/12616592",
+      "name": "Loyola",
+      "mode": "tram",
+      "lat": 6.2390213,
+      "lon": -75.5451785,
+      "osmUrl": "https://www.openstreetmap.org/relation/12616592"
+    },
+    {
+      "id": "way/607683610",
+      "name": "Madera",
+      "mode": "metro",
+      "lat": 6.3158649,
+      "lon": -75.5553036,
+      "osmUrl": "https://www.openstreetmap.org/way/607683610"
+    },
+    {
+      "id": "relation/12616593",
+      "name": "Miraflores",
+      "mode": "tram",
+      "lat": 6.2413825,
+      "lon": -75.5490133,
+      "osmUrl": "https://www.openstreetmap.org/relation/12616593"
+    },
+    {
+      "id": "way/607398836",
+      "name": "Miraflores",
+      "mode": "cable",
+      "lat": 6.2418786,
+      "lon": -75.5492131,
+      "osmUrl": "https://www.openstreetmap.org/way/607398836"
+    },
+    {
+      "id": "node/8621185731",
+      "name": "Niquía",
+      "mode": "metro",
+      "lat": 6.3378541,
+      "lon": -75.5442646,
+      "osmUrl": "https://www.openstreetmap.org/node/8621185731"
+    },
+    {
+      "id": "way/607398813",
+      "name": "Oriente",
+      "mode": "cable",
+      "lat": 6.2332873,
+      "lon": -75.5400843,
+      "osmUrl": "https://www.openstreetmap.org/way/607398813"
+    },
+    {
+      "id": "way/933933012",
+      "name": "Oriente",
+      "mode": "tram",
+      "lat": 6.2332831,
+      "lon": -75.5403312,
+      "osmUrl": "https://www.openstreetmap.org/way/933933012"
+    },
+    {
+      "id": "relation/12606519",
+      "name": "Pabellón del agua EPM",
+      "mode": "tram",
+      "lat": 6.2455828,
+      "lon": -75.561999,
+      "osmUrl": "https://www.openstreetmap.org/relation/12606519"
+    },
+    {
+      "id": "way/934504294",
+      "name": "Parque Berrío",
+      "mode": "metro",
+      "lat": 6.2505018,
+      "lon": -75.5682091,
+      "osmUrl": "https://www.openstreetmap.org/way/934504294"
+    },
+    {
+      "id": "way/935503247",
+      "name": "Poblado",
+      "mode": "metro",
+      "lat": 6.21198,
+      "lon": -75.5781233,
+      "osmUrl": "https://www.openstreetmap.org/way/935503247"
+    },
+    {
+      "id": "way/218897376",
+      "name": "Popular",
+      "mode": "cable",
+      "lat": 6.2951574,
+      "lon": -75.5481011,
+      "osmUrl": "https://www.openstreetmap.org/way/218897376"
+    },
+    {
+      "id": "way/934500124",
+      "name": "Prado",
+      "mode": "metro",
+      "lat": 6.2568439,
+      "lon": -75.5661631,
+      "osmUrl": "https://www.openstreetmap.org/way/934500124"
+    },
+    {
+      "id": "way/935674584",
+      "name": "Sabaneta",
+      "mode": "metro",
+      "lat": 6.1577384,
+      "lon": -75.6161378,
+      "osmUrl": "https://www.openstreetmap.org/way/935674584"
+    },
+    {
+      "id": "node/4100629928",
+      "name": "San Antonio",
+      "mode": "tram",
+      "lat": 6.247035,
+      "lon": -75.5691478,
+      "osmUrl": "https://www.openstreetmap.org/node/4100629928"
+    },
+    {
+      "id": "way/408040656",
+      "name": "San Antonio",
+      "mode": "metro",
+      "lat": 6.2471718,
+      "lon": -75.5696781,
+      "osmUrl": "https://www.openstreetmap.org/way/408040656"
+    },
+    {
+      "id": "way/150808561",
+      "name": "San Javier",
+      "mode": "metro",
+      "lat": 6.2568558,
+      "lon": -75.6138232,
+      "osmUrl": "https://www.openstreetmap.org/way/150808561"
+    },
+    {
+      "id": "relation/12601988",
+      "name": "San José",
+      "mode": "tram",
+      "lat": 6.247324,
+      "lon": -75.5653947,
+      "osmUrl": "https://www.openstreetmap.org/relation/12601988"
+    },
+    {
+      "id": "way/932453764",
+      "name": "Santa Lucía",
+      "mode": "metro",
+      "lat": 6.2580823,
+      "lon": -75.6037452,
+      "osmUrl": "https://www.openstreetmap.org/way/932453764"
+    },
+    {
+      "id": "way/218897378",
+      "name": "Santo Domingo",
+      "mode": "cable",
+      "lat": 6.2929588,
+      "lon": -75.5418148,
+      "osmUrl": "https://www.openstreetmap.org/way/218897378"
+    },
+    {
+      "id": "way/929621147",
+      "name": "Suramericana",
+      "mode": "metro",
+      "lat": 6.2529704,
+      "lon": -75.5829294,
+      "osmUrl": "https://www.openstreetmap.org/way/929621147"
+    },
+    {
+      "id": "way/607398837",
+      "name": "Trece de Noviembre",
+      "mode": "cable",
+      "lat": 6.2476638,
+      "lon": -75.5413737,
+      "osmUrl": "https://www.openstreetmap.org/way/607398837"
+    },
+    {
+      "id": "way/504572294",
+      "name": "Tricentenario",
+      "mode": "metro",
+      "lat": 6.2903115,
+      "lon": -75.564714,
+      "osmUrl": "https://www.openstreetmap.org/way/504572294"
+    },
+    {
+      "id": "way/921531398",
+      "name": "Universidad",
+      "mode": "metro",
+      "lat": 6.2694069,
+      "lon": -75.5658031,
+      "osmUrl": "https://www.openstreetmap.org/way/921531398"
+    },
+    {
+      "id": "way/607466637",
+      "name": "Villa Sierra",
+      "mode": "cable",
+      "lat": 6.2348721,
+      "lon": -75.5287089,
+      "osmUrl": "https://www.openstreetmap.org/way/607466637"
+    }
+  ]
+}

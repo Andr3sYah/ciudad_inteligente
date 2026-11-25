@@ -66,3 +66,23 @@ test("ofrece las proyecciones oficiales aunque no haya conexión a Neon", async 
   await detail.getByLabel("Año de proyección").selectOption("2018");
   await expect(detail).toContainText("136.986 habitantes proyectados");
 });
+
+test("activa las paradas de transporte y filtra modos", async ({ page }) => {
+  await page.goto("/mapa");
+  const transport = page.getByRole("region", { name: "Transporte", exact: true });
+  const map = page.getByRole("region", { name: "Mapa interactivo de Medellín" });
+  const toggle = transport.getByLabel("Mostrar transporte en el mapa");
+  await expect(map.locator(".transport-stop")).toHaveCount(0);
+  await toggle.check();
+  await expect(transport.getByRole("button", { name: "Parque Berrío", exact: true })).toBeVisible();
+  await expect(map.locator(".transport-stop").first()).toBeVisible();
+  await transport.getByRole("button", { name: "Parque Berrío", exact: true }).click();
+  await expect(transport.getByRole("link", { name: "Parque Berrío en OpenStreetMap" })).toBeVisible();
+  await expect(transport.getByRole("link", { name: "Descargar datos" })).toHaveAttribute("href", "/datos/transport-osm.json");
+  expect((await page.request.get("/datos/transport-osm.json")).ok()).toBe(true);
+  await transport.getByLabel("Tipo de transporte").selectOption("tram");
+  await expect(transport.getByRole("button", { name: "San José", exact: true })).toBeVisible();
+  await expect(transport.getByRole("button", { name: "Parque Berrío", exact: true })).toHaveCount(0);
+  await toggle.uncheck();
+  await expect(map.locator(".transport-stop")).toHaveCount(0);
+});
