@@ -38,6 +38,7 @@ test("muestra el mapa base y el estado vacío en móvil", async ({ page }) => {
 test("filtra por nombre y selecciona la ficha desde el polígono y el teclado", async ({ page }) => {
   await page.route("/api/territories", (route) => route.fulfill({ json: example }));
   await page.goto("/mapa");
+  await page.getByRole("button", { name: "Barrio", exact: true }).click();
   await page.getByLabel("Buscar territorio").fill("Belen");
   await expect(page.getByRole("status")).toHaveText("1 territorio");
   await page.locator(".leaflet-overlay-pane path").click();
@@ -50,4 +51,18 @@ test("filtra por nombre y selecciona la ficha desde el polígono y el teclado", 
   await page.getByRole("button", { name: "Barrio", exact: true }).click();
   await page.getByRole("button", { name: "Belén de prueba" }).press("Enter");
   await expect(detail).toBeVisible();
+});
+
+test("ofrece las proyecciones oficiales aunque no haya conexión a Neon", async ({ page, request }) => {
+  const response = await request.get("/api/territories");
+  expect(response.ok()).toBe(true);
+  const { features } = await response.json() as TerritoryCollection;
+  expect(features).toHaveLength(21);
+  await page.goto("/mapa");
+  await page.getByRole("button", { name: "Popular", exact: true }).click();
+  const detail = page.getByRole("region", { name: "Ficha territorial" });
+  await detail.getByLabel("Año de proyección").selectOption("2026");
+  await expect(detail).toContainText("157.097 habitantes proyectados");
+  await detail.getByLabel("Año de proyección").selectOption("2018");
+  await expect(detail).toContainText("136.986 habitantes proyectados");
 });

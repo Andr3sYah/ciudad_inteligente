@@ -59,3 +59,5 @@ Una ejecución simultánea recibe HTTP 409. La fuente indisponible devuelve 502 
 ## Consultar la bitácora
 
 Con DATABASE_URL_INGEST configurada y las migraciones aplicadas, ejecuta npm run geo:history para consultar las últimas 30 ejecuciones. El comando usa una transacción de solo lectura. El mapa y las fichas se consultan sin cuenta.
+
+La referencia poblacional del mapa se puede regenerar con npm run geo:population. El comando lee dos servicios públicos y actualiza el GeoJSON versionado. Consulta [la fuente, atribución y licencia](docs/DATA_SOURCES.md#referencia-poblacional-de-comunas-y-corregimientos).

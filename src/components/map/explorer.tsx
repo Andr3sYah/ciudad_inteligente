@@ -1,5 +1,6 @@
 "use client";
 
+import { formatColombianNumber } from "@/config/project";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
@@ -17,7 +18,8 @@ export default function Explorer() {
   const [data, setData] = useState<TerritoryCollection>(empty);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<TerritoryKind>("barrio");
+  const [projectionYear, setProjectionYear] = useState(() => Math.min(2030, Math.max(2018, new Date().getUTCFullYear())));
+  const [kind, setKind] = useState<TerritoryKind>("comuna");
   const [selected, setSelected] = useState<TerritoryCollection["features"][number]>();
   useEffect(() => {
     const controller = new AbortController();
@@ -64,7 +66,7 @@ export default function Explorer() {
           {status === "loading" ? "Buscando cartografía…" :
             status === "unavailable" ? "La cartografía territorial no está disponible en este momento." :
             data.features.length === 0 ? "Todavía no hay límites territoriales publicados." :
-            visible.features.length === 0 ? "No hay territorios que coincidan con la búsqueda." :
+            visible.features.length === 0 ? (query.trim() ? "No hay territorios que coincidan con la búsqueda." : "No hay límites publicados para este tipo de territorio.") :
             visible.features.length === 1 ? "1 territorio" : new Intl.NumberFormat("es-CO").format(visible.features.length) + " territorios"}
         </p>
         {current && (
@@ -73,6 +75,21 @@ export default function Explorer() {
             <p className="mt-1">{territoryKinds[current.properties.kind]} · {current.properties.code}</p>
             {current.properties.updatedAt && (
               <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(current.properties.updatedAt))}</p>
+            )}
+            {current.properties.projections && (
+              <div className="mt-3 border-t border-emerald-200 pt-3">
+                <label className="flex flex-wrap items-center gap-2 font-medium">
+                  Año de proyección
+                  <select className="rounded border border-emerald-300 bg-white px-2 py-1" value={projectionYear}
+                    onChange={(event) => setProjectionYear(Number(event.target.value))}>
+                    {current.properties.projections.map((_, index) => 2018 + index).map((year) => (
+                      <option value={year} key={year}>{year}</option>
+                    ))}
+                  </select>
+                </label>
+                <p className="mt-2"><strong>{formatColombianNumber(current.properties.projections[projectionYear - 2018])}</strong> habitantes proyectados</p>
+                <p className="mt-1 text-xs text-stone-600">Serie DANE–Medellín con base en el contrato de 2020. Límites simplificados para el mapa.</p>
+              </div>
             )}
             <p className="mt-2 flex flex-wrap gap-x-3">
               <a className="underline" href={current.properties.sourceUrl}>{current.properties.sourceName}</a>

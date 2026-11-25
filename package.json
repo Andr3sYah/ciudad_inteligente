@@ -15,7 +15,8 @@
     "test:e2e": "playwright test",
     "geo:import": "tsx scripts/import-geomedellin.ts",
     "check:deployment": "tsx scripts/check-deployment.ts",
-    "geo:history": "tsx scripts/geo-sync-history.ts"
+    "geo:history": "tsx scripts/geo-sync-history.ts",
+    "geo:population": "tsx scripts/import-population-reference.ts"
   },
   "dependencies": {
     "leaflet": "1.9.4",

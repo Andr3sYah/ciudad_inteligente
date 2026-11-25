@@ -1,13 +1,20 @@
 import { Pool, type PoolClient } from "pg";
+import population from "@/data/population-reference.json";
 import { medellinBounds, type TerritoryCollection } from "@/config/map";
 
 type TerritoryFeature = TerritoryCollection["features"][number];
 type BoundaryRow = Omit<TerritoryFeature["properties"], "updatedAt"> & Pick<TerritoryFeature, "geometry"> & { updatedAt: Date | null };
 let pool: Pool | undefined;
+const populationReference = population as TerritoryCollection;
+const featureKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
+
+function territoryResponse(data: TerritoryCollection, maxAge = 60) {
+  return Response.json(data, { headers: { "Cache-Control": "public, max-age=" + maxAge + ", s-maxage=" + maxAge } });
+}
 
 export async function GET() {
-  const connection = process.env.DATABASE_URL;
-  if (!connection) return Response.json({ error: "cartografia_no_disponible" }, { status: 503 });
+  const connection = process.env.DATABASE_URL?.trim();
+  if (!connection) return territoryResponse(populationReference);
 
   pool ??= new Pool({
     connectionString: connection,
@@ -34,16 +41,20 @@ export async function GET() {
       [west, south, east, north],
     );
     await client.query("COMMIT");
+    const features = new Map(populationReference.features.map((feature) => [featureKey(feature), feature]));
+    for (const { geometry, updatedAt, ...properties } of rows) {
+      const key = properties.kind + ":" + properties.code;
+      if (features.has(key)) continue;
+      features.set(key, { type: "Feature", geometry, properties: { ...properties, updatedAt: updatedAt?.toISOString() ?? null } });
+    }
     const result: TerritoryCollection = {
       type: "FeatureCollection",
-      features: rows.map(({ geometry, updatedAt, ...properties }) => ({
-        type: "Feature", geometry, properties: { ...properties, updatedAt: updatedAt?.toISOString() ?? null },
-      })),
+      features: [...features.values()],
     };
-    return Response.json(result, { headers: { "Cache-Control": "public, max-age=60, s-maxage=300" } });
+    return territoryResponse(result);
   } catch {
     discard = true;
-    return Response.json({ error: "cartografia_no_disponible" }, { status: 503 });
+    return territoryResponse(populationReference, 15);
   } finally {
     client?.release(discard);
   }

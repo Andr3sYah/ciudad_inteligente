@@ -36,3 +36,9 @@ Vercel queda en espera hasta revisar las variables y aprobar el despliegue. Se d
 ## Consulta pública sin cuentas
 
 Se retiraron el panel y la API administrativa. La bitácora sigue en PostGIS y se consulta localmente con npm run geo:history. AUTH_SECRET dejó de ser una variable de la aplicación. SYNC_SECRET protege el endpoint de sincronización programable cuando se configure. La consulta pública de zonas no requiere credenciales.
+
+## Referencia de población y trabajo previo al despliegue
+
+F4-00 incorporó el producto vectorial DANE–Medellín de 2020 para 16 comunas y 5 corregimientos, bajo CC BY-SA 4.0. El mapa puede funcionar con esta referencia sin Neon y muestra una proyección anual con fuente y metodología. Se validaron 21 polígonos en PostGIS local y las cifras de Popular para dos años en el navegador. Los límites de barrios y veredas siguen pendientes de licencia.
+
+El .env corresponde a producción. Las pruebas se hacen en entornos aislados. La revisión de variables y los cambios en Vercel se concentran cerca del cierre del proyecto, previa autorización de despliegue.

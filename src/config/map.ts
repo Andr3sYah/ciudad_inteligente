@@ -1,5 +1,8 @@
 import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
 
+export const populationMetadata = "https://www.medellin.gov.co/giscatalogacion/srv/api/records/ec0cb4a3-5774-4eb3-8cd4-d0b4ec1c6682";
+export const sourceLicense = "https://creativecommons.org/licenses/by-sa/4.0/";
+
 export const medellinBounds = { west: -75.74, south: 6.12, east: -75.45, north: 6.41 };
 export const territoryKinds = {
   barrio: "Barrio",
@@ -16,6 +19,7 @@ export interface MapTerritory {
   sourceUrl: string;
   licenseUrl: string;
   updatedAt: string | null;
+  projections?: number[];
 }
 
 export type TerritoryCollection = FeatureCollection<Polygon | MultiPolygon, MapTerritory>;

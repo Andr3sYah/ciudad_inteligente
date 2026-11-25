@@ -46,3 +46,11 @@ El ítem oficial [DISTRITO_MEDELLIN_CATASTRO](https://portalidem.metropol.gov.co
 ## Fichas adicionales de límites
 
 Se ubicó el recurso [Barrios y Veredas de GeoMedellín](https://www.medellin.gov.co/geomedellin/datosAbiertos/234) y la [entrada del catálogo que describe ambas capas](https://www.medellin.gov.co/giscatalogacion/srv/resources/persons/sergio.jaramillo%40medellin.gov.co). El catálogo indexado describe los límites administrativos, pero su consulta directa respondió 400 y el recurso de detalle no entregó la ficha de licencia. El [MapServer de límites administrativos](https://www.medellin.gov.co/servidormapas/rest/services/mapas_nacionales/VC_Limite_Politico_Admtivo/MapServer) ofrece una referencia adicional. Todavía no se verificó un permiso específico de reutilización que cubra las geometrías importadas.
+
+## Referencia poblacional de comunas y corregimientos
+
+El [metadato oficial](https://www.medellin.gov.co/giscatalogacion/srv/api/records/ec0cb4a3-5774-4eb3-8cd4-d0b4ec1c6682) documenta 21 geometrías, el contrato DANE–Medellín de 2020 y la [licencia CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). La [capa REST](https://www.medellin.gov.co/servidormapas/rest/services/mapas_nacionales/VC_Distribucion_Poblacional/MapServer/1) entregó 21 entidades y campos total_2018 a total_2030. Se conciliaron los nombres con los códigos municipales de CartografiaBase 10. El archivo src/data/population-reference.json adapta el producto de referencia mediante reducción de atributos, simplificación del contorno a 0,00004 grados en EPSG:4326 y adición de códigos. Los datos adaptados se comparten bajo CC BY-SA 4.0.
+
+Crédito: Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato proporcionado por Departamento Administrativo de Planeación - Subdirección de Prospectiva, Información y Evaluación Estratégica. Proyecciones alfanuméricas DANE, base Censo 2018.
+
+Es una serie de referencia del contrato de 2020. La Alcaldía también publica [proyecciones actualizadas en 2025](https://www.medellin.gov.co/es/centro-documental/proyecciones-poblacion-viviendas-y-hogares/). No se mezclan revisiones ni se extrapolan valores a barrios o veredas. Esta licencia cubre el producto poblacional vectorial y deja pendiente la verificación de las geometrías del otro servicio.

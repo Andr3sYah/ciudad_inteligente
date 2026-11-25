@@ -10,5 +10,6 @@ export default defineConfig({
     command: "npm run start -- --hostname 127.0.0.1 --port 3190",
     url: baseURL,
     timeout: 60_000,
+    env: { DATABASE_URL: " " },
   },
 });

@@ -5,7 +5,7 @@ export const geomedellinUrl =
 
 const position = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
 const polygon = z.array(z.array(position).min(4)).min(1);
-const geometry = z.discriminatedUnion("type", [
+export const territoryGeometry = z.discriminatedUnion("type", [
   z.object({ type: z.literal("Polygon"), coordinates: polygon }),
   z.object({ type: z.literal("MultiPolygon"), coordinates: z.array(polygon).min(1) }),
 ]);
@@ -22,7 +22,7 @@ const collection = z.object({
   features: z.array(z.object({
     type: z.literal("Feature"),
     properties: attributes,
-    geometry: geometry.nullable(),
+    geometry: territoryGeometry.nullable(),
   })).min(1),
 });
 
@@ -34,7 +34,7 @@ export interface Territory {
   parent_kind: Kind | null;
   parent_code: string | null;
   source_updated_at: string | null;
-  geometry: z.infer<typeof geometry>;
+  geometry: z.infer<typeof territoryGeometry>;
 }
 
 export function reconcileTerritories(parentPayload: unknown, childPayload: unknown) {
