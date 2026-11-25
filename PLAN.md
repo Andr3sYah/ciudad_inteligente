@@ -58,7 +58,8 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 | F6-02 | Comparador, históricos y perfiles | F3-01, F6-01 | PENDIENTE | Playwright valida dos o más barrios, perfiles estudiante, trabajador, familia, adulto mayor, emprendedor y personalizado. Mostrar contribuciones y faltantes. |
 | F7-01 | Evaluación de NLP local y resúmenes con fuentes | F5-01 o F5-02 con muestra válida | PENDIENTE | Comparar reglas con Transformers.js en muestra etiquetada en español; medir precisión, memoria y latencia antes de activar. |
 | F8-00 | Convocatoria autenticada y bitácora de ingesta territorial | F2-02 | COMPLETADO | Probar invocación, carrera, idempotencia y registro de errores. Solo guarda borradores. |
-| F8-01 | Programador externo, panel admin y observabilidad | F8-00 | PENDIENTE | Probar autorización, carreras, reintentos, recuperación, secretos redactados y revisión de cuotas. Activar tareas por fuente validada. |
+| F8-01 | Panel privado de observabilidad de GeoMedellín | F8-00 | COMPLETADO | Consultar historial reciente con autorización independiente y sin caché. |
+| F8-02 | Programador externo y activación de tareas | F8-00 | PENDIENTE | Configurar frecuencia, política de reintentos y seguimiento de cuotas en el entorno aprobado. |
 | F9-01 | Accesibilidad, seguridad, carga, regresión y despliegue | F3–F8 para capacidades incluidas | PENDIENTE | CI verde, prueba de humo en entorno de despliegue, manual de operación y verificación del plan gratuito. |
 
 ## Metodología y control de entrega

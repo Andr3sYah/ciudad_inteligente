@@ -55,3 +55,7 @@ El mapa base está en /mapa. La búsqueda y las fichas usan únicamente territor
 La opción npm run geo:import -- --stage registra la ejecución tras aplicar las migraciones. Un programador externo puede invocar POST /api/sync/geomedellin con Authorization: Bearer <SYNC_SECRET> cuando se habilite el entorno. Las credenciales se configuran exclusivamente en el servidor. La ruta usa DATABASE_URL_INGEST y no requiere cuerpo.
 
 Una ejecución simultánea recibe HTTP 409. La fuente indisponible devuelve 502 y una falla de escritura devuelve 503. La bitácora privada conserva el origen de la ejecución, el resultado y los conteos. El bloqueo se libera al cerrar la transacción. El programador externo queda pendiente hasta confirmar el entorno de producción.
+
+## Consultar la bitácora
+
+Después de aplicar las migraciones, inicia la aplicación y abre /admin. El panel muestra las 30 ejecuciones más recientes. La clave introducida se valida en servidor con AUTH_SECRET y el panel limpia el campo al enviar. Usa un secreto aleatorio y distinto de SYNC_SECRET. La conexión de lectura de bitácora usa el rol de ingesta en una transacción de solo lectura.

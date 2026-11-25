@@ -26,3 +26,9 @@ Vercel queda en espera hasta revisar las variables y aprobar el despliegue. Se d
 - F8-00 completada. El CLI y el endpoint autenticado comparten un ejecutor que prepara borradores y registra conteos y resultados. La migración 002 crea la bitácora privada.
 - Se verificaron la migración repetida, la autorización, la carrera, dos descargas reales (322 registros y luego cero cambios) y la recuperación de fallos de origen y escritura en PostGIS aislado.
 - F8-01 conserva el programador externo y el panel administrativo. No se activaron tareas de producción. Vercel sigue en espera y F2-03 mantiene pendiente la licencia de los límites vectoriales.
+
+## Panel de observabilidad
+
+- F8-01 completada. El panel /admin muestra las 30 ejecuciones recientes con resultado y conteos. La API usa AUTH_SECRET para acceso de solo lectura, con caché desactivada. SYNC_SECRET sigue reservado para iniciar sincronizaciones.
+- En la prueba HTTP con PostGIS aislado se comprobó el rechazo sin clave y la lectura autorizada de cuatro ejecuciones. Pasaron ESLint, TypeScript, 10 pruebas unitarias, 4 pruebas de navegador y build.
+- F8-02 queda pendiente del entorno adecuado para programar la tarea. Vercel sigue en espera.
