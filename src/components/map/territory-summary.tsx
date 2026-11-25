@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { amenityKinds, type AmenityKind, type AmenitySnapshot } from "@/config/amenities";
 import { territoryKinds, populationStartYear } from "@/config/map";
 import { formatColombianNumber } from "@/config/project";
 import { transportModes, type TransportMode, type TransportSnapshot } from "@/config/transport";
 import { buildTerritoryFacts, type TerritoryFeature } from "@/services/territory-facts";
 
+const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
 
 export function TerritorySummary({ feature, year, onYearChange, transport }: {
@@ -15,7 +18,19 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   transport: TransportSnapshot;
 }) {
   const { properties } = feature;
-  const facts = buildTerritoryFacts(feature, year, transport);
+  const [amenities, setAmenities] = useState<AmenitySnapshot | null>();
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/datos/amenities-osm.json", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("No se pudieron cargar los servicios");
+        return response.json() as Promise<AmenitySnapshot>;
+      })
+      .then(setAmenities)
+      .catch(() => { if (!controller.signal.aborted) setAmenities(null); });
+    return () => controller.abort();
+  }, []);
+  const facts = buildTerritoryFacts(feature, year, transport, amenities ?? undefined);
   const population = facts.population;
   const previous = population?.previousYear;
   const change = population && previous ? population.projected - previous.projected : undefined;
@@ -67,6 +82,36 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
           dentro del límite del mapa, con corte {facts.transport.source.timestamp.slice(0, 10)}.
         </p>
       </div>
+
+      <section aria-label="Servicios y espacios de la zona" className="mt-3 border-t border-emerald-200 pt-3">
+        <h3 className="font-semibold">Servicios y espacios de la zona</h3>
+        {facts.amenities ? (
+          <>
+            {amenityCategories.map((category) => {
+              const points = facts.amenities?.byKind[category] ?? [];
+              return (
+                <details key={category} className="mt-1 rounded border border-emerald-200 bg-white px-2 py-1.5">
+                  <summary className="cursor-pointer font-medium">{amenityKinds[category].label} · {formatColombianNumber(points.length)}</summary>
+                  {points.length ? (
+                    <ul className="mt-1 max-h-36 overflow-y-auto text-xs">
+                      {points.map((point) => <li className="py-1" key={point.id}><a className="underline" href={point.osmUrl}>{point.name}</a></li>)}
+                    </ul>
+                  ) : <p className="mt-1 text-xs text-stone-600">La capa consultada no registra puntos de esta categoría.</p>}
+                </details>
+              );
+            })}
+            <p className="mt-2 text-xs text-stone-600">
+              Lugares con nombre dentro del límite mostrado.{" "}
+              <a className="underline" href={facts.amenities.source.url}>Servicios en OpenStreetMap</a>{" "}
+              · corte {facts.amenities.source.timestamp.slice(0, 10)} ·{" "}
+              <a className="underline" href={facts.amenities.source.license}>ODbL</a>{" "}
+              · <a className="underline" href="/datos/amenities-osm.json" download>Descargar datos de servicios</a>.
+            </p>
+          </>
+        ) : <p role="status" className="mt-1 text-xs text-stone-600">
+          {amenities === null ? "La capa de servicios no está disponible." : "Cargando capa de servicios…"}
+        </p>}
+      </section>
 
       <p className="mt-3 border-t border-emerald-200 pt-3 text-xs text-stone-700">
         La serie disponible de seguridad abarca toda la ciudad.{" "}

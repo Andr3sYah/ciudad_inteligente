@@ -54,6 +54,7 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 | F4-01 | Hurto, homicidio, otras categorías SISC y población | F2-03 | PENDIENTE | Confirmar contratos y licencias por recurso. Publicar agregados mensuales/anuales al nivel confirmado; probar denominadores y privacidad. |
 | F4-06 | Capa de estaciones y paradas de OpenStreetMap | F3-00 | COMPLETADO | Validar la descarga, mostrar modos y procedencia, y comprobar el filtro y el foco del mapa. |
 | F4-07 | Proximidad a paradas en línea recta | F4-06 | COMPLETADO | Elegir un punto, ordenar tres paradas del modo activo y comprobar las unidades y el cambio de filtro. |
+| F4-08 | Bibliotecas y parques de OpenStreetMap | F6-03 | COMPLETADO | Validar descarga, nombrar y agrupar puntos por zona y conservar la fuente y su licencia. |
 | F4-02 | Transporte y servicios municipales; ampliar con Overpass cuando responda | F2-03 | PENDIENTE | Validar estaciones, atributos y subtipos, prueba espacial en bordes y distinguir proximidad de rutas. |
 | F4-03 | Ambiente, riesgos, zonas verdes, ruido y temperatura según fuente | F2-03 | PENDIENTE | Verificar capa, vigencia y licencia por amenaza. Mostrar mediciones por estación y alcance real; pruebas de faltantes. |
 | F5-01 | GDELT, metadatos de noticias, eventos y clasificación por tema | F2-03 | PENDIENTE | Habilitar tras respuesta válida y muestra local. Probar canonicalización, duplicados, categorías y topónimos ambiguos. |

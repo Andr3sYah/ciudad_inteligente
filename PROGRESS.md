@@ -62,3 +62,7 @@ F4-07 añadió una consulta local de las tres paradas más cercanas del modo sel
 ## Resumen verificable de la zona
 
 F6-03 añadió a la ficha la variación de la proyección poblacional y el conteo por modo de puntos OSM dentro del límite mostrado. La ficha enlaza la serie de seguridad municipal como cobertura independiente. El conjunto de entrada queda estructurado por zona, año y fuente. La vista funciona sin credenciales de IA. Se comprobaron ceros, datos faltantes y exclusión de puntos limítrofes con Vitest, y población, variación, paradas y enlaces en el navegador.
+
+## Bibliotecas y parques por zona
+
+F4-08 añadió 474 referencias con nombre de OpenStreetMap. La ficha agrupa bibliotecas y parques en secciones con nombres, enlaces, fecha de fuente y descarga ODbL. Se verificaron duplicados, bordes, descarga y cifras de Popular en el navegador. Los hospitales quedan pendientes de cotejo oficial debido a etiquetas problemáticas en la muestra OSM.

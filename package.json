@@ -18,7 +18,8 @@
     "geo:history": "tsx scripts/geo-sync-history.ts",
     "geo:population": "tsx scripts/import-population-reference.ts",
     "data:security": "tsx scripts/import-medata-security.ts",
-    "geo:transport": "tsx scripts/import-osm-transport.ts"
+    "geo:transport": "tsx scripts/import-osm-transport.ts",
+    "geo:amenities": "tsx scripts/import-osm-amenities.ts"
   },
   "dependencies": {
     "@turf/boolean-point-in-polygon": "7.4.0",

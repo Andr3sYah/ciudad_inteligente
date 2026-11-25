@@ -1,0 +1,3798 @@
+{
+  "sourceTimestamp": "2026-11-24T21:17:26Z",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "points": [
+    {
+      "id": "way/430618551",
+      "name": "12 De Octubre",
+      "kind": "park",
+      "lat": 6.3010887,
+      "lon": -75.5790496,
+      "osmUrl": "https://www.openstreetmap.org/way/430618551"
+    },
+    {
+      "id": "node/13753569726",
+      "name": "Acopio de basuras",
+      "kind": "park",
+      "lat": 6.2791217,
+      "lon": -75.5389148,
+      "osmUrl": "https://www.openstreetmap.org/node/13753569726"
+    },
+    {
+      "id": "node/14162888337",
+      "name": "Acopio de Basuras",
+      "kind": "park",
+      "lat": 6.2695393,
+      "lon": -75.5377176,
+      "osmUrl": "https://www.openstreetmap.org/node/14162888337"
+    },
+    {
+      "id": "way/398749457",
+      "name": "aeropuerto #1",
+      "kind": "park",
+      "lat": 6.2106319,
+      "lon": -75.5775946,
+      "osmUrl": "https://www.openstreetmap.org/way/398749457"
+    },
+    {
+      "id": "node/13648857401",
+      "name": "ARBORIZACION",
+      "kind": "park",
+      "lat": 6.2198931,
+      "lon": -75.5647633,
+      "osmUrl": "https://www.openstreetmap.org/node/13648857401"
+    },
+    {
+      "id": "way/440889922",
+      "name": "Área de protección de la quebrada La Batea",
+      "kind": "park",
+      "lat": 6.2894146,
+      "lon": -75.5887073,
+      "osmUrl": "https://www.openstreetmap.org/way/440889922"
+    },
+    {
+      "id": "way/314771436",
+      "name": "Arenero Playa Tiki",
+      "kind": "park",
+      "lat": 6.2326175,
+      "lon": -75.5882989,
+      "osmUrl": "https://www.openstreetmap.org/way/314771436"
+    },
+    {
+      "id": "node/6507545771",
+      "name": "ASONAN Asociación de Naranjeros del Aburrá Norte",
+      "kind": "park",
+      "lat": 6.3425729,
+      "lon": -75.4966338,
+      "osmUrl": "https://www.openstreetmap.org/node/6507545771"
+    },
+    {
+      "id": "way/787827124",
+      "name": "Avenida Carrera 83A",
+      "kind": "park",
+      "lat": 6.2640237,
+      "lon": -75.6008201,
+      "osmUrl": "https://www.openstreetmap.org/way/787827124"
+    },
+    {
+      "id": "node/13078923275",
+      "name": "Belén",
+      "kind": "park",
+      "lat": 6.2325357,
+      "lon": -75.596677,
+      "osmUrl": "https://www.openstreetmap.org/node/13078923275"
+    },
+    {
+      "id": "node/13477164396",
+      "name": "Biblioteca Belalcázar",
+      "kind": "library",
+      "lat": 6.2975228,
+      "lon": -75.5655362,
+      "osmUrl": "https://www.openstreetmap.org/node/13477164396"
+    },
+    {
+      "id": "node/12353178034",
+      "name": "Biblioteca Bernardo Arango Macías",
+      "kind": "library",
+      "lat": 6.156015,
+      "lon": -75.6437941,
+      "osmUrl": "https://www.openstreetmap.org/node/12353178034"
+    },
+    {
+      "id": "way/300073715",
+      "name": "Biblioteca Binco",
+      "kind": "library",
+      "lat": 6.2790851,
+      "lon": -75.593352,
+      "osmUrl": "https://www.openstreetmap.org/way/300073715"
+    },
+    {
+      "id": "way/329773559",
+      "name": "Biblioteca Central UPB",
+      "kind": "library",
+      "lat": 6.2424017,
+      "lon": -75.5903527,
+      "osmUrl": "https://www.openstreetmap.org/way/329773559"
+    },
+    {
+      "id": "way/668754658",
+      "name": "Biblioteca Comfama de pedregal",
+      "kind": "library",
+      "lat": 6.3012688,
+      "lon": -75.5763343,
+      "osmUrl": "https://www.openstreetmap.org/way/668754658"
+    },
+    {
+      "id": "way/151928447",
+      "name": "Biblioteca Comfenalco Centro Occidental",
+      "kind": "library",
+      "lat": 6.2534372,
+      "lon": -75.6247858,
+      "osmUrl": "https://www.openstreetmap.org/way/151928447"
+    },
+    {
+      "id": "way/1208170240",
+      "name": "Biblioteca complejo norte",
+      "kind": "library",
+      "lat": 6.303617,
+      "lon": -75.5671287,
+      "osmUrl": "https://www.openstreetmap.org/way/1208170240"
+    },
+    {
+      "id": "way/618562151",
+      "name": "Biblioteca comunale San Crisóbal",
+      "kind": "library",
+      "lat": 6.2779144,
+      "lon": -75.6368801,
+      "osmUrl": "https://www.openstreetmap.org/way/618562151"
+    },
+    {
+      "id": "way/544836149",
+      "name": "Biblioteca comunitaria Niquia",
+      "kind": "library",
+      "lat": 6.3433421,
+      "lon": -75.5497413,
+      "osmUrl": "https://www.openstreetmap.org/way/544836149"
+    },
+    {
+      "id": "way/300070860",
+      "name": "Biblioteca Comunitaria Santander",
+      "kind": "library",
+      "lat": 6.3072976,
+      "lon": -75.5733719,
+      "osmUrl": "https://www.openstreetmap.org/way/300070860"
+    },
+    {
+      "id": "node/10700644985",
+      "name": "Biblioteca de Ingeniería Mecánica",
+      "kind": "library",
+      "lat": 6.2630163,
+      "lon": -75.5742209,
+      "osmUrl": "https://www.openstreetmap.org/node/10700644985"
+    },
+    {
+      "id": "node/3421729379",
+      "name": "Biblioteca de Palmitas",
+      "kind": "library",
+      "lat": 6.3429063,
+      "lon": -75.6900431,
+      "osmUrl": "https://www.openstreetmap.org/node/3421729379"
+    },
+    {
+      "id": "way/136102989",
+      "name": "Biblioteca Diego Echavarría Misas",
+      "kind": "library",
+      "lat": 6.1724037,
+      "lon": -75.6115791,
+      "osmUrl": "https://www.openstreetmap.org/way/136102989"
+    },
+    {
+      "id": "relation/8590020",
+      "name": "Biblioteca Efe Gómez",
+      "kind": "library",
+      "lat": 6.2616845,
+      "lon": -75.5778337,
+      "osmUrl": "https://www.openstreetmap.org/relation/8590020"
+    },
+    {
+      "id": "way/300073716",
+      "name": "Biblioteca Efe Gómez",
+      "kind": "library",
+      "lat": 6.3088419,
+      "lon": -75.577272,
+      "osmUrl": "https://www.openstreetmap.org/way/300073716"
+    },
+    {
+      "id": "node/12057564969",
+      "name": "Biblioteca el faro",
+      "kind": "library",
+      "lat": 6.251297,
+      "lon": -75.5383582,
+      "osmUrl": "https://www.openstreetmap.org/node/12057564969"
+    },
+    {
+      "id": "way/32474558",
+      "name": "Biblioteca EPM",
+      "kind": "library",
+      "lat": 6.2464072,
+      "lon": -75.5731328,
+      "osmUrl": "https://www.openstreetmap.org/way/32474558"
+    },
+    {
+      "id": "node/1695153897",
+      "name": "Biblioteca Escolar I. E. José Horacio Betancur",
+      "kind": "library",
+      "lat": 6.2746932,
+      "lon": -75.6277226,
+      "osmUrl": "https://www.openstreetmap.org/node/1695153897"
+    },
+    {
+      "id": "way/135996562",
+      "name": "Biblioteca Familia La Esperanza",
+      "kind": "library",
+      "lat": 6.2934419,
+      "lon": -75.5760157,
+      "osmUrl": "https://www.openstreetmap.org/way/135996562"
+    },
+    {
+      "id": "way/961705619",
+      "name": "Biblioteca José Félix de Restrepo",
+      "kind": "library",
+      "lat": 6.1710556,
+      "lon": -75.5862389,
+      "osmUrl": "https://www.openstreetmap.org/way/961705619"
+    },
+    {
+      "id": "way/45514091",
+      "name": "Biblioteca Juan Zuleta Ferrer",
+      "kind": "library",
+      "lat": 6.2740559,
+      "lon": -75.5583077,
+      "osmUrl": "https://www.openstreetmap.org/way/45514091"
+    },
+    {
+      "id": "node/13471206497",
+      "name": "Biblioteca La Toscana",
+      "kind": "library",
+      "lat": 6.3042823,
+      "lon": -75.5581794,
+      "osmUrl": "https://www.openstreetmap.org/node/13471206497"
+    },
+    {
+      "id": "way/300071743",
+      "name": "Biblioteca Las Brisas",
+      "kind": "library",
+      "lat": 6.3113595,
+      "lon": -75.56489,
+      "osmUrl": "https://www.openstreetmap.org/way/300071743"
+    },
+    {
+      "id": "way/31021505",
+      "name": "Biblioteca Luis Echavarría Villegas",
+      "kind": "library",
+      "lat": 6.201121,
+      "lon": -75.5784328,
+      "osmUrl": "https://www.openstreetmap.org/way/31021505"
+    },
+    {
+      "id": "way/1467826088",
+      "name": "Biblioteca Marco Fidel Suárez",
+      "kind": "library",
+      "lat": 6.3363868,
+      "lon": -75.559973,
+      "osmUrl": "https://www.openstreetmap.org/way/1467826088"
+    },
+    {
+      "id": "node/2765119809",
+      "name": "Biblioteca Nadino",
+      "kind": "library",
+      "lat": 6.2341128,
+      "lon": -75.5273976,
+      "osmUrl": "https://www.openstreetmap.org/node/2765119809"
+    },
+    {
+      "id": "node/11215869279",
+      "name": "Biblioteca Popular Hierba Mala",
+      "kind": "library",
+      "lat": 6.2491197,
+      "lon": -75.5378855,
+      "osmUrl": "https://www.openstreetmap.org/node/11215869279"
+    },
+    {
+      "id": "way/300068401",
+      "name": "Biblioteca Popular Kennedy",
+      "kind": "library",
+      "lat": 6.2874757,
+      "lon": -75.5826641,
+      "osmUrl": "https://www.openstreetmap.org/way/300068401"
+    },
+    {
+      "id": "node/5546798321",
+      "name": "Biblioteca Popular Tejelo",
+      "kind": "library",
+      "lat": 6.3054305,
+      "lon": -75.5677709,
+      "osmUrl": "https://www.openstreetmap.org/node/5546798321"
+    },
+    {
+      "id": "way/533036883",
+      "name": "Biblioteca Pública",
+      "kind": "library",
+      "lat": 6.282175,
+      "lon": -75.5627841,
+      "osmUrl": "https://www.openstreetmap.org/way/533036883"
+    },
+    {
+      "id": "node/1328060069",
+      "name": "Biblioteca Pública Comfenalco Castilla",
+      "kind": "library",
+      "lat": 6.2898661,
+      "lon": -75.5702899,
+      "osmUrl": "https://www.openstreetmap.org/node/1328060069"
+    },
+    {
+      "id": "way/323906654",
+      "name": "Biblioteca Pública Comfenalco Niquía",
+      "kind": "library",
+      "lat": 6.3435919,
+      "lon": -75.5558967,
+      "osmUrl": "https://www.openstreetmap.org/way/323906654"
+    },
+    {
+      "id": "node/4444335752",
+      "name": "Biblioteca Pública José Félix de Restrepo",
+      "kind": "library",
+      "lat": 6.171147,
+      "lon": -75.5862927,
+      "osmUrl": "https://www.openstreetmap.org/node/4444335752"
+    },
+    {
+      "id": "way/649801763",
+      "name": "Biblioteca Pública La Aldea",
+      "kind": "library",
+      "lat": 6.1812196,
+      "lon": -75.6049776,
+      "osmUrl": "https://www.openstreetmap.org/way/649801763"
+    },
+    {
+      "id": "way/155526771",
+      "name": "Biblioteca Pública La Floresta",
+      "kind": "library",
+      "lat": 6.2566249,
+      "lon": -75.6024251,
+      "osmUrl": "https://www.openstreetmap.org/way/155526771"
+    },
+    {
+      "id": "way/1150051778",
+      "name": "Biblioteca Pública Municipal de Sabaneta",
+      "kind": "library",
+      "lat": 6.1496415,
+      "lon": -75.6189599,
+      "osmUrl": "https://www.openstreetmap.org/way/1150051778"
+    },
+    {
+      "id": "node/4194331958",
+      "name": "Biblioteca Pública Piloto",
+      "kind": "library",
+      "lat": 6.3005584,
+      "lon": -75.5742583,
+      "osmUrl": "https://www.openstreetmap.org/node/4194331958"
+    },
+    {
+      "id": "node/4444344887",
+      "name": "Biblioteca Pública Piloto de Medellín para América Latina - Sede Carlos E. Restrepo",
+      "kind": "library",
+      "lat": 6.2554386,
+      "lon": -75.5775126,
+      "osmUrl": "https://www.openstreetmap.org/node/4444344887"
+    },
+    {
+      "id": "node/11136520883",
+      "name": "Biblioteca Pública Piloto filial San Javier-La Loma",
+      "kind": "library",
+      "lat": 6.270492,
+      "lon": -75.6297364,
+      "osmUrl": "https://www.openstreetmap.org/node/11136520883"
+    },
+    {
+      "id": "way/1242089063",
+      "name": "Biblioteca pública Santa elena",
+      "kind": "library",
+      "lat": 6.2093144,
+      "lon": -75.4975658,
+      "osmUrl": "https://www.openstreetmap.org/way/1242089063"
+    },
+    {
+      "id": "relation/14350755",
+      "name": "Biblioteca Pública y Parque Cultural Débora Arango",
+      "kind": "library",
+      "lat": 6.1722221,
+      "lon": -75.5907317,
+      "osmUrl": "https://www.openstreetmap.org/relation/14350755"
+    },
+    {
+      "id": "way/345363495",
+      "name": "Biblioteca Publico barrial Fernando Gómez Martínez",
+      "kind": "library",
+      "lat": 6.2829462,
+      "lon": -75.5925559,
+      "osmUrl": "https://www.openstreetmap.org/way/345363495"
+    },
+    {
+      "id": "node/2163213334",
+      "name": "Biblioteca Público Escolar Popular No.2",
+      "kind": "library",
+      "lat": 6.3023685,
+      "lon": -75.5470629,
+      "osmUrl": "https://www.openstreetmap.org/node/2163213334"
+    },
+    {
+      "id": "node/4464427789",
+      "name": "Biblioteca Sabaneta",
+      "kind": "library",
+      "lat": 6.1505064,
+      "lon": -75.6167926,
+      "osmUrl": "https://www.openstreetmap.org/node/4464427789"
+    },
+    {
+      "id": "node/4988253237",
+      "name": "Biblioteca San Antonio de Prado",
+      "kind": "library",
+      "lat": 6.1854008,
+      "lon": -75.6559177,
+      "osmUrl": "https://www.openstreetmap.org/node/4988253237"
+    },
+    {
+      "id": "way/1198317038",
+      "name": "Biblioteca Santa Ana",
+      "kind": "library",
+      "lat": 6.3295169,
+      "lon": -75.5626588,
+      "osmUrl": "https://www.openstreetmap.org/way/1198317038"
+    },
+    {
+      "id": "way/50331680",
+      "name": "Biblioteca Santa Cruz",
+      "kind": "library",
+      "lat": 6.290024,
+      "lon": -75.5555963,
+      "osmUrl": "https://www.openstreetmap.org/way/50331680"
+    },
+    {
+      "id": "node/650941814",
+      "name": "Biblioteca Santa Elena",
+      "kind": "library",
+      "lat": 6.2093495,
+      "lon": -75.4976568,
+      "osmUrl": "https://www.openstreetmap.org/node/650941814"
+    },
+    {
+      "id": "way/367155698",
+      "name": "Bloque 13 - Biblioteca Eduardo Fernández Botero",
+      "kind": "library",
+      "lat": 6.2319476,
+      "lon": -75.6111686,
+      "osmUrl": "https://www.openstreetmap.org/way/367155698"
+    },
+    {
+      "id": "way/35501762",
+      "name": "Bloque 8 - Biblioteca Carlos Gaviria Díaz",
+      "kind": "library",
+      "lat": 6.2669019,
+      "lon": -75.5689756,
+      "osmUrl": "https://www.openstreetmap.org/way/35501762"
+    },
+    {
+      "id": "node/11267239807",
+      "name": "Bukz",
+      "kind": "library",
+      "lat": 6.2118051,
+      "lon": -75.5594907,
+      "osmUrl": "https://www.openstreetmap.org/node/11267239807"
+    },
+    {
+      "id": "way/430616752",
+      "name": "Bulevar",
+      "kind": "park",
+      "lat": 6.3042355,
+      "lon": -75.572523,
+      "osmUrl": "https://www.openstreetmap.org/way/430616752"
+    },
+    {
+      "id": "way/800798609",
+      "name": "Campo",
+      "kind": "park",
+      "lat": 6.2969684,
+      "lon": -75.568562,
+      "osmUrl": "https://www.openstreetmap.org/way/800798609"
+    },
+    {
+      "id": "way/477775138",
+      "name": "Canal Parque Gabriel García Márquez",
+      "kind": "park",
+      "lat": 6.2191534,
+      "lon": -75.5708313,
+      "osmUrl": "https://www.openstreetmap.org/way/477775138"
+    },
+    {
+      "id": "node/3698821056",
+      "name": "Canalización La Mota",
+      "kind": "park",
+      "lat": 6.2159161,
+      "lon": -75.5977798,
+      "osmUrl": "https://www.openstreetmap.org/node/3698821056"
+    },
+    {
+      "id": "way/1493725306",
+      "name": "cancha",
+      "kind": "park",
+      "lat": 6.1722418,
+      "lon": -75.6402911,
+      "osmUrl": "https://www.openstreetmap.org/way/1493725306"
+    },
+    {
+      "id": "node/12057501370",
+      "name": "Cancha de tabo",
+      "kind": "park",
+      "lat": 6.2530877,
+      "lon": -75.5383494,
+      "osmUrl": "https://www.openstreetmap.org/node/12057501370"
+    },
+    {
+      "id": "node/11773751969",
+      "name": "Cancha Deportiva \"13 de Noviembre\"",
+      "kind": "park",
+      "lat": 6.249742,
+      "lon": -75.538526,
+      "osmUrl": "https://www.openstreetmap.org/node/11773751969"
+    },
+    {
+      "id": "node/9081105684",
+      "name": "Cancha El hormiguero",
+      "kind": "park",
+      "lat": 6.2343706,
+      "lon": -75.563868,
+      "osmUrl": "https://www.openstreetmap.org/node/9081105684"
+    },
+    {
+      "id": "way/1476911800",
+      "name": "Cancha Microfutbol",
+      "kind": "park",
+      "lat": 6.293187,
+      "lon": -75.5837892,
+      "osmUrl": "https://www.openstreetmap.org/way/1476911800"
+    },
+    {
+      "id": "way/965194568",
+      "name": "Cancha Mirador 1",
+      "kind": "park",
+      "lat": 6.3441209,
+      "lon": -75.5567684,
+      "osmUrl": "https://www.openstreetmap.org/way/965194568"
+    },
+    {
+      "id": "way/300071744",
+      "name": "Casa de la Cultura Santader K de K",
+      "kind": "library",
+      "lat": 6.3086729,
+      "lon": -75.5726727,
+      "osmUrl": "https://www.openstreetmap.org/way/300071744"
+    },
+    {
+      "id": "way/702953959",
+      "name": "Casa de Literatura San Germán",
+      "kind": "library",
+      "lat": 6.2699734,
+      "lon": -75.5890484,
+      "osmUrl": "https://www.openstreetmap.org/way/702953959"
+    },
+    {
+      "id": "node/1539875699",
+      "name": "Centro Cultural de Moravia",
+      "kind": "library",
+      "lat": 6.2754137,
+      "lon": -75.5625532,
+      "osmUrl": "https://www.openstreetmap.org/node/1539875699"
+    },
+    {
+      "id": "way/398749514",
+      "name": "Centro del Buen Vivir",
+      "kind": "park",
+      "lat": 6.2123612,
+      "lon": -75.5773082,
+      "osmUrl": "https://www.openstreetmap.org/way/398749514"
+    },
+    {
+      "id": "relation/10852448",
+      "name": "Cerro de Nutibara",
+      "kind": "park",
+      "lat": 6.2364822,
+      "lon": -75.5799085,
+      "osmUrl": "https://www.openstreetmap.org/relation/10852448"
+    },
+    {
+      "id": "way/28565409",
+      "name": "Cerro el Volador",
+      "kind": "park",
+      "lat": 6.2663779,
+      "lon": -75.5816786,
+      "osmUrl": "https://www.openstreetmap.org/way/28565409"
+    },
+    {
+      "id": "way/1194541389",
+      "name": "Cerro la Meseta",
+      "kind": "park",
+      "lat": 6.333987,
+      "lon": -75.5692879,
+      "osmUrl": "https://www.openstreetmap.org/way/1194541389"
+    },
+    {
+      "id": "node/11850570516",
+      "name": "Coliseo",
+      "kind": "park",
+      "lat": 6.13789,
+      "lon": -75.640787,
+      "osmUrl": "https://www.openstreetmap.org/node/11850570516"
+    },
+    {
+      "id": "way/813263307",
+      "name": "Comfama",
+      "kind": "library",
+      "lat": 6.17507,
+      "lon": -75.6076657,
+      "osmUrl": "https://www.openstreetmap.org/way/813263307"
+    },
+    {
+      "id": "way/402794484",
+      "name": "Comfama Pedregal",
+      "kind": "park",
+      "lat": 6.301779,
+      "lon": -75.5763112,
+      "osmUrl": "https://www.openstreetmap.org/way/402794484"
+    },
+    {
+      "id": "way/300069258",
+      "name": "Corporación Biblioteca Raíces de La Raza",
+      "kind": "library",
+      "lat": 6.3077022,
+      "lon": -75.5644555,
+      "osmUrl": "https://www.openstreetmap.org/way/300069258"
+    },
+    {
+      "id": "way/894023971",
+      "name": "Corredor verde La Hueso",
+      "kind": "park",
+      "lat": 6.2553797,
+      "lon": -75.5951525,
+      "osmUrl": "https://www.openstreetmap.org/way/894023971"
+    },
+    {
+      "id": "way/1242089056",
+      "name": "Corregimiento Santa Elena",
+      "kind": "park",
+      "lat": 6.210323,
+      "lon": -75.4976254,
+      "osmUrl": "https://www.openstreetmap.org/way/1242089056"
+    },
+    {
+      "id": "way/48622868",
+      "name": "Cristo Prometeo",
+      "kind": "park",
+      "lat": 6.2773905,
+      "lon": -75.6350999,
+      "osmUrl": "https://www.openstreetmap.org/way/48622868"
+    },
+    {
+      "id": "relation/14350754",
+      "name": "Débora Arango",
+      "kind": "park",
+      "lat": 6.1717255,
+      "lon": -75.5905863,
+      "osmUrl": "https://www.openstreetmap.org/relation/14350754"
+    },
+    {
+      "id": "node/12057567169",
+      "name": "Del viento y la alegría",
+      "kind": "library",
+      "lat": 6.2533667,
+      "lon": -75.53865,
+      "osmUrl": "https://www.openstreetmap.org/node/12057567169"
+    },
+    {
+      "id": "way/1488611829",
+      "name": "Ecomirador Cerro El Picacho",
+      "kind": "park",
+      "lat": 6.3039513,
+      "lon": -75.5902538,
+      "osmUrl": "https://www.openstreetmap.org/way/1488611829"
+    },
+    {
+      "id": "node/12083998469",
+      "name": "Ecoparque Golondrinas",
+      "kind": "park",
+      "lat": 6.2567855,
+      "lon": -75.5388435,
+      "osmUrl": "https://www.openstreetmap.org/node/12083998469"
+    },
+    {
+      "id": "way/787534344",
+      "name": "el botadero",
+      "kind": "park",
+      "lat": 6.2971779,
+      "lon": -75.558977,
+      "osmUrl": "https://www.openstreetmap.org/way/787534344"
+    },
+    {
+      "id": "way/431892132",
+      "name": "el mariguanero",
+      "kind": "park",
+      "lat": 6.2938041,
+      "lon": -75.5391486,
+      "osmUrl": "https://www.openstreetmap.org/way/431892132"
+    },
+    {
+      "id": "way/35434553",
+      "name": "El Nogal",
+      "kind": "park",
+      "lat": 6.238048,
+      "lon": -75.600037,
+      "osmUrl": "https://www.openstreetmap.org/way/35434553"
+    },
+    {
+      "id": "way/142548937",
+      "name": "El Parque del Amor",
+      "kind": "park",
+      "lat": 6.2568403,
+      "lon": -75.5843977,
+      "osmUrl": "https://www.openstreetmap.org/way/142548937"
+    },
+    {
+      "id": "way/550919051",
+      "name": "EL Pinocho",
+      "kind": "park",
+      "lat": 6.2535707,
+      "lon": -75.5949385,
+      "osmUrl": "https://www.openstreetmap.org/way/550919051"
+    },
+    {
+      "id": "way/124000140",
+      "name": "El redondel",
+      "kind": "park",
+      "lat": 6.2400935,
+      "lon": -75.554613,
+      "osmUrl": "https://www.openstreetmap.org/way/124000140"
+    },
+    {
+      "id": "way/431892124",
+      "name": "el refugio",
+      "kind": "park",
+      "lat": 6.2932185,
+      "lon": -75.5364302,
+      "osmUrl": "https://www.openstreetmap.org/way/431892124"
+    },
+    {
+      "id": "node/7502314393",
+      "name": "Escuela Vereda el Sango",
+      "kind": "park",
+      "lat": 6.2990579,
+      "lon": -75.4542241,
+      "osmUrl": "https://www.openstreetmap.org/node/7502314393"
+    },
+    {
+      "id": "way/914721735",
+      "name": "Estacionamiento Unidad Palmar de Serramonte",
+      "kind": "park",
+      "lat": 6.3271923,
+      "lon": -75.5713152,
+      "osmUrl": "https://www.openstreetmap.org/way/914721735"
+    },
+    {
+      "id": "way/914721744",
+      "name": "Gimnasio Al aire libre Público Barrio Palmar de Serramonte",
+      "kind": "park",
+      "lat": 6.3277139,
+      "lon": -75.5706883,
+      "osmUrl": "https://www.openstreetmap.org/way/914721744"
+    },
+    {
+      "id": "way/1506983287",
+      "name": "Gimnasio Carambolas",
+      "kind": "park",
+      "lat": 6.2833777,
+      "lon": -75.5395453,
+      "osmUrl": "https://www.openstreetmap.org/way/1506983287"
+    },
+    {
+      "id": "way/879480082",
+      "name": "Hogares Claret",
+      "kind": "park",
+      "lat": 6.2340588,
+      "lon": -75.550814,
+      "osmUrl": "https://www.openstreetmap.org/way/879480082"
+    },
+    {
+      "id": "node/9118983434",
+      "name": "Iglesia  episcopal",
+      "kind": "park",
+      "lat": 6.2686934,
+      "lon": -75.5954189,
+      "osmUrl": "https://www.openstreetmap.org/node/9118983434"
+    },
+    {
+      "id": "way/430817534",
+      "name": "Iglesia San Juan de la Cruz",
+      "kind": "park",
+      "lat": 6.2308849,
+      "lon": -75.6015749,
+      "osmUrl": "https://www.openstreetmap.org/way/430817534"
+    },
+    {
+      "id": "node/7502302406",
+      "name": "Institucion Educativa Romeral",
+      "kind": "park",
+      "lat": 6.3077379,
+      "lon": -75.459089,
+      "osmUrl": "https://www.openstreetmap.org/node/7502302406"
+    },
+    {
+      "id": "node/7502314797",
+      "name": "Institución Educativas Piedras BLANCAS",
+      "kind": "park",
+      "lat": 6.2740149,
+      "lon": -75.4787386,
+      "osmUrl": "https://www.openstreetmap.org/node/7502314797"
+    },
+    {
+      "id": "way/589705196",
+      "name": "Jardín Central",
+      "kind": "park",
+      "lat": 6.265217,
+      "lon": -75.5668769,
+      "osmUrl": "https://www.openstreetmap.org/way/589705196"
+    },
+    {
+      "id": "way/914736168",
+      "name": "Jardines Públicos Barrio Palmar de Serramonte",
+      "kind": "park",
+      "lat": 6.3272567,
+      "lon": -75.5716874,
+      "osmUrl": "https://www.openstreetmap.org/way/914736168"
+    },
+    {
+      "id": "node/1237856116",
+      "name": "José Félix de Restrepo",
+      "kind": "library",
+      "lat": 6.1710952,
+      "lon": -75.5862226,
+      "osmUrl": "https://www.openstreetmap.org/node/1237856116"
+    },
+    {
+      "id": "way/877741571",
+      "name": "Juegos infantiles barrio Maria",
+      "kind": "park",
+      "lat": 6.3550339,
+      "lon": -75.4971632,
+      "osmUrl": "https://www.openstreetmap.org/way/877741571"
+    },
+    {
+      "id": "way/689583517",
+      "name": "La Ascensión del Señor",
+      "kind": "park",
+      "lat": 6.340965,
+      "lon": -75.5453907,
+      "osmUrl": "https://www.openstreetmap.org/way/689583517"
+    },
+    {
+      "id": "way/32852769",
+      "name": "La Asomadera",
+      "kind": "park",
+      "lat": 6.2364499,
+      "lon": -75.5641877,
+      "osmUrl": "https://www.openstreetmap.org/way/32852769"
+    },
+    {
+      "id": "way/377765575",
+      "name": "La Chinca",
+      "kind": "park",
+      "lat": 6.2462787,
+      "lon": -75.6029105,
+      "osmUrl": "https://www.openstreetmap.org/way/377765575"
+    },
+    {
+      "id": "way/1242091240",
+      "name": "La Curva",
+      "kind": "park",
+      "lat": 6.263957,
+      "lon": -75.5683542,
+      "osmUrl": "https://www.openstreetmap.org/way/1242091240"
+    },
+    {
+      "id": "way/380585598",
+      "name": "La Ina",
+      "kind": "park",
+      "lat": 6.2604467,
+      "lon": -75.6085634,
+      "osmUrl": "https://www.openstreetmap.org/way/380585598"
+    },
+    {
+      "id": "node/5902441038",
+      "name": "La María",
+      "kind": "park",
+      "lat": 6.1484669,
+      "lon": -75.646523,
+      "osmUrl": "https://www.openstreetmap.org/node/5902441038"
+    },
+    {
+      "id": "way/1074612063",
+      "name": "La Piedra de La Ayua",
+      "kind": "park",
+      "lat": 6.1665762,
+      "lon": -75.580822,
+      "osmUrl": "https://www.openstreetmap.org/way/1074612063"
+    },
+    {
+      "id": "way/1258805321",
+      "name": "Las Aliadas",
+      "kind": "park",
+      "lat": 6.1547621,
+      "lon": -75.6136715,
+      "osmUrl": "https://www.openstreetmap.org/way/1258805321"
+    },
+    {
+      "id": "way/432386469",
+      "name": "lectores a la hamaca",
+      "kind": "park",
+      "lat": 6.2979702,
+      "lon": -75.5384983,
+      "osmUrl": "https://www.openstreetmap.org/way/432386469"
+    },
+    {
+      "id": "way/785226508",
+      "name": "Los 4 Vientos",
+      "kind": "park",
+      "lat": 6.2678964,
+      "lon": -75.5921613,
+      "osmUrl": "https://www.openstreetmap.org/way/785226508"
+    },
+    {
+      "id": "way/369144878",
+      "name": "Los Alpes",
+      "kind": "park",
+      "lat": 6.2308906,
+      "lon": -75.6078059,
+      "osmUrl": "https://www.openstreetmap.org/way/369144878"
+    },
+    {
+      "id": "way/628100168",
+      "name": "Los Bucaros",
+      "kind": "park",
+      "lat": 6.259658,
+      "lon": -75.5932343,
+      "osmUrl": "https://www.openstreetmap.org/way/628100168"
+    },
+    {
+      "id": "way/580965120",
+      "name": "Lote",
+      "kind": "park",
+      "lat": 6.2647026,
+      "lon": -75.54239,
+      "osmUrl": "https://www.openstreetmap.org/way/580965120"
+    },
+    {
+      "id": "way/733426225",
+      "name": "Lote valdio",
+      "kind": "park",
+      "lat": 6.3083463,
+      "lon": -75.5685285,
+      "osmUrl": "https://www.openstreetmap.org/way/733426225"
+    },
+    {
+      "id": "way/344346332",
+      "name": "Manzanares",
+      "kind": "park",
+      "lat": 6.2105709,
+      "lon": -75.5864612,
+      "osmUrl": "https://www.openstreetmap.org/way/344346332"
+    },
+    {
+      "id": "way/1492893873",
+      "name": "Matorral",
+      "kind": "park",
+      "lat": 6.2964157,
+      "lon": -75.5843886,
+      "osmUrl": "https://www.openstreetmap.org/way/1492893873"
+    },
+    {
+      "id": "node/13653797348",
+      "name": "MIRADOR",
+      "kind": "park",
+      "lat": 6.2240815,
+      "lon": -75.5799146,
+      "osmUrl": "https://www.openstreetmap.org/node/13653797348"
+    },
+    {
+      "id": "node/12947401388",
+      "name": "Mirador Cristo La Divisa",
+      "kind": "park",
+      "lat": 6.2712976,
+      "lon": -75.6137954,
+      "osmUrl": "https://www.openstreetmap.org/node/12947401388"
+    },
+    {
+      "id": "way/355191745",
+      "name": "Mirador del 6",
+      "kind": "park",
+      "lat": 6.2649604,
+      "lon": -75.6115496,
+      "osmUrl": "https://www.openstreetmap.org/way/355191745"
+    },
+    {
+      "id": "way/1316000917",
+      "name": "Mirador el Morro",
+      "kind": "park",
+      "lat": 6.2535595,
+      "lon": -75.5378204,
+      "osmUrl": "https://www.openstreetmap.org/way/1316000917"
+    },
+    {
+      "id": "way/702157461",
+      "name": "Morro de Moravia",
+      "kind": "park",
+      "lat": 6.2774579,
+      "lon": -75.5675528,
+      "osmUrl": "https://www.openstreetmap.org/way/702157461"
+    },
+    {
+      "id": "way/435410825",
+      "name": "Morro del Cristo - El Salvador",
+      "kind": "park",
+      "lat": 6.2404746,
+      "lon": -75.5621741,
+      "osmUrl": "https://www.openstreetmap.org/way/435410825"
+    },
+    {
+      "id": "way/689584018",
+      "name": "Nuestra señora de la Candelaria",
+      "kind": "park",
+      "lat": 6.3430794,
+      "lon": -75.5544414,
+      "osmUrl": "https://www.openstreetmap.org/way/689584018"
+    },
+    {
+      "id": "node/9120288023",
+      "name": "Obelisco",
+      "kind": "park",
+      "lat": 6.2566865,
+      "lon": -75.5923672,
+      "osmUrl": "https://www.openstreetmap.org/node/9120288023"
+    },
+    {
+      "id": "way/112494058",
+      "name": "Otraparte",
+      "kind": "park",
+      "lat": 6.1793668,
+      "lon": -75.5838461,
+      "osmUrl": "https://www.openstreetmap.org/way/112494058"
+    },
+    {
+      "id": "node/12057488669",
+      "name": "Panadería del faro",
+      "kind": "park",
+      "lat": 6.2547917,
+      "lon": -75.5404266,
+      "osmUrl": "https://www.openstreetmap.org/node/12057488669"
+    },
+    {
+      "id": "way/377764745",
+      "name": "Pantalla de Agua Antonio Nariño",
+      "kind": "park",
+      "lat": 6.2554587,
+      "lon": -75.6203583,
+      "osmUrl": "https://www.openstreetmap.org/way/377764745"
+    },
+    {
+      "id": "node/7357034633",
+      "name": "Park",
+      "kind": "park",
+      "lat": 6.2690246,
+      "lon": -75.5509122,
+      "osmUrl": "https://www.openstreetmap.org/node/7357034633"
+    },
+    {
+      "id": "way/788004676",
+      "name": "Park",
+      "kind": "park",
+      "lat": 6.251659,
+      "lon": -75.6072396,
+      "osmUrl": "https://www.openstreetmap.org/way/788004676"
+    },
+    {
+      "id": "node/3748104496",
+      "name": "parque",
+      "kind": "park",
+      "lat": 6.2970077,
+      "lon": -75.5365808,
+      "osmUrl": "https://www.openstreetmap.org/node/3748104496"
+    },
+    {
+      "id": "node/7341679594",
+      "name": "parque",
+      "kind": "park",
+      "lat": 6.2976876,
+      "lon": -75.5729571,
+      "osmUrl": "https://www.openstreetmap.org/node/7341679594"
+    },
+    {
+      "id": "way/1494785714",
+      "name": "parque",
+      "kind": "park",
+      "lat": 6.2299054,
+      "lon": -75.532211,
+      "osmUrl": "https://www.openstreetmap.org/way/1494785714"
+    },
+    {
+      "id": "way/1042697611",
+      "name": "Parque",
+      "kind": "park",
+      "lat": 6.2744142,
+      "lon": -75.5597099,
+      "osmUrl": "https://www.openstreetmap.org/way/1042697611"
+    },
+    {
+      "id": "way/1242090431",
+      "name": "Parque",
+      "kind": "park",
+      "lat": 6.272171,
+      "lon": -75.5491745,
+      "osmUrl": "https://www.openstreetmap.org/way/1242090431"
+    },
+    {
+      "id": "way/329394448",
+      "name": "Parque",
+      "kind": "park",
+      "lat": 6.2372723,
+      "lon": -75.5923066,
+      "osmUrl": "https://www.openstreetmap.org/way/329394448"
+    },
+    {
+      "id": "node/9128232461",
+      "name": "Parque  Botero",
+      "kind": "park",
+      "lat": 6.2606657,
+      "lon": -75.6027494,
+      "osmUrl": "https://www.openstreetmap.org/node/9128232461"
+    },
+    {
+      "id": "node/13235134503",
+      "name": "Parque 3 el plan muy buen estado",
+      "kind": "park",
+      "lat": 6.2486809,
+      "lon": -75.5387237,
+      "osmUrl": "https://www.openstreetmap.org/node/13235134503"
+    },
+    {
+      "id": "node/13235134504",
+      "name": "Parque 4 13 de noviembre",
+      "kind": "park",
+      "lat": 6.2479181,
+      "lon": -75.5413483,
+      "osmUrl": "https://www.openstreetmap.org/node/13235134504"
+    },
+    {
+      "id": "node/13235151701",
+      "name": "Parque 5 plazoleta",
+      "kind": "park",
+      "lat": 6.2483241,
+      "lon": -75.543126,
+      "osmUrl": "https://www.openstreetmap.org/node/13235151701"
+    },
+    {
+      "id": "node/12084119869",
+      "name": "Parque al aire libre",
+      "kind": "park",
+      "lat": 6.2880851,
+      "lon": -75.6095484,
+      "osmUrl": "https://www.openstreetmap.org/node/12084119869"
+    },
+    {
+      "id": "way/1445632501",
+      "name": "Parque Altos de la Torre",
+      "kind": "park",
+      "lat": 6.2519023,
+      "lon": -75.5382119,
+      "osmUrl": "https://www.openstreetmap.org/way/1445632501"
+    },
+    {
+      "id": "way/1258907316",
+      "name": "Parque amaneceres",
+      "kind": "park",
+      "lat": 6.1691376,
+      "lon": -75.5833041,
+      "osmUrl": "https://www.openstreetmap.org/way/1258907316"
+    },
+    {
+      "id": "way/689360118",
+      "name": "Parque Amarillo",
+      "kind": "park",
+      "lat": 6.3435943,
+      "lon": -75.5404269,
+      "osmUrl": "https://www.openstreetmap.org/way/689360118"
+    },
+    {
+      "id": "way/689360120",
+      "name": "Parque Amarillo 2",
+      "kind": "park",
+      "lat": 6.3431211,
+      "lon": -75.5402998,
+      "osmUrl": "https://www.openstreetmap.org/way/689360120"
+    },
+    {
+      "id": "way/560821081",
+      "name": "Parque Ambiental la Frontera",
+      "kind": "park",
+      "lat": 6.1856569,
+      "lon": -75.5751348,
+      "osmUrl": "https://www.openstreetmap.org/way/560821081"
+    },
+    {
+      "id": "way/1467816995",
+      "name": "Parque Andalucía",
+      "kind": "park",
+      "lat": 6.3396568,
+      "lon": -75.5602876,
+      "osmUrl": "https://www.openstreetmap.org/way/1467816995"
+    },
+    {
+      "id": "way/362477591",
+      "name": "Parque Aranjuez",
+      "kind": "park",
+      "lat": 6.2851671,
+      "lon": -75.5563425,
+      "osmUrl": "https://www.openstreetmap.org/way/362477591"
+    },
+    {
+      "id": "way/542833517",
+      "name": "Parque Barrio la Union",
+      "kind": "park",
+      "lat": 6.286749,
+      "lon": -75.573829,
+      "osmUrl": "https://www.openstreetmap.org/way/542833517"
+    },
+    {
+      "id": "way/320533920",
+      "name": "Parque Barrio San Marcos",
+      "kind": "park",
+      "lat": 6.1745465,
+      "lon": -75.5873408,
+      "osmUrl": "https://www.openstreetmap.org/way/320533920"
+    },
+    {
+      "id": "way/180632060",
+      "name": "Parque Barrio Santa Fé",
+      "kind": "park",
+      "lat": 6.2201534,
+      "lon": -75.5807281,
+      "osmUrl": "https://www.openstreetmap.org/way/180632060"
+    },
+    {
+      "id": "way/678218625",
+      "name": "Parque barrio Virgen del carmen",
+      "kind": "park",
+      "lat": 6.1571908,
+      "lon": -75.6069442,
+      "osmUrl": "https://www.openstreetmap.org/way/678218625"
+    },
+    {
+      "id": "way/430817528",
+      "name": "Parque Barrios de Jesús",
+      "kind": "park",
+      "lat": 6.2225201,
+      "lon": -75.5965294,
+      "osmUrl": "https://www.openstreetmap.org/way/430817528"
+    },
+    {
+      "id": "way/1364862760",
+      "name": "Parque BIblioteca Belén",
+      "kind": "park",
+      "lat": 6.2239132,
+      "lon": -75.5982197,
+      "osmUrl": "https://www.openstreetmap.org/way/1364862760"
+    },
+    {
+      "id": "relation/6160599",
+      "name": "Parque Biblioteca España",
+      "kind": "library",
+      "lat": 6.2947213,
+      "lon": -75.5441034,
+      "osmUrl": "https://www.openstreetmap.org/relation/6160599"
+    },
+    {
+      "id": "way/366560822",
+      "name": "Parque Biblioteca Gabriel García Marquez (Doce de Octubre)",
+      "kind": "library",
+      "lat": 6.3043206,
+      "lon": -75.5777499,
+      "osmUrl": "https://www.openstreetmap.org/way/366560822"
+    },
+    {
+      "id": "way/229312008",
+      "name": "Parque Biblioteca José Horacio Betancur",
+      "kind": "library",
+      "lat": 6.1769254,
+      "lon": -75.654545,
+      "osmUrl": "https://www.openstreetmap.org/way/229312008"
+    },
+    {
+      "id": "way/185522319",
+      "name": "Parque Biblioteca León de Greiff",
+      "kind": "library",
+      "lat": 6.2514798,
+      "lon": -75.5539518,
+      "osmUrl": "https://www.openstreetmap.org/way/185522319"
+    },
+    {
+      "id": "way/136005492",
+      "name": "Parque Biblioteca León de Greiff - La Ladera",
+      "kind": "park",
+      "lat": 6.2514679,
+      "lon": -75.5541044,
+      "osmUrl": "https://www.openstreetmap.org/way/136005492"
+    },
+    {
+      "id": "node/13201583801",
+      "name": "Parque Biblioteca León de Greiff \"La Ladera\"",
+      "kind": "library",
+      "lat": 6.2516304,
+      "lon": -75.5542175,
+      "osmUrl": "https://www.openstreetmap.org/node/13201583801"
+    },
+    {
+      "id": "way/292322309",
+      "name": "Parque Biblioteca Manuel Mejía Vallejo",
+      "kind": "library",
+      "lat": 6.2203942,
+      "lon": -75.5859281,
+      "osmUrl": "https://www.openstreetmap.org/way/292322309"
+    },
+    {
+      "id": "node/10059879230",
+      "name": "Parque Biblioteca Nuevo Occidente Lusitania",
+      "kind": "library",
+      "lat": 6.2795901,
+      "lon": -75.6189401,
+      "osmUrl": "https://www.openstreetmap.org/node/10059879230"
+    },
+    {
+      "id": "way/136005493",
+      "name": "Parque Biblioteca Presbítero José Luis Arroyave - San Javier",
+      "kind": "park",
+      "lat": 6.2547895,
+      "lon": -75.6134871,
+      "osmUrl": "https://www.openstreetmap.org/way/136005493"
+    },
+    {
+      "id": "way/434692320",
+      "name": "Parque Biblioteca Presbítero José Luis Arroyave - San Javier",
+      "kind": "library",
+      "lat": 6.2544866,
+      "lon": -75.6134212,
+      "osmUrl": "https://www.openstreetmap.org/way/434692320"
+    },
+    {
+      "id": "node/2983540760",
+      "name": "Parque Biblioteca San Cristóbal",
+      "kind": "library",
+      "lat": 6.2779179,
+      "lon": -75.6369707,
+      "osmUrl": "https://www.openstreetmap.org/node/2983540760"
+    },
+    {
+      "id": "way/123619756",
+      "name": "Parque Biblioteca San Cristóbal",
+      "kind": "park",
+      "lat": 6.2778262,
+      "lon": -75.6369775,
+      "osmUrl": "https://www.openstreetmap.org/way/123619756"
+    },
+    {
+      "id": "way/273116394",
+      "name": "Parque Biblioteca Tomás Carrasquilla - La Quintana",
+      "kind": "library",
+      "lat": 6.2853556,
+      "lon": -75.5834649,
+      "osmUrl": "https://www.openstreetmap.org/way/273116394"
+    },
+    {
+      "id": "way/263302205",
+      "name": "Parque Bicentenario",
+      "kind": "park",
+      "lat": 6.2466542,
+      "lon": -75.5572064,
+      "osmUrl": "https://www.openstreetmap.org/way/263302205"
+    },
+    {
+      "id": "way/31963857",
+      "name": "Parque Bolívar",
+      "kind": "park",
+      "lat": 6.2529218,
+      "lon": -75.564606,
+      "osmUrl": "https://www.openstreetmap.org/way/31963857"
+    },
+    {
+      "id": "way/28565538",
+      "name": "Parque boston",
+      "kind": "park",
+      "lat": 6.2088927,
+      "lon": -75.5677508,
+      "osmUrl": "https://www.openstreetmap.org/way/28565538"
+    },
+    {
+      "id": "way/1489004605",
+      "name": "Parque Boyacá",
+      "kind": "park",
+      "lat": 6.3056662,
+      "lon": -75.5659516,
+      "osmUrl": "https://www.openstreetmap.org/way/1489004605"
+    },
+    {
+      "id": "way/785222396",
+      "name": "Parque Buenavista",
+      "kind": "park",
+      "lat": 6.2219802,
+      "lon": -75.6101491,
+      "osmUrl": "https://www.openstreetmap.org/way/785222396"
+    },
+    {
+      "id": "way/398764019",
+      "name": "Parque Calasanz",
+      "kind": "park",
+      "lat": 6.2649045,
+      "lon": -75.6009018,
+      "osmUrl": "https://www.openstreetmap.org/way/398764019"
+    },
+    {
+      "id": "way/620399800",
+      "name": "Parque Canecas",
+      "kind": "park",
+      "lat": 6.2658323,
+      "lon": -75.602603,
+      "osmUrl": "https://www.openstreetmap.org/way/620399800"
+    },
+    {
+      "id": "way/1537817145",
+      "name": "Parque Canino",
+      "kind": "park",
+      "lat": 6.2219546,
+      "lon": -75.6145223,
+      "osmUrl": "https://www.openstreetmap.org/way/1537817145"
+    },
+    {
+      "id": "way/122553365",
+      "name": "Parque Carlos E. Restrepo",
+      "kind": "park",
+      "lat": 6.255443,
+      "lon": -75.5788827,
+      "osmUrl": "https://www.openstreetmap.org/way/122553365"
+    },
+    {
+      "id": "way/446002286",
+      "name": "Parque Carrera 78A entre calles 51 y 52",
+      "kind": "park",
+      "lat": 6.2629251,
+      "lon": -75.5947196,
+      "osmUrl": "https://www.openstreetmap.org/way/446002286"
+    },
+    {
+      "id": "way/546229978",
+      "name": "Parque Casa de la cultura del Poblado",
+      "kind": "park",
+      "lat": 6.1904017,
+      "lon": -75.5788924,
+      "osmUrl": "https://www.openstreetmap.org/way/546229978"
+    },
+    {
+      "id": "way/736320330",
+      "name": "Parque Celeste",
+      "kind": "park",
+      "lat": 6.1556421,
+      "lon": -75.6119243,
+      "osmUrl": "https://www.openstreetmap.org/way/736320330"
+    },
+    {
+      "id": "way/121159829",
+      "name": "Parque Cementerio San Lorenzo",
+      "kind": "park",
+      "lat": 6.2410144,
+      "lon": -75.5662152,
+      "osmUrl": "https://www.openstreetmap.org/way/121159829"
+    },
+    {
+      "id": "way/548723208",
+      "name": "Parque Ciudadela del Valle",
+      "kind": "park",
+      "lat": 6.1899561,
+      "lon": -75.6030863,
+      "osmUrl": "https://www.openstreetmap.org/way/548723208"
+    },
+    {
+      "id": "way/51051920",
+      "name": "Parque Corregimiento Santa Elena",
+      "kind": "park",
+      "lat": 6.209917,
+      "lon": -75.4980879,
+      "osmUrl": "https://www.openstreetmap.org/way/51051920"
+    },
+    {
+      "id": "way/344340699",
+      "name": "Parque Cristo Rey",
+      "kind": "park",
+      "lat": 6.2073183,
+      "lon": -75.5864432,
+      "osmUrl": "https://www.openstreetmap.org/way/344340699"
+    },
+    {
+      "id": "node/5545711834",
+      "name": "Parque de Arboles",
+      "kind": "park",
+      "lat": 6.2643193,
+      "lon": -75.5420621,
+      "osmUrl": "https://www.openstreetmap.org/node/5545711834"
+    },
+    {
+      "id": "way/304616628",
+      "name": "Parque de Belén",
+      "kind": "park",
+      "lat": 6.2324776,
+      "lon": -75.5966721,
+      "osmUrl": "https://www.openstreetmap.org/way/304616628"
+    },
+    {
+      "id": "way/704660179",
+      "name": "Parque de Bosques de San Pablo",
+      "kind": "park",
+      "lat": 6.2757026,
+      "lon": -75.5804826,
+      "osmUrl": "https://www.openstreetmap.org/way/704660179"
+    },
+    {
+      "id": "way/109024949",
+      "name": "Parque de Boston",
+      "kind": "park",
+      "lat": 6.2480741,
+      "lon": -75.5576155,
+      "osmUrl": "https://www.openstreetmap.org/way/109024949"
+    },
+    {
+      "id": "way/689360117",
+      "name": "Parque de Colores",
+      "kind": "park",
+      "lat": 6.3437294,
+      "lon": -75.5398837,
+      "osmUrl": "https://www.openstreetmap.org/way/689360117"
+    },
+    {
+      "id": "node/344927021",
+      "name": "Parque de Cristo Rey",
+      "kind": "park",
+      "lat": 6.2072805,
+      "lon": -75.5863794,
+      "osmUrl": "https://www.openstreetmap.org/node/344927021"
+    },
+    {
+      "id": "way/154893173",
+      "name": "Parque de Envigado",
+      "kind": "park",
+      "lat": 6.1701189,
+      "lon": -75.5874231,
+      "osmUrl": "https://www.openstreetmap.org/way/154893173"
+    },
+    {
+      "id": "way/430614364",
+      "name": "Parque de Girardot",
+      "kind": "park",
+      "lat": 6.2993715,
+      "lon": -75.5684481,
+      "osmUrl": "https://www.openstreetmap.org/way/430614364"
+    },
+    {
+      "id": "way/398426171",
+      "name": "Parque de Gratamira",
+      "kind": "park",
+      "lat": 6.303945,
+      "lon": -75.5657595,
+      "osmUrl": "https://www.openstreetmap.org/way/398426171"
+    },
+    {
+      "id": "way/280582853",
+      "name": "Parque de Juegos",
+      "kind": "park",
+      "lat": 6.2844766,
+      "lon": -75.5821129,
+      "osmUrl": "https://www.openstreetmap.org/way/280582853"
+    },
+    {
+      "id": "way/355199711",
+      "name": "Parque de juegos infantiles",
+      "kind": "park",
+      "lat": 6.2610776,
+      "lon": -75.6058702,
+      "osmUrl": "https://www.openstreetmap.org/way/355199711"
+    },
+    {
+      "id": "way/355199709",
+      "name": "Parque de juegos infantiles - Los alcazares",
+      "kind": "park",
+      "lat": 6.2606451,
+      "lon": -75.6057653,
+      "osmUrl": "https://www.openstreetmap.org/way/355199709"
+    },
+    {
+      "id": "way/329795107",
+      "name": "Parque de la 72A",
+      "kind": "park",
+      "lat": 6.2324451,
+      "lon": -75.5931353,
+      "osmUrl": "https://www.openstreetmap.org/way/329795107"
+    },
+    {
+      "id": "way/28566260",
+      "name": "Parque de la bailarina Isabel Cristina Restrepo Cárdenas",
+      "kind": "park",
+      "lat": 6.2100141,
+      "lon": -75.574418,
+      "osmUrl": "https://www.openstreetmap.org/way/28566260"
+    },
+    {
+      "id": "node/4177131411",
+      "name": "Parque De La Cancha",
+      "kind": "park",
+      "lat": 6.2908222,
+      "lon": -75.5449487,
+      "osmUrl": "https://www.openstreetmap.org/node/4177131411"
+    },
+    {
+      "id": "way/550989499",
+      "name": "Parque de la Candelaria",
+      "kind": "park",
+      "lat": 6.281967,
+      "lon": -75.5748044,
+      "osmUrl": "https://www.openstreetmap.org/way/550989499"
+    },
+    {
+      "id": "way/1433174954",
+      "name": "Parque de la Ceiba",
+      "kind": "park",
+      "lat": 6.1999032,
+      "lon": -75.5788555,
+      "osmUrl": "https://www.openstreetmap.org/way/1433174954"
+    },
+    {
+      "id": "way/273362174",
+      "name": "Parque de La Cruz",
+      "kind": "park",
+      "lat": 6.2869065,
+      "lon": -75.5844037,
+      "osmUrl": "https://www.openstreetmap.org/way/273362174"
+    },
+    {
+      "id": "way/344363210",
+      "name": "Parque De La Cruz",
+      "kind": "park",
+      "lat": 6.2001312,
+      "lon": -75.5923532,
+      "osmUrl": "https://www.openstreetmap.org/way/344363210"
+    },
+    {
+      "id": "way/689359622",
+      "name": "Parque de la Lectura",
+      "kind": "park",
+      "lat": 6.3417946,
+      "lon": -75.5401781,
+      "osmUrl": "https://www.openstreetmap.org/way/689359622"
+    },
+    {
+      "id": "way/1475168875",
+      "name": "Parque de La Minorista",
+      "kind": "park",
+      "lat": 6.2582831,
+      "lon": -75.5727065,
+      "osmUrl": "https://www.openstreetmap.org/way/1475168875"
+    },
+    {
+      "id": "way/188531877",
+      "name": "Parque de la Nubia",
+      "kind": "park",
+      "lat": 6.2226333,
+      "lon": -75.6038817,
+      "osmUrl": "https://www.openstreetmap.org/way/188531877"
+    },
+    {
+      "id": "way/430624246",
+      "name": "Parque De La Principal",
+      "kind": "park",
+      "lat": 6.3020436,
+      "lon": -75.5739279,
+      "osmUrl": "https://www.openstreetmap.org/way/430624246"
+    },
+    {
+      "id": "way/397272666",
+      "name": "Parque de la República",
+      "kind": "park",
+      "lat": 6.266112,
+      "lon": -75.5627308,
+      "osmUrl": "https://www.openstreetmap.org/way/397272666"
+    },
+    {
+      "id": "way/428106759",
+      "name": "Parque de la Vida",
+      "kind": "park",
+      "lat": 6.2469764,
+      "lon": -75.5810778,
+      "osmUrl": "https://www.openstreetmap.org/way/428106759"
+    },
+    {
+      "id": "way/442850432",
+      "name": "Parque de la Vida",
+      "kind": "park",
+      "lat": 6.2612127,
+      "lon": -75.5657184,
+      "osmUrl": "https://www.openstreetmap.org/way/442850432"
+    },
+    {
+      "id": "way/346972268",
+      "name": "Parque De La Vida",
+      "kind": "park",
+      "lat": 6.2651092,
+      "lon": -75.5892274,
+      "osmUrl": "https://www.openstreetmap.org/way/346972268"
+    },
+    {
+      "id": "node/9225451529",
+      "name": "Parque De La Villa",
+      "kind": "park",
+      "lat": 6.237394,
+      "lon": -75.6036171,
+      "osmUrl": "https://www.openstreetmap.org/node/9225451529"
+    },
+    {
+      "id": "way/628100167",
+      "name": "Parque de la Virgen",
+      "kind": "park",
+      "lat": 6.2604686,
+      "lon": -75.5919818,
+      "osmUrl": "https://www.openstreetmap.org/way/628100167"
+    },
+    {
+      "id": "way/689822105",
+      "name": "Parque de la Virgen de Villanueva",
+      "kind": "park",
+      "lat": 6.3502207,
+      "lon": -75.5113701,
+      "osmUrl": "https://www.openstreetmap.org/way/689822105"
+    },
+    {
+      "id": "way/665454962",
+      "name": "Parque de Las Cigarras",
+      "kind": "park",
+      "lat": 6.2200303,
+      "lon": -75.5761601,
+      "osmUrl": "https://www.openstreetmap.org/way/665454962"
+    },
+    {
+      "id": "node/5095969290",
+      "name": "Parque de las Esculturas",
+      "kind": "park",
+      "lat": 6.2353485,
+      "lon": -75.5810404,
+      "osmUrl": "https://www.openstreetmap.org/node/5095969290"
+    },
+    {
+      "id": "way/398627900",
+      "name": "Parque de las iguanas o parque de tejelo",
+      "kind": "park",
+      "lat": 6.305361,
+      "lon": -75.5671926,
+      "osmUrl": "https://www.openstreetmap.org/way/398627900"
+    },
+    {
+      "id": "way/1127913313",
+      "name": "Parque de las Ilusiones",
+      "kind": "park",
+      "lat": 6.1674589,
+      "lon": -75.590408,
+      "osmUrl": "https://www.openstreetmap.org/way/1127913313"
+    },
+    {
+      "id": "way/32474547",
+      "name": "Parque de Las Luces",
+      "kind": "park",
+      "lat": 6.2460474,
+      "lon": -75.572301,
+      "osmUrl": "https://www.openstreetmap.org/way/32474547"
+    },
+    {
+      "id": "way/1161681744",
+      "name": "Parque de lo abuelos",
+      "kind": "park",
+      "lat": 6.3084007,
+      "lon": -75.5644652,
+      "osmUrl": "https://www.openstreetmap.org/way/1161681744"
+    },
+    {
+      "id": "way/736320336",
+      "name": "Parque de los 4 elementos",
+      "kind": "park",
+      "lat": 6.1528572,
+      "lon": -75.6126934,
+      "osmUrl": "https://www.openstreetmap.org/way/736320336"
+    },
+    {
+      "id": "way/1058688542",
+      "name": "Parque de los chorritos",
+      "kind": "park",
+      "lat": 6.1673238,
+      "lon": -75.5907943,
+      "osmUrl": "https://www.openstreetmap.org/way/1058688542"
+    },
+    {
+      "id": "way/30954416",
+      "name": "Parque de los Deseos",
+      "kind": "park",
+      "lat": 6.2684852,
+      "lon": -75.566128,
+      "osmUrl": "https://www.openstreetmap.org/way/30954416"
+    },
+    {
+      "id": "way/633510901",
+      "name": "Parque de los Enamorados",
+      "kind": "park",
+      "lat": 6.1768847,
+      "lon": -75.642161,
+      "osmUrl": "https://www.openstreetmap.org/way/633510901"
+    },
+    {
+      "id": "way/1302823690",
+      "name": "Parque de los Guayabos",
+      "kind": "park",
+      "lat": 6.2660585,
+      "lon": -75.5684614,
+      "osmUrl": "https://www.openstreetmap.org/way/1302823690"
+    },
+    {
+      "id": "way/417957514",
+      "name": "Parque de los Jubilados",
+      "kind": "park",
+      "lat": 6.2996401,
+      "lon": -75.573172,
+      "osmUrl": "https://www.openstreetmap.org/way/417957514"
+    },
+    {
+      "id": "way/142447003",
+      "name": "Parque de los Mangos",
+      "kind": "park",
+      "lat": 6.2445808,
+      "lon": -75.5848202,
+      "osmUrl": "https://www.openstreetmap.org/way/142447003"
+    },
+    {
+      "id": "way/32473520",
+      "name": "Parque de Los Pies Descalzos",
+      "kind": "park",
+      "lat": 6.2446759,
+      "lon": -75.5768759,
+      "osmUrl": "https://www.openstreetmap.org/way/32473520"
+    },
+    {
+      "id": "way/559806721",
+      "name": "Parque de los pimientos",
+      "kind": "park",
+      "lat": 6.2007239,
+      "lon": -75.5787646,
+      "osmUrl": "https://www.openstreetmap.org/way/559806721"
+    },
+    {
+      "id": "way/546647657",
+      "name": "Parque de los sentidos",
+      "kind": "park",
+      "lat": 6.2438414,
+      "lon": -75.6168527,
+      "osmUrl": "https://www.openstreetmap.org/way/546647657"
+    },
+    {
+      "id": "way/129725074",
+      "name": "Parque de los Urapanes",
+      "kind": "park",
+      "lat": 6.1728592,
+      "lon": -75.5906483,
+      "osmUrl": "https://www.openstreetmap.org/way/129725074"
+    },
+    {
+      "id": "way/1304644208",
+      "name": "Parque de Machado",
+      "kind": "park",
+      "lat": 6.3356627,
+      "lon": -75.5334454,
+      "osmUrl": "https://www.openstreetmap.org/way/1304644208"
+    },
+    {
+      "id": "way/156262421",
+      "name": "Parque de Milán",
+      "kind": "park",
+      "lat": 6.166732,
+      "lon": -75.5967579,
+      "osmUrl": "https://www.openstreetmap.org/way/156262421"
+    },
+    {
+      "id": "way/441790812",
+      "name": "Parque de Pilarica",
+      "kind": "park",
+      "lat": 6.2740762,
+      "lon": -75.5846291,
+      "osmUrl": "https://www.openstreetmap.org/way/441790812"
+    },
+    {
+      "id": "way/952814590",
+      "name": "Parque de Prado Centro",
+      "kind": "park",
+      "lat": 6.2629478,
+      "lon": -75.5602246,
+      "osmUrl": "https://www.openstreetmap.org/way/952814590"
+    },
+    {
+      "id": "way/124096180",
+      "name": "Parque de Robledo",
+      "kind": "park",
+      "lat": 6.2757546,
+      "lon": -75.5961493,
+      "osmUrl": "https://www.openstreetmap.org/way/124096180"
+    },
+    {
+      "id": "node/7352830218",
+      "name": "Parque de San Antonio",
+      "kind": "park",
+      "lat": 6.2014927,
+      "lon": -75.5906214,
+      "osmUrl": "https://www.openstreetmap.org/node/7352830218"
+    },
+    {
+      "id": "way/32525928",
+      "name": "Parque de San Antonio",
+      "kind": "park",
+      "lat": 6.2453966,
+      "lon": -75.5681395,
+      "osmUrl": "https://www.openstreetmap.org/way/32525928"
+    },
+    {
+      "id": "way/305032850",
+      "name": "Parque de San Joaquín",
+      "kind": "park",
+      "lat": 6.2447513,
+      "lon": -75.5873313,
+      "osmUrl": "https://www.openstreetmap.org/way/305032850"
+    },
+    {
+      "id": "way/378852525",
+      "name": "Parque de San Joaquín",
+      "kind": "park",
+      "lat": 6.2454964,
+      "lon": -75.5867028,
+      "osmUrl": "https://www.openstreetmap.org/way/378852525"
+    },
+    {
+      "id": "way/378853033",
+      "name": "Parque de San Joaquin 2",
+      "kind": "park",
+      "lat": 6.2441297,
+      "lon": -75.5877428,
+      "osmUrl": "https://www.openstreetmap.org/way/378853033"
+    },
+    {
+      "id": "way/431892207",
+      "name": "Parque de Santo Domingo Savio",
+      "kind": "park",
+      "lat": 6.2938173,
+      "lon": -75.5433762,
+      "osmUrl": "https://www.openstreetmap.org/way/431892207"
+    },
+    {
+      "id": "way/678218621",
+      "name": "Parque de Villas del carmen",
+      "kind": "park",
+      "lat": 6.1548009,
+      "lon": -75.6058987,
+      "osmUrl": "https://www.openstreetmap.org/way/678218621"
+    },
+    {
+      "id": "way/516695154",
+      "name": "parque de viviendas",
+      "kind": "park",
+      "lat": 6.192766,
+      "lon": -75.5964352,
+      "osmUrl": "https://www.openstreetmap.org/way/516695154"
+    },
+    {
+      "id": "way/32740548",
+      "name": "Parque del Ajedrez",
+      "kind": "park",
+      "lat": 6.2483838,
+      "lon": -75.6157435,
+      "osmUrl": "https://www.openstreetmap.org/way/32740548"
+    },
+    {
+      "id": "way/377762265",
+      "name": "Parque del Artista",
+      "kind": "park",
+      "lat": 6.1787057,
+      "lon": -75.6025073,
+      "osmUrl": "https://www.openstreetmap.org/way/377762265"
+    },
+    {
+      "id": "way/550994520",
+      "name": "Parque del Barrio Alfonso Lopez",
+      "kind": "park",
+      "lat": 6.2842586,
+      "lon": -75.5762169,
+      "osmUrl": "https://www.openstreetmap.org/way/550994520"
+    },
+    {
+      "id": "way/48571123",
+      "name": "Parque del Corregimiento de San Cristóbal",
+      "kind": "park",
+      "lat": 6.2775007,
+      "lon": -75.635716,
+      "osmUrl": "https://www.openstreetmap.org/way/48571123"
+    },
+    {
+      "id": "node/12057536169",
+      "name": "Parque del kai",
+      "kind": "park",
+      "lat": 6.2504311,
+      "lon": -75.5362064,
+      "osmUrl": "https://www.openstreetmap.org/node/12057536169"
+    },
+    {
+      "id": "way/32835949",
+      "name": "Parque del Periodista",
+      "kind": "park",
+      "lat": 6.2494002,
+      "lon": -75.5620201,
+      "osmUrl": "https://www.openstreetmap.org/way/32835949"
+    },
+    {
+      "id": "way/430065859",
+      "name": "Parque del Viento",
+      "kind": "park",
+      "lat": 6.2991948,
+      "lon": -75.5662762,
+      "osmUrl": "https://www.openstreetmap.org/way/430065859"
+    },
+    {
+      "id": "way/553803506",
+      "name": "Parque Ditaires",
+      "kind": "park",
+      "lat": 6.1686075,
+      "lon": -75.6274916,
+      "osmUrl": "https://www.openstreetmap.org/way/553803506"
+    },
+    {
+      "id": "node/11831314464",
+      "name": "Parque Ecologico El Pomal",
+      "kind": "park",
+      "lat": 6.1687905,
+      "lon": -75.641354,
+      "osmUrl": "https://www.openstreetmap.org/node/11831314464"
+    },
+    {
+      "id": "way/893582326",
+      "name": "Parque Ecológico El Salado",
+      "kind": "park",
+      "lat": 6.1381067,
+      "lon": -75.570767,
+      "osmUrl": "https://www.openstreetmap.org/way/893582326"
+    },
+    {
+      "id": "node/13201839701",
+      "name": "Parque Ecoparque",
+      "kind": "park",
+      "lat": 6.2571724,
+      "lon": -75.5385281,
+      "osmUrl": "https://www.openstreetmap.org/node/13201839701"
+    },
+    {
+      "id": "node/13201839801",
+      "name": "Parque Ecoparque (c)",
+      "kind": "park",
+      "lat": 6.2571724,
+      "lon": -75.5385281,
+      "osmUrl": "https://www.openstreetmap.org/node/13201839801"
+    },
+    {
+      "id": "way/838262616",
+      "name": "Parque El Acopio",
+      "kind": "park",
+      "lat": 6.2883266,
+      "lon": -75.5936499,
+      "osmUrl": "https://www.openstreetmap.org/way/838262616"
+    },
+    {
+      "id": "way/440890335",
+      "name": "Parque El Buen Paso y áreas arboladas de la quebrada Malpaso en Aures",
+      "kind": "park",
+      "lat": 6.2874866,
+      "lon": -75.59101,
+      "osmUrl": "https://www.openstreetmap.org/way/440890335"
+    },
+    {
+      "id": "way/109200138",
+      "name": "Parque El Calvario",
+      "kind": "park",
+      "lat": 6.2711986,
+      "lon": -75.5578531,
+      "osmUrl": "https://www.openstreetmap.org/way/109200138"
+    },
+    {
+      "id": "way/550921067",
+      "name": "Parque El Diamante",
+      "kind": "park",
+      "lat": 6.2850185,
+      "lon": -75.5868987,
+      "osmUrl": "https://www.openstreetmap.org/way/550921067"
+    },
+    {
+      "id": "way/347335327",
+      "name": "Parque El Emperador",
+      "kind": "park",
+      "lat": 6.2507407,
+      "lon": -75.5947917,
+      "osmUrl": "https://www.openstreetmap.org/way/347335327"
+    },
+    {
+      "id": "way/1315596884",
+      "name": "Parque el Faro",
+      "kind": "park",
+      "lat": 6.2520624,
+      "lon": -75.5382303,
+      "osmUrl": "https://www.openstreetmap.org/way/1315596884"
+    },
+    {
+      "id": "way/1203164901",
+      "name": "Parque El hormiguero",
+      "kind": "park",
+      "lat": 6.2350359,
+      "lon": -75.5634805,
+      "osmUrl": "https://www.openstreetmap.org/way/1203164901"
+    },
+    {
+      "id": "way/458759327",
+      "name": "Parque El Paraíso",
+      "kind": "park",
+      "lat": 6.177476,
+      "lon": -75.6540576,
+      "osmUrl": "https://www.openstreetmap.org/way/458759327"
+    },
+    {
+      "id": "way/28565493",
+      "name": "Parque El Poblado",
+      "kind": "park",
+      "lat": 6.2103558,
+      "lon": -75.5709708,
+      "osmUrl": "https://www.openstreetmap.org/way/28565493"
+    },
+    {
+      "id": "way/516691719",
+      "name": "parque el porvenir",
+      "kind": "park",
+      "lat": 6.1941676,
+      "lon": -75.5984301,
+      "osmUrl": "https://www.openstreetmap.org/way/516691719"
+    },
+    {
+      "id": "way/1286700798",
+      "name": "Parque El Romeral",
+      "kind": "park",
+      "lat": 6.1554764,
+      "lon": -75.6449814,
+      "osmUrl": "https://www.openstreetmap.org/way/1286700798"
+    },
+    {
+      "id": "node/9146859969",
+      "name": "Parque el Triangulo",
+      "kind": "park",
+      "lat": 6.2522519,
+      "lon": -75.606071,
+      "osmUrl": "https://www.openstreetmap.org/node/9146859969"
+    },
+    {
+      "id": "node/9198269670",
+      "name": "Parque El Triangulo",
+      "kind": "park",
+      "lat": 6.2526152,
+      "lon": -75.5960394,
+      "osmUrl": "https://www.openstreetmap.org/node/9198269670"
+    },
+    {
+      "id": "way/455877833",
+      "name": "Parque Erato Aves Maria",
+      "kind": "park",
+      "lat": 6.1488231,
+      "lon": -75.6162025,
+      "osmUrl": "https://www.openstreetmap.org/way/455877833"
+    },
+    {
+      "id": "way/305032439",
+      "name": "Parque Esquina",
+      "kind": "park",
+      "lat": 6.2436517,
+      "lon": -75.5868677,
+      "osmUrl": "https://www.openstreetmap.org/way/305032439"
+    },
+    {
+      "id": "way/141166140",
+      "name": "Parque Explora",
+      "kind": "park",
+      "lat": 6.2707974,
+      "lon": -75.5655578,
+      "osmUrl": "https://www.openstreetmap.org/way/141166140"
+    },
+    {
+      "id": "way/1468278845",
+      "name": "Parque Fabricato",
+      "kind": "park",
+      "lat": 6.3243471,
+      "lon": -75.559354,
+      "osmUrl": "https://www.openstreetmap.org/way/1468278845"
+    },
+    {
+      "id": "node/13234987602",
+      "name": "Parque faro dos",
+      "kind": "park",
+      "lat": 6.251675,
+      "lon": -75.5387876,
+      "osmUrl": "https://www.openstreetmap.org/node/13234987602"
+    },
+    {
+      "id": "way/347339794",
+      "name": "Parque Fátima",
+      "kind": "park",
+      "lat": 6.2367271,
+      "lon": -75.5837099,
+      "osmUrl": "https://www.openstreetmap.org/way/347339794"
+    },
+    {
+      "id": "way/430619908",
+      "name": "Parque Florencia",
+      "kind": "park",
+      "lat": 6.3079711,
+      "lon": -75.5705385,
+      "osmUrl": "https://www.openstreetmap.org/way/430619908"
+    },
+    {
+      "id": "way/733427073",
+      "name": "Parque florencia parte baja",
+      "kind": "park",
+      "lat": 6.3099489,
+      "lon": -75.5663712,
+      "osmUrl": "https://www.openstreetmap.org/way/733427073"
+    },
+    {
+      "id": "way/142548933",
+      "name": "Parque Florida Nueva",
+      "kind": "park",
+      "lat": 6.2528987,
+      "lon": -75.5897446,
+      "osmUrl": "https://www.openstreetmap.org/way/142548933"
+    },
+    {
+      "id": "way/550989137",
+      "name": "Parque Francisco Antonio Zea Etapa II",
+      "kind": "park",
+      "lat": 6.2835317,
+      "lon": -75.5735952,
+      "osmUrl": "https://www.openstreetmap.org/way/550989137"
+    },
+    {
+      "id": "way/550993221",
+      "name": "Parque FranciscoAntonio Zea Etapa I",
+      "kind": "park",
+      "lat": 6.2816599,
+      "lon": -75.5725561,
+      "osmUrl": "https://www.openstreetmap.org/way/550993221"
+    },
+    {
+      "id": "way/1493725084",
+      "name": "Parque Gimnasio Madre Laura",
+      "kind": "park",
+      "lat": 6.2861699,
+      "lon": -75.5632421,
+      "osmUrl": "https://www.openstreetmap.org/way/1493725084"
+    },
+    {
+      "id": "way/550742154",
+      "name": "parque goretti",
+      "kind": "park",
+      "lat": 6.3488861,
+      "lon": -75.5660199,
+      "osmUrl": "https://www.openstreetmap.org/way/550742154"
+    },
+    {
+      "id": "way/548696361",
+      "name": "Parque Guadalupe (Manrique)",
+      "kind": "park",
+      "lat": 6.2868983,
+      "lon": -75.5494913,
+      "osmUrl": "https://www.openstreetmap.org/way/548696361"
+    },
+    {
+      "id": "way/30890685",
+      "name": "Parque Iglesia del Perpetuo Socorro",
+      "kind": "park",
+      "lat": 6.2364703,
+      "lon": -75.5735137,
+      "osmUrl": "https://www.openstreetmap.org/way/30890685"
+    },
+    {
+      "id": "node/12063889069",
+      "name": "Parque infantil",
+      "kind": "park",
+      "lat": 6.2550135,
+      "lon": -75.5428759,
+      "osmUrl": "https://www.openstreetmap.org/node/12063889069"
+    },
+    {
+      "id": "node/13236359601",
+      "name": "Parque infantil",
+      "kind": "park",
+      "lat": 6.2486747,
+      "lon": -75.5387931,
+      "osmUrl": "https://www.openstreetmap.org/node/13236359601"
+    },
+    {
+      "id": "node/11773739769",
+      "name": "Parque Infantil",
+      "kind": "park",
+      "lat": 6.1874842,
+      "lon": -75.5415278,
+      "osmUrl": "https://www.openstreetmap.org/node/11773739769"
+    },
+    {
+      "id": "node/4334171392",
+      "name": "Parque Infantil",
+      "kind": "park",
+      "lat": 6.2904769,
+      "lon": -75.5408292,
+      "osmUrl": "https://www.openstreetmap.org/node/4334171392"
+    },
+    {
+      "id": "way/1493721687",
+      "name": "Parque Infantil",
+      "kind": "park",
+      "lat": 6.2811003,
+      "lon": -75.5656009,
+      "osmUrl": "https://www.openstreetmap.org/way/1493721687"
+    },
+    {
+      "id": "node/11773827770",
+      "name": "Parque infantil altos de la torre",
+      "kind": "park",
+      "lat": 6.2514699,
+      "lon": -75.5383711,
+      "osmUrl": "https://www.openstreetmap.org/node/11773827770"
+    },
+    {
+      "id": "way/1314641382",
+      "name": "Parque infantil el faro",
+      "kind": "park",
+      "lat": 6.2532145,
+      "lon": -75.538489,
+      "osmUrl": "https://www.openstreetmap.org/way/1314641382"
+    },
+    {
+      "id": "node/11773744370",
+      "name": "Parque infantil el pacifico",
+      "kind": "park",
+      "lat": 6.2496056,
+      "lon": -75.5383343,
+      "osmUrl": "https://www.openstreetmap.org/node/11773744370"
+    },
+    {
+      "id": "way/1316170898",
+      "name": "Parque infantil Escuela Altos de la Torre",
+      "kind": "park",
+      "lat": 6.2506762,
+      "lon": -75.5400374,
+      "osmUrl": "https://www.openstreetmap.org/way/1316170898"
+    },
+    {
+      "id": "way/914721740",
+      "name": "Parque Infantil los leÓN",
+      "kind": "park",
+      "lat": 6.3272479,
+      "lon": -75.5714181,
+      "osmUrl": "https://www.openstreetmap.org/way/914721740"
+    },
+    {
+      "id": "way/780900933",
+      "name": "Parque Inflexion",
+      "kind": "park",
+      "lat": 6.1913822,
+      "lon": -75.5777509,
+      "osmUrl": "https://www.openstreetmap.org/way/780900933"
+    },
+    {
+      "id": "way/466762037",
+      "name": "Parque Jardinera de Mascotas",
+      "kind": "park",
+      "lat": 6.2363401,
+      "lon": -75.5857582,
+      "osmUrl": "https://www.openstreetmap.org/way/466762037"
+    },
+    {
+      "id": "way/142506459",
+      "name": "Parque John F Kennedy",
+      "kind": "park",
+      "lat": 6.2593872,
+      "lon": -75.5995373,
+      "osmUrl": "https://www.openstreetmap.org/way/142506459"
+    },
+    {
+      "id": "way/230631344",
+      "name": "Parque Juanes de la Paz",
+      "kind": "park",
+      "lat": 6.2923734,
+      "lon": -75.5686731,
+      "osmUrl": "https://www.openstreetmap.org/way/230631344"
+    },
+    {
+      "id": "way/520160192",
+      "name": "Parque La 37",
+      "kind": "park",
+      "lat": 6.2073428,
+      "lon": -75.5668786,
+      "osmUrl": "https://www.openstreetmap.org/way/520160192"
+    },
+    {
+      "id": "way/35408651",
+      "name": "Parque La 84",
+      "kind": "park",
+      "lat": 6.2374943,
+      "lon": -75.6076659,
+      "osmUrl": "https://www.openstreetmap.org/way/35408651"
+    },
+    {
+      "id": "way/346607725",
+      "name": "Parque La Batea",
+      "kind": "park",
+      "lat": 6.2904822,
+      "lon": -75.5907335,
+      "osmUrl": "https://www.openstreetmap.org/way/346607725"
+    },
+    {
+      "id": "node/9130214503",
+      "name": "Parque La Castellana",
+      "kind": "park",
+      "lat": 6.2412508,
+      "lon": -75.603175,
+      "osmUrl": "https://www.openstreetmap.org/node/9130214503"
+    },
+    {
+      "id": "way/30431189",
+      "name": "Parque La Castellana",
+      "kind": "park",
+      "lat": 6.2393598,
+      "lon": -75.6076203,
+      "osmUrl": "https://www.openstreetmap.org/way/30431189"
+    },
+    {
+      "id": "way/347364107",
+      "name": "Parque La Colina",
+      "kind": "park",
+      "lat": 6.2236205,
+      "lon": -75.593406,
+      "osmUrl": "https://www.openstreetmap.org/way/347364107"
+    },
+    {
+      "id": "way/71224810",
+      "name": "Parque La Estrella",
+      "kind": "park",
+      "lat": 6.157614,
+      "lon": -75.6434197,
+      "osmUrl": "https://www.openstreetmap.org/way/71224810"
+    },
+    {
+      "id": "way/30603707",
+      "name": "Parque La Floresta",
+      "kind": "park",
+      "lat": 6.2557677,
+      "lon": -75.6016498,
+      "osmUrl": "https://www.openstreetmap.org/way/30603707"
+    },
+    {
+      "id": "way/33180908",
+      "name": "Parque la Matea",
+      "kind": "park",
+      "lat": 6.2418153,
+      "lon": -75.6015125,
+      "osmUrl": "https://www.openstreetmap.org/way/33180908"
+    },
+    {
+      "id": "way/123992412",
+      "name": "Parque La Milagrosa",
+      "kind": "park",
+      "lat": 6.2355732,
+      "lon": -75.5552062,
+      "osmUrl": "https://www.openstreetmap.org/way/123992412"
+    },
+    {
+      "id": "way/398768422",
+      "name": "Parque La Torre Efe Gomez",
+      "kind": "park",
+      "lat": 6.3101499,
+      "lon": -75.5765806,
+      "osmUrl": "https://www.openstreetmap.org/way/398768422"
+    },
+    {
+      "id": "way/441084622",
+      "name": "Parque Las Brisas",
+      "kind": "park",
+      "lat": 6.3095462,
+      "lon": -75.5615343,
+      "osmUrl": "https://www.openstreetmap.org/way/441084622"
+    },
+    {
+      "id": "way/234990225",
+      "name": "Parque Las Chimeneas",
+      "kind": "park",
+      "lat": 6.1925022,
+      "lon": -75.5926157,
+      "osmUrl": "https://www.openstreetmap.org/way/234990225"
+    },
+    {
+      "id": "way/346625676",
+      "name": "Parque Las Palomas",
+      "kind": "park",
+      "lat": 6.308029,
+      "lon": -75.5734889,
+      "osmUrl": "https://www.openstreetmap.org/way/346625676"
+    },
+    {
+      "id": "way/785222372",
+      "name": "Parque las Piedras",
+      "kind": "park",
+      "lat": 6.2652292,
+      "lon": -75.5939296,
+      "osmUrl": "https://www.openstreetmap.org/way/785222372"
+    },
+    {
+      "id": "way/785222375",
+      "name": "Parque Las Piedras",
+      "kind": "park",
+      "lat": 6.2654,
+      "lon": -75.5929491,
+      "osmUrl": "https://www.openstreetmap.org/way/785222375"
+    },
+    {
+      "id": "way/684679273",
+      "name": "Parque Lila",
+      "kind": "park",
+      "lat": 6.1522136,
+      "lon": -75.6067133,
+      "osmUrl": "https://www.openstreetmap.org/way/684679273"
+    },
+    {
+      "id": "way/736320327",
+      "name": "Parque Lila",
+      "kind": "park",
+      "lat": 6.1562237,
+      "lon": -75.6094518,
+      "osmUrl": "https://www.openstreetmap.org/way/736320327"
+    },
+    {
+      "id": "way/785460551",
+      "name": "Parque Lineal",
+      "kind": "park",
+      "lat": 6.2827489,
+      "lon": -75.5781163,
+      "osmUrl": "https://www.openstreetmap.org/way/785460551"
+    },
+    {
+      "id": "way/191782367",
+      "name": "Parque lineal Ciudad del Rio",
+      "kind": "park",
+      "lat": 6.2219271,
+      "lon": -75.5731555,
+      "osmUrl": "https://www.openstreetmap.org/way/191782367"
+    },
+    {
+      "id": "way/447851672",
+      "name": "Parque Lineal Francisco Antonio Zea",
+      "kind": "park",
+      "lat": 6.2849538,
+      "lon": -75.5749989,
+      "osmUrl": "https://www.openstreetmap.org/way/447851672"
+    },
+    {
+      "id": "way/366715628",
+      "name": "Parque Lineal Kennedy",
+      "kind": "park",
+      "lat": 6.2839468,
+      "lon": -75.5799402,
+      "osmUrl": "https://www.openstreetmap.org/way/366715628"
+    },
+    {
+      "id": "way/28566321",
+      "name": "Parque Lineal La Presidenta",
+      "kind": "park",
+      "lat": 6.207816,
+      "lon": -75.5699623,
+      "osmUrl": "https://www.openstreetmap.org/way/28566321"
+    },
+    {
+      "id": "way/550993805",
+      "name": "Parque Lineal La Quintana",
+      "kind": "park",
+      "lat": 6.2832325,
+      "lon": -75.5770857,
+      "osmUrl": "https://www.openstreetmap.org/way/550993805"
+    },
+    {
+      "id": "way/907188785",
+      "name": "Parque lineal Trianón",
+      "kind": "park",
+      "lat": 6.1580557,
+      "lon": -75.5934284,
+      "osmUrl": "https://www.openstreetmap.org/way/907188785"
+    },
+    {
+      "id": "way/754966210",
+      "name": "Parque lineal Tulio Ospina",
+      "kind": "park",
+      "lat": 6.3360961,
+      "lon": -75.5448961,
+      "osmUrl": "https://www.openstreetmap.org/way/754966210"
+    },
+    {
+      "id": "way/753136471",
+      "name": "Parque Lineal Villa Nueva",
+      "kind": "park",
+      "lat": 6.3492735,
+      "lon": -75.5152123,
+      "osmUrl": "https://www.openstreetmap.org/way/753136471"
+    },
+    {
+      "id": "way/398762971",
+      "name": "Parque los almendros",
+      "kind": "park",
+      "lat": 6.1686861,
+      "lon": -75.5950101,
+      "osmUrl": "https://www.openstreetmap.org/way/398762971"
+    },
+    {
+      "id": "relation/13508254",
+      "name": "Parque Los Cerros El Vergel",
+      "kind": "park",
+      "lat": 6.2316729,
+      "lon": -75.5433293,
+      "osmUrl": "https://www.openstreetmap.org/relation/13508254"
+    },
+    {
+      "id": "way/1286666596",
+      "name": "Parque Los Colores Prados de Sabaneta",
+      "kind": "park",
+      "lat": 6.148276,
+      "lon": -75.6232721,
+      "osmUrl": "https://www.openstreetmap.org/way/1286666596"
+    },
+    {
+      "id": "way/914721732",
+      "name": "Parque los leÓN",
+      "kind": "park",
+      "lat": 6.3271124,
+      "lon": -75.5718092,
+      "osmUrl": "https://www.openstreetmap.org/way/914721732"
+    },
+    {
+      "id": "way/1366084306",
+      "name": "Parque Los Pinos de la Cruz",
+      "kind": "park",
+      "lat": 6.2707689,
+      "lon": -75.5373808,
+      "osmUrl": "https://www.openstreetmap.org/way/1366084306"
+    },
+    {
+      "id": "way/545060939",
+      "name": "Parque Lourdes",
+      "kind": "park",
+      "lat": 6.2518941,
+      "lon": -75.5935267,
+      "osmUrl": "https://www.openstreetmap.org/way/545060939"
+    },
+    {
+      "id": "way/52302545",
+      "name": "Parque Madera",
+      "kind": "park",
+      "lat": 6.3145683,
+      "lon": -75.5563883,
+      "osmUrl": "https://www.openstreetmap.org/way/52302545"
+    },
+    {
+      "id": "way/178591115",
+      "name": "Parque Malibú",
+      "kind": "park",
+      "lat": 6.2373063,
+      "lon": -75.5892267,
+      "osmUrl": "https://www.openstreetmap.org/way/178591115"
+    },
+    {
+      "id": "way/344341616",
+      "name": "Parque Mayorca",
+      "kind": "park",
+      "lat": 6.2096705,
+      "lon": -75.5905346,
+      "osmUrl": "https://www.openstreetmap.org/way/344341616"
+    },
+    {
+      "id": "way/1467816992",
+      "name": "Parque Mesa",
+      "kind": "park",
+      "lat": 6.3395601,
+      "lon": -75.5619801,
+      "osmUrl": "https://www.openstreetmap.org/way/1467816992"
+    },
+    {
+      "id": "way/1489004598",
+      "name": "Parque Mini Juanes",
+      "kind": "park",
+      "lat": 6.3050186,
+      "lon": -75.5653017,
+      "osmUrl": "https://www.openstreetmap.org/way/1489004598"
+    },
+    {
+      "id": "way/1234466943",
+      "name": "Parque Mirador La Mansión",
+      "kind": "park",
+      "lat": 6.2597414,
+      "lon": -75.5578833,
+      "osmUrl": "https://www.openstreetmap.org/way/1234466943"
+    },
+    {
+      "id": "way/1203009708",
+      "name": "Parque Mundo San Remo",
+      "kind": "park",
+      "lat": 6.1432184,
+      "lon": -75.6221968,
+      "osmUrl": "https://www.openstreetmap.org/way/1203009708"
+    },
+    {
+      "id": "way/559528253",
+      "name": "Parque Natural Oviedo",
+      "kind": "park",
+      "lat": 6.1984189,
+      "lon": -75.5747391,
+      "osmUrl": "https://www.openstreetmap.org/way/559528253"
+    },
+    {
+      "id": "way/589704295",
+      "name": "Parque Norte",
+      "kind": "park",
+      "lat": 6.2724345,
+      "lon": -75.5679512,
+      "osmUrl": "https://www.openstreetmap.org/way/589704295"
+    },
+    {
+      "id": "way/689821964",
+      "name": "Parque Nuestra Señora del Carmen",
+      "kind": "park",
+      "lat": 6.3500127,
+      "lon": -75.5129889,
+      "osmUrl": "https://www.openstreetmap.org/way/689821964"
+    },
+    {
+      "id": "way/109200139",
+      "name": "Parque Obrero",
+      "kind": "park",
+      "lat": 6.2511986,
+      "lon": -75.5565473,
+      "osmUrl": "https://www.openstreetmap.org/way/109200139"
+    },
+    {
+      "id": "way/137616846",
+      "name": "Parque Obrero",
+      "kind": "park",
+      "lat": 6.1718649,
+      "lon": -75.6115617,
+      "osmUrl": "https://www.openstreetmap.org/way/137616846"
+    },
+    {
+      "id": "way/349521577",
+      "name": "Parque Olaya Herrera",
+      "kind": "park",
+      "lat": 6.2199275,
+      "lon": -75.585735,
+      "osmUrl": "https://www.openstreetmap.org/way/349521577"
+    },
+    {
+      "id": "way/1500799804",
+      "name": "Parque Origen",
+      "kind": "park",
+      "lat": 6.1998064,
+      "lon": -75.5785881,
+      "osmUrl": "https://www.openstreetmap.org/way/1500799804"
+    },
+    {
+      "id": "way/109028607",
+      "name": "Parque Pablo Tobón Uribe",
+      "kind": "park",
+      "lat": 6.2475254,
+      "lon": -75.5592092,
+      "osmUrl": "https://www.openstreetmap.org/way/109028607"
+    },
+    {
+      "id": "way/803429756",
+      "name": "Parque Pedregal",
+      "kind": "park",
+      "lat": 6.3022185,
+      "lon": -75.5711611,
+      "osmUrl": "https://www.openstreetmap.org/way/803429756"
+    },
+    {
+      "id": "way/1234466125",
+      "name": "Parque Pinar del Río",
+      "kind": "park",
+      "lat": 6.2158105,
+      "lon": -75.5718463,
+      "osmUrl": "https://www.openstreetmap.org/way/1234466125"
+    },
+    {
+      "id": "way/550989843",
+      "name": "Parque Pista de Patinaje",
+      "kind": "park",
+      "lat": 6.2835951,
+      "lon": -75.5726557,
+      "osmUrl": "https://www.openstreetmap.org/way/550989843"
+    },
+    {
+      "id": "way/1286700809",
+      "name": "Parque Pitriza",
+      "kind": "park",
+      "lat": 6.1562135,
+      "lon": -75.6363531,
+      "osmUrl": "https://www.openstreetmap.org/way/1286700809"
+    },
+    {
+      "id": "way/468944391",
+      "name": "Parque Principal",
+      "kind": "park",
+      "lat": 6.2070795,
+      "lon": -75.733435,
+      "osmUrl": "https://www.openstreetmap.org/way/468944391"
+    },
+    {
+      "id": "way/119189633",
+      "name": "Parque Principal de Bello",
+      "kind": "park",
+      "lat": 6.3349238,
+      "lon": -75.5582854,
+      "osmUrl": "https://www.openstreetmap.org/way/119189633"
+    },
+    {
+      "id": "way/689583525",
+      "name": "Parque Principal de la chinca",
+      "kind": "park",
+      "lat": 6.3428754,
+      "lon": -75.5499043,
+      "osmUrl": "https://www.openstreetmap.org/way/689583525"
+    },
+    {
+      "id": "way/137616885",
+      "name": "Parque Principal Itagüí",
+      "kind": "park",
+      "lat": 6.1723888,
+      "lon": -75.6094193,
+      "osmUrl": "https://www.openstreetmap.org/way/137616885"
+    },
+    {
+      "id": "way/358896762",
+      "name": "Parque Principal Sabaneta",
+      "kind": "park",
+      "lat": 6.1515735,
+      "lon": -75.6154274,
+      "osmUrl": "https://www.openstreetmap.org/way/358896762"
+    },
+    {
+      "id": "way/112119249",
+      "name": "Parque Principal San Antonio de Prado",
+      "kind": "park",
+      "lat": 6.1850951,
+      "lon": -75.656396,
+      "osmUrl": "https://www.openstreetmap.org/way/112119249"
+    },
+    {
+      "id": "way/430817529",
+      "name": "parque publico",
+      "kind": "park",
+      "lat": 6.2224621,
+      "lon": -75.6008897,
+      "osmUrl": "https://www.openstreetmap.org/way/430817529"
+    },
+    {
+      "id": "way/347367184",
+      "name": "Parque Publico",
+      "kind": "park",
+      "lat": 6.2197368,
+      "lon": -75.5937335,
+      "osmUrl": "https://www.openstreetmap.org/way/347367184"
+    },
+    {
+      "id": "way/1468027989",
+      "name": "Parque Puerto Bello",
+      "kind": "park",
+      "lat": 6.3293016,
+      "lon": -75.5586455,
+      "osmUrl": "https://www.openstreetmap.org/way/1468027989"
+    },
+    {
+      "id": "way/1005715466",
+      "name": "Parque Puntepiedra",
+      "kind": "park",
+      "lat": 6.2277959,
+      "lon": -75.5675033,
+      "osmUrl": "https://www.openstreetmap.org/way/1005715466"
+    },
+    {
+      "id": "node/11889474070",
+      "name": "Parque recreativo escolar",
+      "kind": "park",
+      "lat": 6.2550306,
+      "lon": -75.5428633,
+      "osmUrl": "https://www.openstreetmap.org/node/11889474070"
+    },
+    {
+      "id": "way/736320335",
+      "name": "Parque Restrepo Naranjo",
+      "kind": "park",
+      "lat": 6.1540039,
+      "lon": -75.6111629,
+      "osmUrl": "https://www.openstreetmap.org/way/736320335"
+    },
+    {
+      "id": "way/1467912551",
+      "name": "Parque Rincón Santo",
+      "kind": "park",
+      "lat": 6.3315577,
+      "lon": -75.560241,
+      "osmUrl": "https://www.openstreetmap.org/way/1467912551"
+    },
+    {
+      "id": "way/430623309",
+      "name": "Parque Rompoi 12 De Octubre",
+      "kind": "park",
+      "lat": 6.3034293,
+      "lon": -75.5746002,
+      "osmUrl": "https://www.openstreetmap.org/way/430623309"
+    },
+    {
+      "id": "way/1467371072",
+      "name": "Parque Rosalpi",
+      "kind": "park",
+      "lat": 6.3394172,
+      "lon": -75.5636926,
+      "osmUrl": "https://www.openstreetmap.org/way/1467371072"
+    },
+    {
+      "id": "node/11773714669",
+      "name": "Parque ruta de campeones, jardín circunvalar",
+      "kind": "park",
+      "lat": 6.2485495,
+      "lon": -75.5387808,
+      "osmUrl": "https://www.openstreetmap.org/node/11773714669"
+    },
+    {
+      "id": "node/9604597096",
+      "name": "Parque Sabaneta",
+      "kind": "park",
+      "lat": 6.1515951,
+      "lon": -75.6154192,
+      "osmUrl": "https://www.openstreetmap.org/node/9604597096"
+    },
+    {
+      "id": "node/9118913263",
+      "name": "Parque San  Clemente",
+      "kind": "park",
+      "lat": 6.266223,
+      "lon": -75.59251,
+      "osmUrl": "https://www.openstreetmap.org/node/9118913263"
+    },
+    {
+      "id": "way/113053214",
+      "name": "Parque San Agustín",
+      "kind": "park",
+      "lat": 6.3086384,
+      "lon": -75.5681035,
+      "osmUrl": "https://www.openstreetmap.org/way/113053214"
+    },
+    {
+      "id": "node/9143535220",
+      "name": "Parque San Javier",
+      "kind": "park",
+      "lat": 6.2554024,
+      "lon": -75.6123966,
+      "osmUrl": "https://www.openstreetmap.org/node/9143535220"
+    },
+    {
+      "id": "way/380638954",
+      "name": "Parque Santa Lucia",
+      "kind": "park",
+      "lat": 6.2586796,
+      "lon": -75.6075606,
+      "osmUrl": "https://www.openstreetmap.org/way/380638954"
+    },
+    {
+      "id": "way/451466492",
+      "name": "Parque Santa Maria de los angeles",
+      "kind": "park",
+      "lat": 6.1880136,
+      "lon": -75.5803286,
+      "osmUrl": "https://www.openstreetmap.org/way/451466492"
+    },
+    {
+      "id": "way/1293120510",
+      "name": "Parque Santa María de los Ángeles",
+      "kind": "park",
+      "lat": 6.1918022,
+      "lon": -75.5810841,
+      "osmUrl": "https://www.openstreetmap.org/way/1293120510"
+    },
+    {
+      "id": "way/380690888",
+      "name": "Parque Santa Rosa de Lima",
+      "kind": "park",
+      "lat": 6.2620317,
+      "lon": -75.6052941,
+      "osmUrl": "https://www.openstreetmap.org/way/380690888"
+    },
+    {
+      "id": "node/12709791505",
+      "name": "Parque Sector 1 La Divisa",
+      "kind": "park",
+      "lat": 6.2687958,
+      "lon": -75.6144709,
+      "osmUrl": "https://www.openstreetmap.org/node/12709791505"
+    },
+    {
+      "id": "way/369150961",
+      "name": "Parque Simón Bolivar",
+      "kind": "park",
+      "lat": 6.1784155,
+      "lon": -75.5989716,
+      "osmUrl": "https://www.openstreetmap.org/way/369150961"
+    },
+    {
+      "id": "way/263302292",
+      "name": "Parque Simona Duque",
+      "kind": "park",
+      "lat": 6.2469782,
+      "lon": -75.5582293,
+      "osmUrl": "https://www.openstreetmap.org/way/263302292"
+    },
+    {
+      "id": "way/142638246",
+      "name": "Parque Suramericana",
+      "kind": "park",
+      "lat": 6.2538592,
+      "lon": -75.5796334,
+      "osmUrl": "https://www.openstreetmap.org/way/142638246"
+    },
+    {
+      "id": "way/430617665",
+      "name": "Parque Tinajita",
+      "kind": "park",
+      "lat": 6.3055536,
+      "lon": -75.5723062,
+      "osmUrl": "https://www.openstreetmap.org/way/430617665"
+    },
+    {
+      "id": "way/1468577190",
+      "name": "Parque Toscana",
+      "kind": "park",
+      "lat": 6.3100818,
+      "lon": -75.5588723,
+      "osmUrl": "https://www.openstreetmap.org/way/1468577190"
+    },
+    {
+      "id": "way/1252129979",
+      "name": "Parque Urbano El Chinguí",
+      "kind": "park",
+      "lat": 6.1540169,
+      "lon": -75.576,
+      "osmUrl": "https://www.openstreetmap.org/way/1252129979"
+    },
+    {
+      "id": "way/1074652565",
+      "name": "Parque Urbano El Dorado",
+      "kind": "park",
+      "lat": 6.1655708,
+      "lon": -75.5872029,
+      "osmUrl": "https://www.openstreetmap.org/way/1074652565"
+    },
+    {
+      "id": "way/516691721",
+      "name": "parque villa del campo",
+      "kind": "park",
+      "lat": 6.1945711,
+      "lon": -75.6007008,
+      "osmUrl": "https://www.openstreetmap.org/way/516691721"
+    },
+    {
+      "id": "way/354622262",
+      "name": "Parque Villa Hermosa",
+      "kind": "park",
+      "lat": 6.2588914,
+      "lon": -75.5518374,
+      "osmUrl": "https://www.openstreetmap.org/way/354622262"
+    },
+    {
+      "id": "way/1243999555",
+      "name": "Parque Villa Mira",
+      "kind": "park",
+      "lat": 6.1612307,
+      "lon": -75.6397769,
+      "osmUrl": "https://www.openstreetmap.org/way/1243999555"
+    },
+    {
+      "id": "node/9115163852",
+      "name": "Parque Zona Verde",
+      "kind": "park",
+      "lat": 6.2547591,
+      "lon": -75.5795826,
+      "osmUrl": "https://www.openstreetmap.org/node/9115163852"
+    },
+    {
+      "id": "node/9081152505",
+      "name": "Parque/cancha El salvador",
+      "kind": "park",
+      "lat": 6.2376154,
+      "lon": -75.5608832,
+      "osmUrl": "https://www.openstreetmap.org/node/9081152505"
+    },
+    {
+      "id": "node/11773874569",
+      "name": "Parque/Sendero/Mirador el faro",
+      "kind": "park",
+      "lat": 6.2545226,
+      "lon": -75.5394603,
+      "osmUrl": "https://www.openstreetmap.org/node/11773874569"
+    },
+    {
+      "id": "way/1340584352",
+      "name": "Parquecito del Parque Lineal La Bermejala",
+      "kind": "park",
+      "lat": 6.277772,
+      "lon": -75.5661319,
+      "osmUrl": "https://www.openstreetmap.org/way/1340584352"
+    },
+    {
+      "id": "way/428106300",
+      "name": "Parques del Río",
+      "kind": "park",
+      "lat": 6.2435172,
+      "lon": -75.5795784,
+      "osmUrl": "https://www.openstreetmap.org/way/428106300"
+    },
+    {
+      "id": "way/858735797",
+      "name": "Parques del Río",
+      "kind": "park",
+      "lat": 6.243887,
+      "lon": -75.578551,
+      "osmUrl": "https://www.openstreetmap.org/way/858735797"
+    },
+    {
+      "id": "way/1320171794",
+      "name": "Parquesito VIlla Eloisa",
+      "kind": "park",
+      "lat": 6.1675696,
+      "lon": -75.6467554,
+      "osmUrl": "https://www.openstreetmap.org/way/1320171794"
+    },
+    {
+      "id": "node/13477377424",
+      "name": "Parroquia Nuestra Señora de Las Misericordias",
+      "kind": "library",
+      "lat": 6.2973668,
+      "lon": -75.5659221,
+      "osmUrl": "https://www.openstreetmap.org/node/13477377424"
+    },
+    {
+      "id": "way/1302823681",
+      "name": "Patio Central FCEN",
+      "kind": "park",
+      "lat": 6.2657801,
+      "lon": -75.5684682,
+      "osmUrl": "https://www.openstreetmap.org/way/1302823681"
+    },
+    {
+      "id": "way/430616757",
+      "name": "PAY Castilla",
+      "kind": "park",
+      "lat": 6.2977966,
+      "lon": -75.5717065,
+      "osmUrl": "https://www.openstreetmap.org/way/430616757"
+    },
+    {
+      "id": "way/914721745",
+      "name": "Piscina Publica Barrio Palmar de Serramonte",
+      "kind": "park",
+      "lat": 6.3272515,
+      "lon": -75.5706202,
+      "osmUrl": "https://www.openstreetmap.org/way/914721745"
+    },
+    {
+      "id": "way/314771434",
+      "name": "Pista Bicicletas",
+      "kind": "park",
+      "lat": 6.2327783,
+      "lon": -75.5887001,
+      "osmUrl": "https://www.openstreetmap.org/way/314771434"
+    },
+    {
+      "id": "relation/10597561",
+      "name": "Plaza Botero",
+      "kind": "park",
+      "lat": 6.2518294,
+      "lon": -75.5681986,
+      "osmUrl": "https://www.openstreetmap.org/relation/10597561"
+    },
+    {
+      "id": "way/690109127",
+      "name": "Plaza Cristo rey",
+      "kind": "park",
+      "lat": 6.3424367,
+      "lon": -75.5070104,
+      "osmUrl": "https://www.openstreetmap.org/way/690109127"
+    },
+    {
+      "id": "way/751663271",
+      "name": "Plaza de Bello",
+      "kind": "park",
+      "lat": 6.335714,
+      "lon": -75.555151,
+      "osmUrl": "https://www.openstreetmap.org/way/751663271"
+    },
+    {
+      "id": "way/218895104",
+      "name": "Plaza de la libertad",
+      "kind": "park",
+      "lat": 6.2446471,
+      "lon": -75.5746461,
+      "osmUrl": "https://www.openstreetmap.org/way/218895104"
+    },
+    {
+      "id": "way/754966211",
+      "name": "Plaza Norte Tulio Ospina",
+      "kind": "park",
+      "lat": 6.3367159,
+      "lon": -75.545024,
+      "osmUrl": "https://www.openstreetmap.org/way/754966211"
+    },
+    {
+      "id": "way/365494495",
+      "name": "Plaza Principal Tulio Ospina",
+      "kind": "park",
+      "lat": 6.3348285,
+      "lon": -75.547545,
+      "osmUrl": "https://www.openstreetmap.org/way/365494495"
+    },
+    {
+      "id": "way/754966214",
+      "name": "Plaza Skate Park",
+      "kind": "park",
+      "lat": 6.3362925,
+      "lon": -75.5457937,
+      "osmUrl": "https://www.openstreetmap.org/way/754966214"
+    },
+    {
+      "id": "way/1489637157",
+      "name": "plaza verde",
+      "kind": "park",
+      "lat": 6.1795243,
+      "lon": -75.5769356,
+      "osmUrl": "https://www.openstreetmap.org/way/1489637157"
+    },
+    {
+      "id": "way/437706252",
+      "name": "Plazoleta Carlos E. Restrepo",
+      "kind": "park",
+      "lat": 6.2570196,
+      "lon": -75.5784954,
+      "osmUrl": "https://www.openstreetmap.org/way/437706252"
+    },
+    {
+      "id": "way/1564456556",
+      "name": "Plazoleta Central Inteligente",
+      "kind": "park",
+      "lat": 6.1513847,
+      "lon": -75.6163097,
+      "osmUrl": "https://www.openstreetmap.org/way/1564456556"
+    },
+    {
+      "id": "way/551138326",
+      "name": "Plazoleta del Palacio del Justicia",
+      "kind": "park",
+      "lat": 6.2448709,
+      "lon": -75.5724341,
+      "osmUrl": "https://www.openstreetmap.org/way/551138326"
+    },
+    {
+      "id": "way/1378111900",
+      "name": "Plazoleta metrocable pilona 15",
+      "kind": "park",
+      "lat": 6.2692969,
+      "lon": -75.6138597,
+      "osmUrl": "https://www.openstreetmap.org/way/1378111900"
+    },
+    {
+      "id": "way/1385913687",
+      "name": "Plazoleta pilona 14 del metro",
+      "kind": "park",
+      "lat": 6.2675968,
+      "lon": -75.61387,
+      "osmUrl": "https://www.openstreetmap.org/way/1385913687"
+    },
+    {
+      "id": "node/13830867301",
+      "name": "Plazoleta, estación Santo Domingo",
+      "kind": "park",
+      "lat": 6.2932477,
+      "lon": -75.5415101,
+      "osmUrl": "https://www.openstreetmap.org/node/13830867301"
+    },
+    {
+      "id": "way/1160237680",
+      "name": "Plazuela Francisco Antonio Zea",
+      "kind": "park",
+      "lat": 6.2537845,
+      "lon": -75.5712886,
+      "osmUrl": "https://www.openstreetmap.org/way/1160237680"
+    },
+    {
+      "id": "way/542833523",
+      "name": "Plazuela Francisco Antonio Zea",
+      "kind": "park",
+      "lat": 6.2857202,
+      "lon": -75.5747946,
+      "osmUrl": "https://www.openstreetmap.org/way/542833523"
+    },
+    {
+      "id": "way/32526124",
+      "name": "Plazuela San Ignacio",
+      "kind": "park",
+      "lat": 6.2462625,
+      "lon": -75.5644712,
+      "osmUrl": "https://www.openstreetmap.org/way/32526124"
+    },
+    {
+      "id": "way/124826818",
+      "name": "Plazuela San José",
+      "kind": "park",
+      "lat": 6.2475356,
+      "lon": -75.5654866,
+      "osmUrl": "https://www.openstreetmap.org/way/124826818"
+    },
+    {
+      "id": "way/35414119",
+      "name": "Primer Parque de Laureles",
+      "kind": "park",
+      "lat": 6.2459039,
+      "lon": -75.5934711,
+      "osmUrl": "https://www.openstreetmap.org/way/35414119"
+    },
+    {
+      "id": "node/2431106842",
+      "name": "quebrada Grande",
+      "kind": "park",
+      "lat": 6.1440618,
+      "lon": -75.6616188,
+      "osmUrl": "https://www.openstreetmap.org/node/2431106842"
+    },
+    {
+      "id": "node/5902336941",
+      "name": "Quebrada La Bermejala",
+      "kind": "park",
+      "lat": 6.1361192,
+      "lon": -75.6453746,
+      "osmUrl": "https://www.openstreetmap.org/node/5902336941"
+    },
+    {
+      "id": "node/5902312959",
+      "name": "Quebrada La Chispa 1",
+      "kind": "park",
+      "lat": 6.1677903,
+      "lon": -75.6517707,
+      "osmUrl": "https://www.openstreetmap.org/node/5902312959"
+    },
+    {
+      "id": "node/5902315544",
+      "name": "Quebrada La Chispa 2",
+      "kind": "park",
+      "lat": 6.1710772,
+      "lon": -75.651867,
+      "osmUrl": "https://www.openstreetmap.org/node/5902315544"
+    },
+    {
+      "id": "node/5902297514",
+      "name": "Quebrada La Ospina",
+      "kind": "park",
+      "lat": 6.1622,
+      "lon": -75.6463115,
+      "osmUrl": "https://www.openstreetmap.org/node/5902297514"
+    },
+    {
+      "id": "way/398765320",
+      "name": "RODEO ALTO",
+      "kind": "park",
+      "lat": 6.2057385,
+      "lon": -75.608039,
+      "osmUrl": "https://www.openstreetmap.org/way/398765320"
+    },
+    {
+      "id": "way/616719645",
+      "name": "Rotonda Santa Gema",
+      "kind": "park",
+      "lat": 6.2387031,
+      "lon": -75.6029961,
+      "osmUrl": "https://www.openstreetmap.org/way/616719645"
+    },
+    {
+      "id": "node/12167325889",
+      "name": "Sala de Lectura",
+      "kind": "library",
+      "lat": 6.2694205,
+      "lon": -75.5646315,
+      "osmUrl": "https://www.openstreetmap.org/node/12167325889"
+    },
+    {
+      "id": "node/12639484957",
+      "name": "Sala japonesa",
+      "kind": "library",
+      "lat": 6.2239859,
+      "lon": -75.5985375,
+      "osmUrl": "https://www.openstreetmap.org/node/12639484957"
+    },
+    {
+      "id": "way/367492904",
+      "name": "Sala principal",
+      "kind": "library",
+      "lat": 6.2241325,
+      "lon": -75.5983151,
+      "osmUrl": "https://www.openstreetmap.org/way/367492904"
+    },
+    {
+      "id": "way/33177737",
+      "name": "Segundo Parque de Laureles",
+      "kind": "park",
+      "lat": 6.2450132,
+      "lon": -75.5970814,
+      "osmUrl": "https://www.openstreetmap.org/way/33177737"
+    },
+    {
+      "id": "way/398763442",
+      "name": "sendero sta. lucia",
+      "kind": "park",
+      "lat": 6.2588448,
+      "lon": -75.6127085,
+      "osmUrl": "https://www.openstreetmap.org/way/398763442"
+    },
+    {
+      "id": "way/109109478",
+      "name": "Torres de la Memoria BPP",
+      "kind": "library",
+      "lat": 6.2558628,
+      "lon": -75.5772889,
+      "osmUrl": "https://www.openstreetmap.org/way/109109478"
+    },
+    {
+      "id": "way/1492440540",
+      "name": "tribunas",
+      "kind": "park",
+      "lat": 6.2348413,
+      "lon": -75.5423946,
+      "osmUrl": "https://www.openstreetmap.org/way/1492440540"
+    },
+    {
+      "id": "way/689585441",
+      "name": "Tulio Ospina",
+      "kind": "park",
+      "lat": 6.3355548,
+      "lon": -75.5469627,
+      "osmUrl": "https://www.openstreetmap.org/way/689585441"
+    },
+    {
+      "id": "way/1077791200",
+      "name": "Un Mundo de Colores",
+      "kind": "library",
+      "lat": 6.1975812,
+      "lon": -75.6022465,
+      "osmUrl": "https://www.openstreetmap.org/way/1077791200"
+    },
+    {
+      "id": "node/5905660221",
+      "name": "Universidad Católica Luis Amigó",
+      "kind": "park",
+      "lat": 6.2590768,
+      "lon": -75.5837903,
+      "osmUrl": "https://www.openstreetmap.org/node/5905660221"
+    },
+    {
+      "id": "way/346618724",
+      "name": "UVA EL ENCANTO (unidad de vida articulada EPM)",
+      "kind": "park",
+      "lat": 6.3052901,
+      "lon": -75.5744309,
+      "osmUrl": "https://www.openstreetmap.org/way/346618724"
+    },
+    {
+      "id": "way/754626207",
+      "name": "UVA el Poblado",
+      "kind": "park",
+      "lat": 6.1969565,
+      "lon": -75.5617242,
+      "osmUrl": "https://www.openstreetmap.org/way/754626207"
+    },
+    {
+      "id": "way/293789067",
+      "name": "UVA La Libertad",
+      "kind": "park",
+      "lat": 6.2413969,
+      "lon": -75.5406604,
+      "osmUrl": "https://www.openstreetmap.org/way/293789067"
+    },
+    {
+      "id": "way/516691724",
+      "name": "villa sol parque recreativo",
+      "kind": "park",
+      "lat": 6.1951043,
+      "lon": -75.5996829,
+      "osmUrl": "https://www.openstreetmap.org/way/516691724"
+    },
+    {
+      "id": "way/440815775",
+      "name": "Villas de Confenalco",
+      "kind": "park",
+      "lat": 6.3476951,
+      "lon": -75.5693694,
+      "osmUrl": "https://www.openstreetmap.org/way/440815775"
+    },
+    {
+      "id": "way/804331975",
+      "name": "Wood",
+      "kind": "park",
+      "lat": 6.2902128,
+      "lon": -75.5499665,
+      "osmUrl": "https://www.openstreetmap.org/way/804331975"
+    },
+    {
+      "id": "way/428270450",
+      "name": "Y",
+      "kind": "park",
+      "lat": 6.3031058,
+      "lon": -75.5697734,
+      "osmUrl": "https://www.openstreetmap.org/way/428270450"
+    },
+    {
+      "id": "way/380638957",
+      "name": "Zona de Sombra",
+      "kind": "park",
+      "lat": 6.2596913,
+      "lon": -75.6079129,
+      "osmUrl": "https://www.openstreetmap.org/way/380638957"
+    },
+    {
+      "id": "way/381199988",
+      "name": "Zona de Sombra",
+      "kind": "park",
+      "lat": 6.2606244,
+      "lon": -75.6027052,
+      "osmUrl": "https://www.openstreetmap.org/way/381199988"
+    },
+    {
+      "id": "way/430382239",
+      "name": "Zona De Sombra",
+      "kind": "park",
+      "lat": 6.2604868,
+      "lon": -75.6071796,
+      "osmUrl": "https://www.openstreetmap.org/way/430382239"
+    },
+    {
+      "id": "way/379557347",
+      "name": "Zona de sombra / Cruce",
+      "kind": "park",
+      "lat": 6.2459652,
+      "lon": -75.5842937,
+      "osmUrl": "https://www.openstreetmap.org/way/379557347"
+    },
+    {
+      "id": "way/430671839",
+      "name": "Zona De Sombra / Patios comunes",
+      "kind": "park",
+      "lat": 6.2608922,
+      "lon": -75.6124405,
+      "osmUrl": "https://www.openstreetmap.org/way/430671839"
+    },
+    {
+      "id": "way/430973552",
+      "name": "Zona De Sombra / Patios comunes",
+      "kind": "park",
+      "lat": 6.2618815,
+      "lon": -75.613141,
+      "osmUrl": "https://www.openstreetmap.org/way/430973552"
+    },
+    {
+      "id": "way/1487499922",
+      "name": "zona verde",
+      "kind": "park",
+      "lat": 6.284362,
+      "lon": -75.5387471,
+      "osmUrl": "https://www.openstreetmap.org/way/1487499922"
+    },
+    {
+      "id": "way/785228708",
+      "name": "zona verde",
+      "kind": "park",
+      "lat": 6.2646113,
+      "lon": -75.5870793,
+      "osmUrl": "https://www.openstreetmap.org/way/785228708"
+    },
+    {
+      "id": "way/785228834",
+      "name": "zona verde",
+      "kind": "park",
+      "lat": 6.263624,
+      "lon": -75.5863752,
+      "osmUrl": "https://www.openstreetmap.org/way/785228834"
+    },
+    {
+      "id": "way/911357407",
+      "name": "zona verde",
+      "kind": "park",
+      "lat": 6.2288432,
+      "lon": -75.5920659,
+      "osmUrl": "https://www.openstreetmap.org/way/911357407"
+    },
+    {
+      "id": "way/1476574949",
+      "name": "Zona verde",
+      "kind": "park",
+      "lat": 6.29521,
+      "lon": -75.5814914,
+      "osmUrl": "https://www.openstreetmap.org/way/1476574949"
+    },
+    {
+      "id": "way/1477334958",
+      "name": "Zona verde",
+      "kind": "park",
+      "lat": 6.2928082,
+      "lon": -75.5845152,
+      "osmUrl": "https://www.openstreetmap.org/way/1477334958"
+    },
+    {
+      "id": "node/7345106685",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2288938,
+      "lon": -75.6049694,
+      "osmUrl": "https://www.openstreetmap.org/node/7345106685"
+    },
+    {
+      "id": "node/7368108538",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2556312,
+      "lon": -75.5903851,
+      "osmUrl": "https://www.openstreetmap.org/node/7368108538"
+    },
+    {
+      "id": "node/7368154525",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.256432,
+      "lon": -75.5912899,
+      "osmUrl": "https://www.openstreetmap.org/node/7368154525"
+    },
+    {
+      "id": "node/9115598820",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2503734,
+      "lon": -75.5835198,
+      "osmUrl": "https://www.openstreetmap.org/node/9115598820"
+    },
+    {
+      "id": "node/9118935458",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2674806,
+      "lon": -75.5956392,
+      "osmUrl": "https://www.openstreetmap.org/node/9118935458"
+    },
+    {
+      "id": "node/9118983435",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2687237,
+      "lon": -75.5951709,
+      "osmUrl": "https://www.openstreetmap.org/node/9118983435"
+    },
+    {
+      "id": "node/9128232094",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2621935,
+      "lon": -75.6019283,
+      "osmUrl": "https://www.openstreetmap.org/node/9128232094"
+    },
+    {
+      "id": "node/9180365031",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2527419,
+      "lon": -75.622231,
+      "osmUrl": "https://www.openstreetmap.org/node/9180365031"
+    },
+    {
+      "id": "node/9198280079",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2521182,
+      "lon": -75.5969009,
+      "osmUrl": "https://www.openstreetmap.org/node/9198280079"
+    },
+    {
+      "id": "node/9211410395",
+      "name": "Zona Verde",
+      "kind": "park",
+      "lat": 6.2582166,
+      "lon": -75.5828322,
+      "osmUrl": "https://www.openstreetmap.org/node/9211410395"
+    },
+    {
+      "id": "way/1488993536",
+      "name": "ZONA VERDE",
+      "kind": "park",
+      "lat": 6.2956524,
+      "lon": -75.5835553,
+      "osmUrl": "https://www.openstreetmap.org/way/1488993536"
+    },
+    {
+      "id": "node/13546400880",
+      "name": "Zona verde jardin",
+      "kind": "park",
+      "lat": 6.2929138,
+      "lon": -75.5840665,
+      "osmUrl": "https://www.openstreetmap.org/node/13546400880"
+    },
+    {
+      "id": "way/1476915245",
+      "name": "Zona verde parque",
+      "kind": "park",
+      "lat": 6.2932842,
+      "lon": -75.5838031,
+      "osmUrl": "https://www.openstreetmap.org/way/1476915245"
+    },
+    {
+      "id": "way/914736169",
+      "name": "Zona Verde Pública Barrio Palmar de Serramonte",
+      "kind": "park",
+      "lat": 6.3273445,
+      "lon": -75.5715534,
+      "osmUrl": "https://www.openstreetmap.org/way/914736169"
+    },
+    {
+      "id": "way/516695157",
+      "name": "zona verde viviendas",
+      "kind": "park",
+      "lat": 6.1923892,
+      "lon": -75.5972011,
+      "osmUrl": "https://www.openstreetmap.org/way/516695157"
+    }
+  ]
+}

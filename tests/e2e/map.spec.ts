@@ -66,8 +66,15 @@ test("ofrece las proyecciones oficiales aunque no haya conexión a Neon", async 
   await expect(detail).toContainText("2.274 habitantes proyectados más que en 2025");
   await expect(detail.getByRole("heading", { name: "Transporte dentro de la zona" })).toBeVisible();
   await expect(detail.getByRole("list", { name: "Puntos por modo" })).toHaveText("Metrocable · 2");
-  await expect(detail.getByRole("link", { name: "OpenStreetMap" })).toBeVisible();
+  await expect(detail.getByRole("link", { name: "OpenStreetMap", exact: true })).toBeVisible();
   await expect(detail.getByRole("link", { name: "Consultar cifras municipales" })).toHaveAttribute("href", "/seguridad");
+  const amenities = detail.getByRole("region", { name: "Servicios y espacios de la zona" });
+  await amenities.getByText("Bibliotecas · 2").click();
+  await expect(amenities.getByRole("link", { name: "Parque Biblioteca España" })).toBeVisible();
+  await expect(amenities.getByText("Parques · 10")).toBeVisible();
+  const download = await page.request.get("/datos/amenities-osm.json");
+  expect(download.ok()).toBe(true);
+  expect((await download.json()).license).toContain("/odbl/");
   await detail.getByLabel("Año de proyección").selectOption("2018");
   await expect(detail).toContainText("136.986 habitantes proyectados");
 });

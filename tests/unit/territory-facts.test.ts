@@ -32,3 +32,18 @@ it("deja explícita una observación ausente sin arrastrar la del año anterior"
   expect(buildTerritoryFacts(zone, 2020, snapshot).population).toBeNull();
   expect(buildTerritoryFacts(zone, 2018, snapshot).population).toMatchObject({ projected: 0, previousYear: null });
 });
+
+it("agrupa servicios interiores y distingue la falta de capa", () => {
+  const amenities = {
+    sourceTimestamp: snapshot.sourceTimestamp,
+    license: snapshot.license,
+    points: [
+      { id: "library-a", name: "Biblioteca", lat: 1, lon: 1, kind: "library" as const, osmUrl: "https://example.com/library" },
+      { id: "park-border", name: "Parque en el borde", lat: 0, lon: 1, kind: "park" as const, osmUrl: "https://example.com/park" },
+    ],
+  };
+  const facts = buildTerritoryFacts(zone, 2019, snapshot, amenities);
+  expect(facts.amenities?.byKind.library.map(({ name }) => name)).toEqual(["Biblioteca"]);
+  expect(facts.amenities?.byKind.park).toEqual([]);
+  expect(buildTerritoryFacts(zone, 2019, snapshot).amenities).toBeNull();
+});

@@ -65,3 +65,5 @@ La referencia poblacional del mapa se puede regenerar con npm run geo:population
 La vista /seguridad usa el consolidado anual de MEData. Ejecuta npm run data:security para volver a descargar y validar la referencia municipal versionada.
 
 En /mapa puedes activar la capa de transporte. Ejecuta npm run geo:transport para regenerar la descarga ODbL desde OpenStreetMap.
+
+Las fichas incluyen bibliotecas y parques con nombre cartografiados en OpenStreetMap. Ejecuta npm run geo:amenities para regenerar esta referencia con Overpass de OSM Colombia.
