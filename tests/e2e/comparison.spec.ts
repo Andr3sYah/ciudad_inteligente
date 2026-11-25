@@ -1,0 +1,15 @@
+import { expect, test } from "@playwright/test";
+
+test("compara dos zonas verificadas de forma pública y cambia el año", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Comparar población" }).click();
+  await expect(page.getByRole("heading", { name: "Comparar población" })).toBeVisible();
+  await page.getByLabel("Primera zona").selectOption("01");
+  await page.getByLabel("Segunda zona").selectOption("02");
+  await page.getByLabel("Año", { exact: true }).selectOption("2018");
+  await expect(page.getByRole("row", { name: /Popular/ })).toContainText("136.986");
+  await expect(page.getByRole("status")).toContainText("23.922 habitantes proyectados más que Santa Cruz");
+  await page.getByLabel("Año", { exact: true }).selectOption("2030");
+  await expect(page.getByRole("status")).toContainText("31.137 habitantes proyectados más que Santa Cruz");
+  await expect(page.getByRole("link", { name: "Fuente oficial de las proyecciones" })).toBeVisible();
+});

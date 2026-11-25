@@ -1,11 +1,10 @@
 import { Pool, type PoolClient } from "pg";
-import population from "@/data/population-reference.json";
+import { populationReference } from "@/data/population";
 import { medellinBounds, type TerritoryCollection } from "@/config/map";
 
 type TerritoryFeature = TerritoryCollection["features"][number];
 type BoundaryRow = Omit<TerritoryFeature["properties"], "updatedAt"> & Pick<TerritoryFeature, "geometry"> & { updatedAt: Date | null };
 let pool: Pool | undefined;
-const populationReference = population as TerritoryCollection;
 const featureKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
 
 function territoryResponse(data: TerritoryCollection, maxAge = 60) {

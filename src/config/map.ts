@@ -23,3 +23,11 @@ export interface MapTerritory {
 }
 
 export type TerritoryCollection = FeatureCollection<Polygon | MultiPolygon, MapTerritory>;
+
+export const populationStartYear = 2018;
+export const populationEndYear = 2030;
+
+export function populationProjection(series: number[], year: number) {
+  if (!Number.isInteger(year) || year < populationStartYear || year > populationEndYear) return undefined;
+  return series[year - populationStartYear];
+}

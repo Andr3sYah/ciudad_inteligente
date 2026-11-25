@@ -42,3 +42,7 @@ Se retiraron el panel y la API administrativa. La bitácora sigue en PostGIS y s
 F4-00 incorporó el producto vectorial DANE–Medellín de 2020 para 16 comunas y 5 corregimientos, bajo CC BY-SA 4.0. El mapa puede funcionar con esta referencia sin Neon y muestra una proyección anual con fuente y metodología. Se validaron 21 polígonos en PostGIS local y las cifras de Popular para dos años en el navegador. Los límites de barrios y veredas siguen pendientes de licencia.
 
 El .env corresponde a producción. Las pruebas se hacen en entornos aislados. La revisión de variables y los cambios en Vercel se concentran cerca del cierre del proyecto, previa autorización de despliegue.
+
+## Comparador de población
+
+F6-00 añade /comparador. La pantalla usa la referencia oficial del contrato DANE–Medellín de 2020 y permite elegir dos comunas o corregimientos y un año entre 2018 y 2030. Presenta las dos proyecciones, la diferencia en habitantes y la fuente. El comparador de indicadores múltiples sigue en F6-02.

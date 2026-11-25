@@ -11,6 +11,9 @@ export default function Home() {
       <Link href="/mapa" className="mt-6 inline-flex rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900">
         Abrir mapa
       </Link>
+      <Link href="/comparador" className="ml-3 mt-6 inline-flex rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">
+        Comparar población
+      </Link>
     </main>
   );
 }

@@ -1,0 +1,86 @@
+"use client";
+
+import { useId, useState } from "react";
+import { formatColombianNumber } from "@/config/project";
+import { populationEndYear, populationProjection, populationStartYear } from "@/config/map";
+
+export interface PopulationOption {
+  code: string;
+  name: string;
+  kind: "comuna" | "corregimiento";
+  projections: number[];
+}
+
+const years = Array.from({ length: populationEndYear - populationStartYear + 1 }, (_, index) => populationStartYear + index);
+const selectClass = "mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm";
+
+function TerritorySelect({ label, value, other, options, onChange }: {
+  label: string; value: string; other: string; options: PopulationOption[]; onChange: (code: string) => void;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-semibold">{label}</label>
+      <select id={id} className={selectClass} value={value} onChange={(event) => onChange(event.target.value)}>
+        {(["comuna", "corregimiento"] as const).map((kind) => (
+          <optgroup key={kind} label={kind === "comuna" ? "Comunas" : "Corregimientos"}>
+            {options.filter((option) => option.kind === kind).map((option) => (
+              <option key={option.code} value={option.code} disabled={option.code === other}>{option.name}</option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+export function PopulationComparison({ options }: { options: PopulationOption[] }) {
+  const [firstCode, setFirstCode] = useState(options[0]?.code ?? "");
+  const [secondCode, setSecondCode] = useState(options[1]?.code ?? "");
+  const [year, setYear] = useState(2026);
+  const first = options.find((option) => option.code === firstCode);
+  const second = options.find((option) => option.code === secondCode);
+  const firstTotal = first && populationProjection(first.projections, year);
+  const secondTotal = second && populationProjection(second.projections, year);
+  const canCompare = first && second && firstTotal !== undefined && secondTotal !== undefined;
+  return (
+    <section aria-label="Comparación por territorio" className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
+      <div className="grid gap-4 sm:grid-cols-[1fr_1fr_8rem]">
+        <TerritorySelect label="Primera zona" value={firstCode} other={secondCode} options={options} onChange={setFirstCode} />
+        <TerritorySelect label="Segunda zona" value={secondCode} other={firstCode} options={options} onChange={setSecondCode} />
+        <div>
+          <label htmlFor="comparison-year" className="text-sm font-semibold">Año</label>
+          <select id="comparison-year" className={selectClass} value={year} onChange={(event) => setYear(Number(event.target.value))}>
+            {years.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </div>
+      </div>
+      {canCompare && (
+        <div className="mt-6">
+          <table className="w-full text-left text-sm">
+            <caption className="pb-3 text-left text-base font-semibold">Habitantes proyectados en {year}</caption>
+            <thead className="border-b border-stone-200 text-stone-600">
+              <tr><th scope="col" className="pb-2">Zona</th><th scope="col" className="pb-2 text-right">Habitantes</th></tr>
+            </thead>
+            <tbody>
+              {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => (
+                <tr key={option.code} className="border-b border-stone-100">
+                  <th scope="row" className="py-3 font-medium">{option.name}</th>
+                  <td className="py-3 text-right tabular-nums">{formatColombianNumber(total)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-950">
+            {firstTotal === secondTotal
+              ? "Ambas zonas tienen la misma población proyectada."
+              : (firstTotal > secondTotal ? first.name : second.name) + " tiene " +
+                formatColombianNumber(Math.abs(firstTotal - secondTotal)) + " habitantes proyectados más que " +
+                (firstTotal > secondTotal ? second.name : first.name) + "."}
+          </p>
+        </div>
+      )}
+      {!canCompare && <p role="status" className="mt-4 text-sm text-stone-700">No hay proyección disponible para ambas zonas en ese año.</p>}
+    </section>
+  );
+}
