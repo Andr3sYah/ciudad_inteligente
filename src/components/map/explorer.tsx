@@ -20,6 +20,16 @@ const empty: TerritoryCollection = { type: "FeatureCollection", features: [] };
 const kinds = Object.keys(territoryKinds) as TerritoryKind[];
 const normalize = (value: string) => value.toLocaleLowerCase("es-CO").normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
+type TerritoryFeature = TerritoryCollection["features"][number];
+const zoneKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
+
+function writeZone(feature?: TerritoryFeature) {
+  const url = new URL(window.location.href);
+  if (feature) url.searchParams.set("zona", zoneKey(feature));
+  else url.searchParams.delete("zona");
+  window.history.replaceState(window.history.state, "", url);
+}
+
 export default function Explorer() {
   const [data, setData] = useState<TerritoryCollection>(empty);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
@@ -45,7 +55,18 @@ export default function Explorer() {
         if (!response.ok) throw new Error("Cartografía no disponible");
         return response.json() as Promise<TerritoryCollection>;
       })
-      .then((collection) => { setData(collection); setStatus("ready"); })
+      .then((collection) => {
+        if (controller.signal.aborted) return;
+        const key = new URL(window.location.href).searchParams.get("zona");
+        const linkedZone = collection.features.find((feature) => zoneKey(feature) === key);
+        setData(collection);
+        if (linkedZone) {
+          setKind(linkedZone.properties.kind);
+          setQuery("");
+          setSelected(linkedZone);
+        }
+        setStatus("ready");
+      })
       .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
     return () => controller.abort();
   }, []);
@@ -57,6 +78,12 @@ export default function Explorer() {
       .toSorted((a, b) => a.properties.name.localeCompare(b.properties.name, "es-CO")),
   }), [data, kind, query]);
   const current = selected && visible.features.includes(selected) ? selected : undefined;
+
+  function selectZone(feature: TerritoryFeature) {
+    setSelected(feature);
+    setSelectedStop(undefined);
+    writeZone(feature);
+  }
 
   return (
     <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
@@ -73,7 +100,7 @@ export default function Explorer() {
         </div>
         <div role="group" aria-label="Tipo de territorio" className="flex flex-wrap gap-1.5">
           {kinds.map((value) => (
-            <button type="button" key={value} aria-pressed={kind === value} onClick={() => { setKind(value); setSelected(undefined); }}
+            <button type="button" key={value} aria-pressed={kind === value} onClick={() => { setKind(value); setSelected(undefined); writeZone(); }}
               className="rounded-full border border-stone-300 px-3 py-1.5 text-xs aria-pressed:border-emerald-800 aria-pressed:bg-emerald-800 aria-pressed:text-white">
               {territoryKinds[value]}
             </button>
@@ -91,7 +118,7 @@ export default function Explorer() {
           <ul className="max-h-48 overflow-y-auto lg:max-h-64">
             {visible.features.map((feature) => (
               <li key={feature.properties.code}>
-                <button type="button" aria-pressed={current === feature} onClick={() => { setSelected(feature); setSelectedStop(undefined); }}
+                <button type="button" aria-pressed={current === feature} onClick={() => selectZone(feature)}
                   className="w-full rounded px-2 py-2 text-left text-sm hover:bg-stone-100 aria-pressed:bg-emerald-50">
                   {feature.properties.name}
                 </button>
@@ -111,7 +138,7 @@ export default function Explorer() {
           clearPoint={() => { setProximityPoint(undefined); setPickingPoint(false); }} />
       </section>
       <section aria-label="Mapa interactivo de Medellín" className="isolate h-[55vh] min-h-96 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:h-[66vh]">
-        <BaseMap data={visible} selected={current} select={(feature) => { setSelected(feature); setSelectedStop(undefined); }}
+        <BaseMap data={visible} selected={current} select={selectZone}
           stops={stops} selectedStop={selectedStop} selectStop={setSelectedStop}
           proximityPoint={proximityPoint} pickingPoint={pickingPoint} pickPoint={pickPoint} />
       </section>

@@ -67,3 +67,7 @@ La vista /seguridad usa el consolidado anual de MEData. Ejecuta npm run data:sec
 En /mapa puedes activar la capa de transporte. Ejecuta npm run geo:transport para regenerar la descarga ODbL desde OpenStreetMap.
 
 Las fichas incluyen bibliotecas y parques con nombre cartografiados en OpenStreetMap. Ejecuta npm run geo:amenities para regenerar esta referencia con Overpass de OSM Colombia.
+
+## Enlaces a fichas del mapa
+
+Al seleccionar una zona en /mapa, la URL conserva su tipo y código municipal. Puedes compartir la dirección o recargarla para volver a la misma ficha. La pantalla solo abre zonas presentes en el catálogo público.

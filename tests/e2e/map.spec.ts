@@ -132,3 +132,15 @@ test("ordena paradas cercanas desde un punto y las recalcula al cambiar de modo"
   await expect(map.locator(".proximity-point")).toBeVisible();
   await expect(nearest.getByRole("listitem")).toHaveCount(3);
 });
+
+test("abre y conserva un enlace directo a una ficha territorial", async ({ page }) => {
+  await page.goto("/mapa?zona=corregimiento%3A50");
+  const detail = page.getByRole("region", { name: "Ficha territorial" });
+  await expect(detail.getByRole("heading", { name: "San Sebastián de Palmitas" })).toBeVisible();
+  await page.getByRole("button", { name: "Comuna", exact: true }).click();
+  await expect(page).not.toHaveURL(/zona=/);
+  await page.getByRole("button", { name: "Popular", exact: true }).click();
+  await expect(page).toHaveURL(/zona=comuna%3A01/);
+  await page.reload();
+  await expect(detail.getByRole("heading", { name: "Popular" })).toBeVisible();
+});
