@@ -86,3 +86,37 @@ test("activa las paradas de transporte y filtra modos", async ({ page }) => {
   await toggle.uncheck();
   await expect(map.locator(".transport-stop")).toHaveCount(0);
 });
+
+test("ordena paradas cercanas desde un punto y las recalcula al cambiar de modo", async ({ page }) => {
+  await page.goto("/mapa");
+  const transport = page.getByRole("region", { name: "Transporte", exact: true });
+  const map = page.getByRole("region", { name: "Mapa interactivo de Medellín" });
+  await transport.getByLabel("Mostrar transporte en el mapa").check();
+  await transport.getByRole("button", { name: "Elegir punto de partida" }).click();
+  await map.getByRole("button", { name: "Usar centro del mapa" }).press("Enter");
+
+  const nearest = transport.getByRole("region", { name: "Paradas más cercanas" });
+  await expect(nearest.getByRole("listitem")).toHaveCount(3);
+  await expect(nearest.getByRole("listitem").first()).toContainText(/\d[\d,.]* (m|km)/);
+  await expect(map.locator(".proximity-point")).toBeVisible();
+  await expect.poll(async () => {
+    const marker = await map.locator(".proximity-point").boundingBox();
+    const box = await map.locator(".leaflet-container").boundingBox();
+    if (!marker || !box) return Infinity;
+    return Math.hypot(
+      (marker.x + marker.width / 2) - (box.x + box.width / 2),
+      (marker.y + marker.height / 2) - (box.y + box.height / 2),
+    );
+  }).toBeLessThan(7);
+  const firstMetro = await nearest.getByRole("button").first().innerText();
+  await transport.getByLabel("Tipo de transporte").selectOption("tram");
+  await expect(nearest.getByRole("button").first()).not.toHaveText(firstMetro);
+
+  await transport.getByRole("button", { name: "Borrar punto" }).click();
+  await expect(nearest).toHaveCount(0);
+  await expect(map.locator(".proximity-point")).toHaveCount(0);
+  await transport.getByRole("button", { name: "Elegir punto de partida" }).click();
+  await map.locator(".leaflet-container").click({ position: { x: 220, y: 190 } });
+  await expect(map.locator(".proximity-point")).toBeVisible();
+  await expect(nearest.getByRole("listitem")).toHaveCount(3);
+});

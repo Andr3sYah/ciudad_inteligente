@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
 
 import transportData from "../../../public/datos/transport-osm.json";
-import type { TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
+import type { MapPoint, TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
 import { TransportControls } from "./transport-controls";
 
 const transport = transportData as TransportSnapshot;
@@ -27,6 +27,13 @@ export default function Explorer() {
   const [showTransport, setShowTransport] = useState(false);
   const [transportMode, setTransportMode] = useState<TransportMode>("metro");
   const [selectedStop, setSelectedStop] = useState<TransportStop>();
+  const [proximityPoint, setProximityPoint] = useState<MapPoint>();
+  const [pickingPoint, setPickingPoint] = useState(false);
+  function pickPoint(point: MapPoint) {
+    setProximityPoint(point);
+    setPickingPoint(false);
+    setSelectedStop(undefined);
+  }
   const stops = showTransport ? transport.stops.filter((stop) => stop.mode === transportMode) : [];
   const [projectionYear, setProjectionYear] = useState(() => Math.min(2030, Math.max(2018, new Date().getUTCFullYear())));
   const [kind, setKind] = useState<TerritoryKind>("comuna");
@@ -120,13 +127,20 @@ export default function Explorer() {
           </ul>
         )}
         <TransportControls enabled={showTransport}
-          toggle={(enabled) => { setShowTransport(enabled); setSelectedStop(undefined); }}
+          toggle={(enabled) => {
+            setShowTransport(enabled);
+            setSelectedStop(undefined);
+            if (!enabled) { setPickingPoint(false); setProximityPoint(undefined); }
+          }}
           mode={transportMode} chooseMode={(mode) => { setTransportMode(mode); setSelectedStop(undefined); }}
-          selected={selectedStop} select={setSelectedStop} snapshot={transport} />
+          selected={selectedStop} select={setSelectedStop} snapshot={transport}
+          proximityPoint={proximityPoint} pickingPoint={pickingPoint} startPicking={() => setPickingPoint(true)}
+          clearPoint={() => { setProximityPoint(undefined); setPickingPoint(false); }} />
       </section>
       <section aria-label="Mapa interactivo de Medellín" className="isolate h-[55vh] min-h-96 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:h-[66vh]">
         <BaseMap data={visible} selected={current} select={(feature) => { setSelected(feature); setSelectedStop(undefined); }}
-          stops={stops} selectedStop={selectedStop} selectStop={setSelectedStop} />
+          stops={stops} selectedStop={selectedStop} selectStop={setSelectedStop}
+          proximityPoint={proximityPoint} pickingPoint={pickingPoint} pickPoint={pickPoint} />
       </section>
     </div>
   );

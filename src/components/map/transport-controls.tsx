@@ -1,8 +1,10 @@
 "use client";
 
-import { transportModes, transportSource, type TransportMode, type TransportSnapshot, type TransportStop } from "@/config/transport";
+import { transportModes, transportSource, type MapPoint, type TransportMode, type TransportSnapshot, type TransportStop } from "@/config/transport";
 
-export function TransportControls({ enabled, toggle, mode, chooseMode, selected, select, snapshot }: {
+import { formatTransportDistance, nearestTransportStops } from "@/services/transport-proximity";
+
+export function TransportControls({ enabled, toggle, mode, chooseMode, selected, select, snapshot, proximityPoint, pickingPoint, startPicking, clearPoint }: {
   enabled: boolean;
   toggle: (enabled: boolean) => void;
   mode: TransportMode;
@@ -10,8 +12,13 @@ export function TransportControls({ enabled, toggle, mode, chooseMode, selected,
   selected: TransportStop | undefined;
   select: (stop: TransportStop) => void;
   snapshot: TransportSnapshot;
+  proximityPoint: MapPoint | undefined;
+  pickingPoint: boolean;
+  startPicking: () => void;
+  clearPoint: () => void;
 }) {
   const stops = snapshot.stops.filter((stop) => stop.mode === mode);
+  const nearby = proximityPoint ? nearestTransportStops(proximityPoint, stops) : [];
   return (
     <section aria-label="Transporte" className="border-t border-stone-200 pt-3">
       <label className="flex items-center gap-2 text-sm font-semibold">
@@ -26,6 +33,33 @@ export function TransportControls({ enabled, toggle, mode, chooseMode, selected,
             className="mt-1 w-full rounded border border-stone-300 bg-white px-2 py-1.5 text-sm">
             {Object.entries(transportModes).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
           </select>
+          <div className="my-3 rounded-lg bg-stone-50 p-2.5">
+            <div className="flex flex-wrap gap-3 text-sm font-medium">
+              <button type="button" className="text-emerald-900 underline" disabled={pickingPoint} onClick={startPicking}>
+                Elegir punto de partida
+              </button>
+              {(proximityPoint || pickingPoint) && (
+                <button type="button" className="text-stone-700 underline" onClick={clearPoint}>Borrar punto</button>
+              )}
+            </div>
+            {pickingPoint && <p role="status" className="mt-2 text-xs">Haz clic en el mapa o usa su centro.</p>}
+            {nearby.length > 0 && (
+              <section aria-label="Paradas más cercanas" className="mt-3 text-sm">
+                <h2 className="font-semibold">Paradas más cercanas</h2>
+                <p className="mt-1 text-xs text-stone-600">Distancia en línea recta.</p>
+                <ol className="mt-1">
+                  {nearby.map(({ stop, meters }) => (
+                    <li key={stop.id}>
+                      <button type="button" onClick={() => select(stop)}
+                        className="flex w-full items-baseline justify-between gap-2 rounded py-1 text-left text-emerald-900 hover:underline">
+                        <span>{stop.name}</span><span className="shrink-0">{formatTransportDistance(meters)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+          </div>
           <ul className="mt-2 max-h-36 overflow-y-auto" aria-label="Estaciones y paradas">
             {stops.map((stop) => (
               <li key={stop.id}>

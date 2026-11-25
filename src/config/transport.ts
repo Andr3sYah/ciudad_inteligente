@@ -11,12 +11,15 @@ export const transportModes = {
 
 export type TransportMode = keyof typeof transportModes;
 
-export interface TransportStop {
+export interface MapPoint {
+  lat: number;
+  lon: number;
+}
+
+export interface TransportStop extends MapPoint {
   id: string;
   name: string;
   mode: TransportMode;
-  lat: number;
-  lon: number;
   osmUrl: string;
 }
 

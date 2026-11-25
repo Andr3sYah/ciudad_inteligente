@@ -5,7 +5,8 @@ import { useEffect } from "react";
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { medellinBounds, type TerritoryCollection } from "@/config/map";
 
-import type { TransportStop } from "@/config/transport";
+import type { MapPoint, TransportStop } from "@/config/transport";
+import { ProximityPoint } from "./proximity-point";
 import { TransportLayer } from "./transport-layer";
 
 type Feature = TerritoryCollection["features"][number];
@@ -22,16 +23,19 @@ function FocusTerritory({ selected }: { selected: Feature | undefined }) {
   return null;
 }
 
-export default function BaseMap({ data, selected, select, stops, selectedStop, selectStop }: {
+export default function BaseMap({ data, selected, select, stops, selectedStop, selectStop, proximityPoint, pickingPoint, pickPoint }: {
   data: TerritoryCollection;
   selected: Feature | undefined;
   select: (feature: Feature) => void;
   stops: TransportStop[];
   selectedStop: TransportStop | undefined;
   selectStop: (stop: TransportStop) => void;
+  proximityPoint: MapPoint | undefined;
+  pickingPoint: boolean;
+  pickPoint: (point: MapPoint) => void;
 }) {
   return (
-    <MapContainer bounds={bounds} minZoom={10} scrollWheelZoom={false} className="h-full w-full">
+    <MapContainer bounds={bounds} minZoom={10} scrollWheelZoom={false} className={pickingPoint ? "h-full w-full !cursor-crosshair" : "h-full w-full"}>
       <TileLayer
         attribution={'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -47,11 +51,12 @@ export default function BaseMap({ data, selected, select, stops, selectedStop, s
         }}
         eventHandlers={{ click: (event) => {
           const feature = event.propagatedFrom?.feature as Feature | undefined;
-          if (feature) select(feature);
+          if (feature && !pickingPoint) select(feature);
         } }}
       />
       <FocusTerritory selected={selected} />
-      {stops.length > 0 && <TransportLayer stops={stops} selected={selectedStop} select={selectStop} />}
+      <ProximityPoint point={proximityPoint} picking={pickingPoint} onPick={pickPoint} />
+      {stops.length > 0 && <TransportLayer stops={stops} selected={selectedStop} select={(stop) => { if (!pickingPoint) selectStop(stop); }} />}
     </MapContainer>
   );
 }

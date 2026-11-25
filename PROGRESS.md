@@ -54,3 +54,7 @@ F4-05 añadió /seguridad con las siete conductas del consolidado anual SISC–M
 ## Transporte en el mapa
 
 F4-06 añadió una capa opcional de OpenStreetMap, con 47 puntos de referencia, filtro por modo y descarga bajo ODbL. Se verificaron la descarga de Overpass, la conciliación de duplicados cercanos y el uso del filtro en navegador. La capa municipal y el análisis de accesibilidad de F4-02 siguen pendientes.
+
+## Cercanía al transporte
+
+F4-07 añadió una consulta local de las tres paradas más cercanas del modo seleccionado. Se elige un punto por clic o con el centro del mapa. Se verificaron el orden de distancias, las unidades, la posición del marcador y el recálculo al cambiar de modo. El resultado mide distancia en línea recta. Los recorridos y tiempos reales quedan pendientes.
