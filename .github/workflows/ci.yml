@@ -1,0 +1,47 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+
+  postgis:
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: local-ci
+        options: >-
+          --health-cmd "pg_isready -U postgres -h 127.0.0.1"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar migración y permisos
+        env:
+          POSTGIS_CONTAINER: ${{ job.services.postgis.id }}
+        run: |
+          docker exec "$POSTGIS_CONTAINER" createdb -U postgres --template=template0 ciudad_reference
+          docker cp db "$POSTGIS_CONTAINER:/tmp/ciudad-db"
+          docker cp tests/integration/reference.sql "$POSTGIS_CONTAINER:/tmp/ciudad-reference.sql"
+          docker exec "$POSTGIS_CONTAINER" psql -X -U postgres -d ciudad_reference -f /tmp/ciudad-db/migrate.sql
+          docker exec "$POSTGIS_CONTAINER" psql -X -U postgres -d ciudad_reference -f /tmp/ciudad-db/migrate.sql
+          docker exec "$POSTGIS_CONTAINER" psql -X -U postgres -d ciudad_reference -f /tmp/ciudad-reference.sql

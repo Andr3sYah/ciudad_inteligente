@@ -1,0 +1,79 @@
+# Evaluador inteligente de barrios de Medellín
+
+Propuesta del 25 de noviembre de 2026. Plan aprobado el 25 de noviembre de 2026.
+
+## Producto y alcance
+
+Plataforma pública en español colombiano para explorar y comparar barrios, comunas, corregimientos y veredas al decidir dónde vivir, estudiar, trabajar o emprender. La información se recoge y actualiza automáticamente. La primera entrega útil será un mapa con límites oficiales, buscador, capas municipales verificadas y fichas territoriales con fuente y fecha. Las ampliaciones incorporarán seguridad, movilidad, servicios, ambiente, noticias, percepción, indicadores, comparador y administración.
+
+Requisitos funcionales: inicio con buscador, resumen urbano y noticias; mapa con selección, leyendas, filtros temáticos y temporales, marcadores y mapas de calor sujetos a cobertura; fichas con históricos y fuentes; comparador de dos o más zonas con gráficos y explicación; noticias y eventos filtrables con enlaces originales; panel restringido con estado de fuentes, credenciales, ejecuciones, cantidades, errores y sincronización manual.
+
+Requisitos no funcionales: acceso público anónimo, diseño adaptable y navegación por teclado, formatos `es-CO` y zona horaria `America/Bogota`, soporte futuro para otras ciudades, trazabilidad de registros, secretos de servidor, procesos reintentables e idempotentes, cuotas y retención configurables. Sin contrataciones de pago sin aprobación.
+
+## Arquitectura propuesta
+
+Un único proyecto Next.js App Router, React, TypeScript estricto y Tailwind. React Leaflet y OSM para el mapa, Turf.js para operaciones de presentación, PostGIS para operaciones espaciales autoritativas y Recharts para series y comparación. Node.js 20.20.2 y npm 10.8.2 están disponibles en el equipo. La fase de arranque fijará versiones compatibles y un archivo de bloqueo.
+
+Rutas en `src/app`: inicio, mapa, barrios, comparador, noticias y admin. Route handlers para búsqueda, geometrías por área visible, fichas, indicadores, noticias, comparación y sincronización autorizada. Componentes de mapa con carga dinámica. Consultas de servidor paginadas y cacheadas, con agrupación de marcadores y geometrías de lectura simplificadas por nivel de zoom. El mapa obtiene teselas de OSM dentro de su política de uso.
+
+Adaptadores por fuente en `src/services/sources`, validación Zod, Cheerio para HTML permitido y Playwright para extracción solo si resulta necesario y autorizado por la fuente. Flujo independiente del tráfico público: leer con límites y timeout, validar, normalizar, deduplicar, clasificar, asociar geografía, actualizar transaccionalmente, recalcular indicadores afectados y registrar resultados. Repositorios parametrizan SQL. Aplicar listas de hosts y rutas, límites de redirección y tamaño contra SSRF, sanitización de texto y enlaces externos, rate limiting y permisos por rol. Un ejecutor TypeScript ofrece CLI y puede invocarse mediante programador externo o endpoint firmado, con bloqueo por fuente, cursores y reintentos acotados.
+
+## Diseño de datos
+
+PostgreSQL en Neon. La conexión configurada usa pool y superó una lectura. PostGIS 3.6.4 está disponible en el servidor y su instalación pertenece a la primera migración tras la aprobación. Guardar SQL versionado en `db/migrations`; usar conexión directa para migrar. Separar roles de migración, ingesta y lectura, aplicar privilegios mínimos y RLS en tablas con visibilidad diferenciada. Probar el acceso con los roles efectivos.
+
+| Conjunto | Identidad y relaciones |
+| --- | --- |
+| `cities`, `territories` | Ciudad por código oficial. Territorio por ciudad, tipo y código oficial. Padre cuando se pueda validar, con tipos comuna, corregimiento, barrio y vereda. Geometría multipolígono 4326 y revisión de fuente. |
+| `data_sources`, `sync_jobs`, `sync_logs` | Fuente, URL, licencia, frecuencia y cobertura. Ejecución por lote con estado, intentos, cantidades, cursor, fechas y errores sanitizados. |
+| `points_of_interest`, `transport_stations` | ID externo por fuente, tipo, geometría, territorio y fecha. Estación como subtipo de punto si el esquema verificado lo permite. |
+| `population_statistics`, `crime_statistics`, `mobility_records`, `environmental_records`, `risk_zones` | Crear solo con contrato verificado. Observación por fuente, periodo, ámbito, métrica y unidad, estación o polígono cuando corresponda. Población por territorio y periodo solo con denominador oficial compatible. |
+| `news_articles`, `events`, `social_reports` | URL canónica o ID de origen, fecha, tema, relación a evento, territorio mencionado y confianza. Conservar metadatos mínimos y enlaces. |
+| `neighborhood_indicators`, `neighborhood_scores` | Territorio, periodo, cobertura, confianza y versión de fórmula. Guardar resultados base si su volumen lo justifica y calcular perfiles personalizados a partir de ellos. |
+
+FK, restricciones de tipos y rangos, índices GiST para geometrías y B-tree para fuente, territorio y periodo. Validar geometrías y asignar puntos con `ST_Covers`, registrando candidatos ambiguos en bordes. Distancias geodésicas como proximidad en línea recta. Añadir registro de procedencia, identificador externo o huella estable, timestamps y periodos. Las sincronizaciones repetidas actualizan por clave estable y conservan el historial analítico por periodo. Medir tamaño, transferencia y cómputo antes de ampliar históricos.
+
+## Tareas, dependencias y aceptación
+
+Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEADO.
+
+| ID | Tarea y subtareas | Depende de | Estado | Criterios y pruebas |
+| --- | --- | --- | --- | --- |
+| F1-01 | Inventario de Git, entorno y secretos | — | COMPLETADO | Comprobar exclusión de .env y presencia de Node/npm. |
+| F1-02 | Pruebas acotadas de fuentes y credenciales, registro de límites | F1-01 | COMPLETADO | Registrar resultados incluidos fallos, contratos parciales y condiciones de habilitación. |
+| F1-03 | Arquitectura, modelo, riesgos y plan | F1-02 | COMPLETADO | Plan y catálogo documentados en el repositorio. |
+| F1-04 | Aprobar alcance y orden | F1-03 | COMPLETADO | Aprobación explícita antes de implementar. |
+| F2-01 | Next.js, TypeScript estricto, Tailwind, ESLint, Vitest, Playwright y CI | F1-04 | COMPLETADO | Instalar con lockfile y ejecutar lint, tipos, pruebas y build desde clon limpio. |
+| F2-02 | Neon directo, migraciones, PostGIS, roles, RLS y tablas de referencia | F2-01 | COMPLETADO | Migración repetible en entorno aislado. Pruebas de permisos, constraints y plan de consultas espaciales. |
+| F2-03 | Importar GeoMedellín y conciliar códigos, vigencia y jerarquías | F2-02 | BLOQUEADO | Validar licencia, conteos por subtipo, geometrías, códigos padre y dos importaciones idempotentes. |
+| F3-01 | Inicio, buscador, mapa OSM, áreas y ficha básica | F2-03 | BLOQUEADO | Playwright verifica móvil, teclado, clic en polígonos, búsqueda, estados vacíos y fuente visible. |
+| F3-02 | Capas, leyendas, marcadores y filtros; calor sujeto a cobertura | F3-01 | PENDIENTE | Pruebas de bbox, paginación, rendimiento y diversidad de capas; cada capa habilitada requiere fuente validada. |
+| F4-01 | Hurto, homicidio, otras categorías SISC y población | F2-03 | PENDIENTE | Confirmar contratos y licencias por recurso. Publicar agregados mensuales/anuales al nivel confirmado; probar denominadores y privacidad. |
+| F4-02 | Transporte y servicios municipales; ampliar con Overpass cuando responda | F2-03 | PENDIENTE | Validar estaciones, atributos y subtipos, prueba espacial en bordes y distinguir proximidad de rutas. |
+| F4-03 | Ambiente, riesgos, zonas verdes, ruido y temperatura según fuente | F2-03 | PENDIENTE | Verificar capa, vigencia y licencia por amenaza. Mostrar mediciones por estación y alcance real; pruebas de faltantes. |
+| F5-01 | GDELT, metadatos de noticias, eventos y clasificación por tema | F2-03 | PENDIENTE | Habilitar tras respuesta válida y muestra local. Probar canonicalización, duplicados, categorías y topónimos ambiguos. |
+| F5-02 | Bluesky y evaluación de Meta, YouTube y TikTok | F2-03 | PENDIENTE | Habilitar cada fuente solo al verificar permisos, muestra y cuota. Probar referencias geográficas y preservar distinción entre publicaciones, noticias y hechos oficiales. |
+| F6-01 | Metodología y cálculo de indicadores | F4-01, F4-02, F4-03 | PENDIENTE | Fórmulas, periodos y umbrales versionados. Probar ausencia, cero observado, confianza y nivel territorial. Percepción depende además de F5-02. |
+| F6-02 | Comparador, históricos y perfiles | F3-01, F6-01 | PENDIENTE | Playwright valida dos o más barrios, perfiles estudiante, trabajador, familia, adulto mayor, emprendedor y personalizado. Mostrar contribuciones y faltantes. |
+| F7-01 | Evaluación de NLP local y resúmenes con fuentes | F5-01 o F5-02 con muestra válida | PENDIENTE | Comparar reglas con Transformers.js en muestra etiquetada en español; medir precisión, memoria y latencia antes de activar. |
+| F8-01 | CLI, programador, admin y observabilidad | F2-02 | PENDIENTE | Probar autorización, carreras, reintentos, recuperación, secretos redactados y revisión de cuotas. Activar tareas por fuente validada. |
+| F9-01 | Accesibilidad, seguridad, carga, regresión y despliegue | F3–F8 para capacidades incluidas | PENDIENTE | CI verde, prueba de humo en entorno de despliegue, manual de operación y verificación del plan gratuito. |
+
+## Metodología y control de entrega
+
+Indicadores 0–100 únicamente con datos, periodo y fórmula verificables. Usar tasas por 100.000 habitantes cuando coincidan territorio y periodo poblacional. Documentar orientación, límites de normalización y cobertura; calibrar antes de publicar. Para la puntuación general, calcular media ponderada de indicadores comparables disponibles y mostrar el peso cubierto sobre el total, sujeto a un mínimo de cobertura validado. Conservar conteos oficiales, noticias y percepción con su procedencia. La percepción es una muestra de publicaciones, con confianza de clasificación y sin inferir el lugar de publicación a partir del texto.
+
+Programación inicial: noticias y redes cada seis horas cuando exista acceso; seguridad y movilidad semanalmente; infraestructura mensualmente; ambiente según el productor; límites cuando cambien; recalcular tras la ingesta. Usar frecuencia real y cuotas para ajustar cada intervalo.
+
+En cada fase ejecutar Vitest, ESLint, TypeScript y build; Playwright desde F3 para flujos y desde F2 para el arranque. Pruebas unitarias con fixtures, integración con PostgreSQL/PostGIS aislado y pruebas en vivo separadas con solicitudes acotadas. Registrar fallos y comandos en PROGRESS.md. Antes de cada tarea revisar dependencias y estado, marcar EN PROGRESO, validar aceptación, actualizar documentación y marcar COMPLETADO. Documentar y someter a aprobación cambios importantes de alcance, arquitectura o costo.
+
+## Riesgos y mitigación
+
+- Disponibilidad o cuota externa: conservar último lote válido con fecha, deshabilitar capas sin cobertura y reintentar dentro de presupuesto.
+- Capas territoriales con versiones distintas: cotejar tipologías y jerarquía; las cifras de respuesta incluyen todos los subtipos y requieren conciliación.
+- Granularidad desigual o subregistro: mostrar el ámbito original, cohortes comparables y celdas suprimidas; ausencia de registro se muestra como dato faltante.
+- Licencias y privacidad: conservar atribución y derechos por recurso; publicar agregados de seguridad, metadatos de noticias y señales sociales mínimas.
+- Quota de Neon y latencia en frío: medir tamaño y carga, cachear lecturas, simplificar geometrías y definir retención antes de ampliar ingesta.
+- Meta, TikTok, Reddit y modelos externos: capacidades opcionales; Reddit queda como punto de extensión futuro. El mapa y las fichas funcionan con fuentes oficiales verificadas.
+
+Inventario técnico y resultados de red en [Fuentes de datos](docs/DATA_SOURCES.md).
