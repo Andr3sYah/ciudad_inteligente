@@ -20,3 +20,9 @@ Vercel queda en espera hasta revisar las variables y aprobar el despliegue. Se d
 - F2-03 y F3-01 conservan el bloqueo de licencia vectorial. El mapa base permanece disponible cuando el catálogo no devuelve límites publicados.
 - La API pasó una prueba real con PostGIS aislado. De tres geometrías de prueba, se devolvió únicamente la publicada con licencia. Pasaron ESLint, TypeScript, 4 pruebas de Vitest, 3 pruebas de Playwright y el build de producción.
 - Despliegue de Vercel en espera. Se mantiene la lista de variables y verificaciones de producción del README.
+
+## Sincronización territorial
+
+- F8-00 completada. El CLI y el endpoint autenticado comparten un ejecutor que prepara borradores y registra conteos y resultados. La migración 002 crea la bitácora privada.
+- Se verificaron la migración repetida, la autorización, la carrera, dos descargas reales (322 registros y luego cero cambios) y la recuperación de fallos de origen y escritura en PostGIS aislado.
+- F8-01 conserva el programador externo y el panel administrativo. No se activaron tareas de producción. Vercel sigue en espera y F2-03 mantiene pendiente la licencia de los límites vectoriales.

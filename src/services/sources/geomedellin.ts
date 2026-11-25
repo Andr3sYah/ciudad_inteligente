@@ -95,10 +95,10 @@ const layerFields = {
   10: "codigo,nombre,subtipo_comunacorregimiento,fecha_actualizacion",
 };
 
-async function readArcGis(layer: 9 | 10, parameters: Record<string, string>) {
+async function readArcGis(layer: 9 | 10, parameters: Record<string, string>, signal: AbortSignal) {
   const params = new URLSearchParams({ where: "1=1", ...parameters });
   const response = await fetch(geomedellinUrl + "/" + layer + "/query?" + params, {
-    signal: AbortSignal.timeout(60_000),
+    signal,
     redirect: "error",
     cache: "no-store",
   });
@@ -126,9 +126,9 @@ async function readArcGis(layer: 9 | 10, parameters: Record<string, string>) {
   return JSON.parse(chunks.join("")) as unknown;
 }
 
-async function readLayer(layer: 9 | 10) {
+async function readLayer(layer: 9 | 10, signal: AbortSignal) {
   const { count } = z.object({ count: z.number().int().min(1).max(1000) })
-    .parse(await readArcGis(layer, { returnCountOnly: "true", f: "json" }));
+    .parse(await readArcGis(layer, { returnCountOnly: "true", f: "json" }, signal));
   const payload = await readArcGis(layer, {
     outFields: layerFields[layer],
     outSR: "4326",
@@ -136,13 +136,14 @@ async function readLayer(layer: 9 | 10) {
     orderByFields: "objectid",
     resultRecordCount: String(count),
     f: "geojson",
-  });
+  }, signal);
   const { features } = z.object({ features: z.array(z.unknown()) }).parse(payload);
   if (features.length !== count) throw new Error("Descarga territorial incompleta en capa " + layer);
   return payload;
 }
 
 export async function collectMedellinTerritories() {
-  const [parents, children] = await Promise.all([readLayer(10), readLayer(9)]);
+  const signal = AbortSignal.timeout(60_000);
+  const [parents, children] = await Promise.all([readLayer(10, signal), readLayer(9, signal)]);
   return reconcileTerritories(parents, children);
 }

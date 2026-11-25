@@ -5,6 +5,21 @@ INSERT INTO ciudad.data_sources (key, name, url)
 VALUES ('fixture', 'Fuente de prueba', 'https://example.com');
 
 SET LOCAL ROLE ciudad_ingest;
+INSERT INTO ciudad.geo_sync_runs (id, started_at, trigger, outcome, matched, excluded, changed)
+VALUES ('00000000-0000-0000-0000-000000000001', clock_timestamp(), 'cli', 'ok', 1, 0, 1);
+
+DO $sync$
+BEGIN
+  BEGIN
+    INSERT INTO ciudad.geo_sync_runs (id, started_at, trigger, outcome, matched, excluded, changed)
+    VALUES ('00000000-0000-0000-0000-000000000002', clock_timestamp(), 'cli', 'write_error', 1, 0, 1);
+    RAISE EXCEPTION 'La bitácora aceptó cambios con un error';
+  EXCEPTION WHEN check_violation THEN
+    NULL;
+  END;
+END
+$sync$;
+
 INSERT INTO ciudad.territories (city_code, kind, code, name, source_key, geometry, published)
 VALUES
   ('05001', 'comuna', '01', 'Mapa de prueba', 'fixture',
@@ -53,6 +68,12 @@ SET LOCAL ROLE ciudad_reader;
 SET LOCAL enable_seqscan = off;
 DO $test$
 BEGIN
+  BEGIN
+    PERFORM * FROM ciudad.geo_sync_runs;
+    RAISE EXCEPTION 'El lector público pudo ver la bitácora';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
   IF (SELECT count(*) FROM ciudad.territories) <> 1 THEN
     RAISE EXCEPTION 'RLS no filtró el borrador';
   END IF;
@@ -84,8 +105,8 @@ BEGIN
     RAISE EXCEPTION 'La consulta de ventana no usa el índice GiST: %', spatial_plan;
   END IF;
 
-  IF (SELECT count(*) FROM ciudad.schema_migrations WHERE version = 1) <> 1 THEN
-    RAISE EXCEPTION 'La migración inicial no está registrada una sola vez';
+  IF (SELECT count(*) FROM ciudad.schema_migrations WHERE version IN (1,2)) <> 2 THEN
+    RAISE EXCEPTION 'Las migraciones no están registradas una sola vez';
   END IF;
 END
 $test$;

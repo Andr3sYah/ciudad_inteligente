@@ -49,3 +49,9 @@ Los pushes a Git tienen desactivado el despliegue automático mediante vercel.js
 Ejecuta npm run check:deployment para probar desde el entorno actual las conexiones y los permisos de Neon en modo lectura, y comprobar la presencia de variables reservadas de autenticación y sincronización. El resultado imprime los nombres y estados, sin valores.
 
 El mapa base está en /mapa. La búsqueda y las fichas usan únicamente territorios publicados con licencia registrada. Si la cartografía todavía no está disponible, el mapa base se puede navegar. Véanse los [avisos de terceros](docs/THIRD_PARTY_NOTICES.md).
+
+## Sincronizar borradores de GeoMedellín
+
+La opción npm run geo:import -- --stage registra la ejecución tras aplicar las migraciones. Un programador externo puede invocar POST /api/sync/geomedellin con Authorization: Bearer <SYNC_SECRET> cuando se habilite el entorno. Las credenciales se configuran exclusivamente en el servidor. La ruta usa DATABASE_URL_INGEST y no requiere cuerpo.
+
+Una ejecución simultánea recibe HTTP 409. La fuente indisponible devuelve 502 y una falla de escritura devuelve 503. La bitácora privada conserva el origen de la ejecución, el resultado y los conteos. El bloqueo se libera al cerrar la transacción. El programador externo queda pendiente hasta confirmar el entorno de producción.

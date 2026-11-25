@@ -17,3 +17,5 @@ Concede `ciudad_reader` al login del servidor para lecturas públicas y `ciudad_
 ## Prueba aislada
 
 Usa una base PostGIS de prueba vacía, aplica dos veces `db/migrate.sql` y ejecuta `psql -X "$DATABASE_URL_DIRECT" -f tests/integration/reference.sql`. El script comprueba permisos, RLS, integridad y plan espacial. Revierte todos sus datos de prueba.
+
+La versión 2 añade la bitácora privada ciudad.geo_sync_runs. El rol de ingesta puede registrar y consultar ejecuciones y el lector público carece de acceso. Cada corrida confirmada guarda tiempos, resultado y conteos sin almacenar secretos ni mensajes del proveedor. La ingesta territorial y su entrada de éxito se confirman juntas. El punto de restauración permite revertir escrituras parciales y guardar el resultado de error en la misma transacción.
