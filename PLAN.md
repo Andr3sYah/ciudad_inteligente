@@ -4,9 +4,9 @@ Propuesta del 25 de noviembre de 2026. Plan aprobado el 25 de noviembre de 2026.
 
 ## Producto y alcance
 
-Plataforma pública en español colombiano para explorar y comparar barrios, comunas, corregimientos y veredas al decidir dónde vivir, estudiar, trabajar o emprender. La información se recoge y actualiza automáticamente. La primera entrega útil será un mapa con límites oficiales, buscador, capas municipales verificadas y fichas territoriales con fuente y fecha. Las ampliaciones incorporarán seguridad, movilidad, servicios, ambiente, noticias, percepción, indicadores, comparador y administración.
+Plataforma pública en español colombiano para explorar y comparar barrios, comunas, corregimientos y veredas al decidir dónde vivir, estudiar, trabajar o emprender. La información se recoge y actualiza automáticamente. La primera entrega útil será un mapa con límites oficiales, buscador, capas municipales verificadas y fichas territoriales con fuente y fecha. Las ampliaciones incorporarán seguridad, movilidad, servicios, ambiente, noticias, percepción, indicadores y comparador.
 
-Requisitos funcionales: inicio con buscador, resumen urbano y noticias; mapa con selección, leyendas, filtros temáticos y temporales, marcadores y mapas de calor sujetos a cobertura; fichas con históricos y fuentes; comparador de dos o más zonas con gráficos y explicación; noticias y eventos filtrables con enlaces originales; panel restringido con estado de fuentes, credenciales, ejecuciones, cantidades, errores y sincronización manual.
+Requisitos funcionales: inicio con buscador, resumen urbano y noticias; mapa con selección, leyendas, filtros temáticos y temporales, marcadores y mapas de calor sujetos a cobertura; fichas con históricos y fuentes; comparador de dos o más zonas con gráficos y explicación; noticias y eventos filtrables con enlaces originales; bitácora local con ejecuciones, cantidades y errores, y sincronización manual autenticada.
 
 Requisitos no funcionales: acceso público anónimo, diseño adaptable y navegación por teclado, formatos `es-CO` y zona horaria `America/Bogota`, soporte futuro para otras ciudades, trazabilidad de registros, secretos de servidor, procesos reintentables e idempotentes, cuotas y retención configurables. Sin contrataciones de pago sin aprobación.
 
@@ -14,7 +14,7 @@ Requisitos no funcionales: acceso público anónimo, diseño adaptable y navegac
 
 Un único proyecto Next.js App Router, React, TypeScript estricto y Tailwind. React Leaflet y OSM para el mapa, Turf.js para operaciones de presentación, PostGIS para operaciones espaciales autoritativas y Recharts para series y comparación. Node.js 20.20.2 y npm 10.8.2 están disponibles en el equipo. La fase de arranque fijará versiones compatibles y un archivo de bloqueo.
 
-Rutas en `src/app`: inicio, mapa, barrios, comparador, noticias y admin. Route handlers para búsqueda, geometrías por área visible, fichas, indicadores, noticias, comparación y sincronización autorizada. Componentes de mapa con carga dinámica. Consultas de servidor paginadas y cacheadas, con agrupación de marcadores y geometrías de lectura simplificadas por nivel de zoom. El mapa obtiene teselas de OSM dentro de su política de uso.
+Rutas en `src/app`: inicio, mapa, barrios, comparador, y noticias. Route handlers para búsqueda, geometrías por área visible, fichas, indicadores, noticias, comparación y sincronización autorizada. Componentes de mapa con carga dinámica. Consultas de servidor paginadas y cacheadas, con agrupación de marcadores y geometrías de lectura simplificadas por nivel de zoom. El mapa obtiene teselas de OSM dentro de su política de uso.
 
 Adaptadores por fuente en `src/services/sources`, validación Zod, Cheerio para HTML permitido y Playwright para extracción solo si resulta necesario y autorizado por la fuente. Flujo independiente del tráfico público: leer con límites y timeout, validar, normalizar, deduplicar, clasificar, asociar geografía, actualizar transaccionalmente, recalcular indicadores afectados y registrar resultados. Repositorios parametrizan SQL. Aplicar listas de hosts y rutas, límites de redirección y tamaño contra SSRF, sanitización de texto y enlaces externos, rate limiting y permisos por rol. Un ejecutor TypeScript ofrece CLI y puede invocarse mediante programador externo o endpoint firmado, con bloqueo por fuente, cursores y reintentos acotados.
 
@@ -58,7 +58,7 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 | F6-02 | Comparador, históricos y perfiles | F3-01, F6-01 | PENDIENTE | Playwright valida dos o más barrios, perfiles estudiante, trabajador, familia, adulto mayor, emprendedor y personalizado. Mostrar contribuciones y faltantes. |
 | F7-01 | Evaluación de NLP local y resúmenes con fuentes | F5-01 o F5-02 con muestra válida | PENDIENTE | Comparar reglas con Transformers.js en muestra etiquetada en español; medir precisión, memoria y latencia antes de activar. |
 | F8-00 | Convocatoria autenticada y bitácora de ingesta territorial | F2-02 | COMPLETADO | Probar invocación, carrera, idempotencia y registro de errores. Solo guarda borradores. |
-| F8-01 | Panel privado de observabilidad de GeoMedellín | F8-00 | COMPLETADO | Consultar historial reciente con autorización independiente y sin caché. |
+| F8-01 | Consulta local de la bitácora de GeoMedellín | F8-00 | COMPLETADO | Consultar historial con el rol de ingesta mediante CLI. La exploración pública no requiere cuenta. |
 | F8-02 | Programador externo y activación de tareas | F8-00 | PENDIENTE | Configurar frecuencia, política de reintentos y seguimiento de cuotas en el entorno aprobado. |
 | F9-01 | Accesibilidad, seguridad, carga, regresión y despliegue | F3–F8 para capacidades incluidas | PENDIENTE | CI verde, prueba de humo en entorno de despliegue, manual de operación y verificación del plan gratuito. |
 

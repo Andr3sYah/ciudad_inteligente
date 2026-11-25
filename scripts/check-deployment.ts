@@ -64,13 +64,11 @@ async function main() {
     if (issue) ready = false;
   }
 
-  for (const name of ["AUTH_SECRET", "SYNC_SECRET"]) {
-    const available = Boolean(process.env[name]?.trim());
-    console.log(name + " — " + (available ? "presente, pendiente de prueba funcional" : "pendiente de configurar"));
-  }
+  const sync = Boolean(process.env.SYNC_SECRET?.trim());
+  console.log("SYNC_SECRET — " + (sync ? "presente, pendiente de prueba funcional" : "pendiente para sincronización automática"));
 
   console.log(ready
-    ? "Conexiones verificadas. Revisa publicación, autenticación y pruebas antes de desplegar."
+    ? "Conexiones verificadas. Revisa publicación y pruebas antes de desplegar."
     : "Configuración de base de datos pendiente. Mantén el despliegue en espera.");
   if (!ready) process.exitCode = 1;
 }

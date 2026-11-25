@@ -43,10 +43,10 @@ Los pushes a Git tienen desactivado el despliegue automático mediante vercel.js
 - [ ] Probar DATABASE_URL con un login del rol ciudad_reader en la base de producción.
 - [ ] Verificar DATABASE_URL_DIRECT para aplicar migraciones fuera del proceso web.
 - [ ] Verificar DATABASE_URL_INGEST para la sincronización mediante un login de ingesta.
-- [ ] Confirmar las variables de autenticación y sincronización que consuma la aplicación. AUTH_SECRET y SYNC_SECRET son nombres reservados en el plan.
+- [ ] Configurar SYNC_SECRET cuando se habilite la sincronización automática.
 - [ ] Confirmar publicación autorizada de la cartografía, build y pruebas de humo antes de desplegar.
 
-Ejecuta npm run check:deployment para probar desde el entorno actual las conexiones y los permisos de Neon en modo lectura, y comprobar la presencia de variables reservadas de autenticación y sincronización. El resultado imprime los nombres y estados, sin valores.
+Ejecuta npm run check:deployment para probar desde el entorno actual las conexiones y los permisos de Neon en modo lectura, y comprobar la presencia de la clave de sincronización. El resultado imprime los nombres y estados, sin valores.
 
 El mapa base está en /mapa. La búsqueda y las fichas usan únicamente territorios publicados con licencia registrada. Si la cartografía todavía no está disponible, el mapa base se puede navegar. Véanse los [avisos de terceros](docs/THIRD_PARTY_NOTICES.md).
 
@@ -58,4 +58,4 @@ Una ejecución simultánea recibe HTTP 409. La fuente indisponible devuelve 502 
 
 ## Consultar la bitácora
 
-Después de aplicar las migraciones, inicia la aplicación y abre /admin. El panel muestra las 30 ejecuciones más recientes. La clave introducida se valida en servidor con AUTH_SECRET y el panel limpia el campo al enviar. Usa un secreto aleatorio y distinto de SYNC_SECRET. La conexión de lectura de bitácora usa el rol de ingesta en una transacción de solo lectura.
+Con DATABASE_URL_INGEST configurada y las migraciones aplicadas, ejecuta npm run geo:history para consultar las últimas 30 ejecuciones. El comando usa una transacción de solo lectura. El mapa y las fichas se consultan sin cuenta.

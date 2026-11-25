@@ -32,3 +32,7 @@ Vercel queda en espera hasta revisar las variables y aprobar el despliegue. Se d
 - F8-01 completada. El panel /admin muestra las 30 ejecuciones recientes con resultado y conteos. La API usa AUTH_SECRET para acceso de solo lectura, con caché desactivada. SYNC_SECRET sigue reservado para iniciar sincronizaciones.
 - En la prueba HTTP con PostGIS aislado se comprobó el rechazo sin clave y la lectura autorizada de cuatro ejecuciones. Pasaron ESLint, TypeScript, 10 pruebas unitarias, 4 pruebas de navegador y build.
 - F8-02 queda pendiente del entorno adecuado para programar la tarea. Vercel sigue en espera.
+
+## Consulta pública sin cuentas
+
+Se retiraron el panel y la API administrativa. La bitácora sigue en PostGIS y se consulta localmente con npm run geo:history. AUTH_SECRET dejó de ser una variable de la aplicación. SYNC_SECRET protege el endpoint de sincronización programable cuando se configure. La consulta pública de zonas no requiere credenciales.
