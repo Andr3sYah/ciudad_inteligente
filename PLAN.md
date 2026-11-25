@@ -46,7 +46,8 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 | F2-01 | Next.js, TypeScript estricto, Tailwind, ESLint, Vitest, Playwright y CI | F1-04 | COMPLETADO | Instalar con lockfile y ejecutar lint, tipos, pruebas y build desde clon limpio. |
 | F2-02 | Neon directo, migraciones, PostGIS, roles, RLS y tablas de referencia | F2-01 | COMPLETADO | Migración repetible en entorno aislado. Pruebas de permisos, constraints y plan de consultas espaciales. |
 | F2-03 | Importar GeoMedellín y conciliar códigos, vigencia y jerarquías | F2-02 | BLOQUEADO | Validar licencia, conteos por subtipo, geometrías, códigos padre y dos importaciones idempotentes. |
-| F3-01 | Inicio, buscador, mapa OSM, áreas y ficha básica | F2-03 | BLOQUEADO | Playwright verifica móvil, teclado, clic en polígonos, búsqueda, estados vacíos y fuente visible. |
+| F3-00 | Mapa base OSM y visualización de cartografía publicable | F2-02 | COMPLETADO | Mapa navegable sin datos, API de solo lectura, búsqueda, selección y fuente probadas con datos exclusivos de prueba. |
+| F3-01 | Publicar la cartografía verificada en el mapa y las fichas | F2-03, F3-00 | BLOQUEADO | Playwright verifica móvil, teclado, clic en polígonos, búsqueda, estados vacíos y fuente visible. |
 | F3-02 | Capas, leyendas, marcadores y filtros; calor sujeto a cobertura | F3-01 | PENDIENTE | Pruebas de bbox, paginación, rendimiento y diversidad de capas; cada capa habilitada requiere fuente validada. |
 | F4-01 | Hurto, homicidio, otras categorías SISC y población | F2-03 | PENDIENTE | Confirmar contratos y licencias por recurso. Publicar agregados mensuales/anuales al nivel confirmado; probar denominadores y privacidad. |
 | F4-02 | Transporte y servicios municipales; ampliar con Overpass cuando responda | F2-03 | PENDIENTE | Validar estaciones, atributos y subtipos, prueba espacial en bordes y distinguir proximidad de rutas. |

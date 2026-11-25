@@ -1,0 +1,101 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useState } from "react";
+import { territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
+
+const BaseMap = dynamic(() => import("./base-map"), {
+  ssr: false,
+  loading: () => <p className="p-5 text-sm text-stone-700">Cargando mapa…</p>,
+});
+
+const empty: TerritoryCollection = { type: "FeatureCollection", features: [] };
+const kinds = Object.keys(territoryKinds) as TerritoryKind[];
+const normalize = (value: string) => value.toLocaleLowerCase("es-CO").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+export default function Explorer() {
+  const [data, setData] = useState<TerritoryCollection>(empty);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [query, setQuery] = useState("");
+  const [kind, setKind] = useState<TerritoryKind>("barrio");
+  const [selected, setSelected] = useState<TerritoryCollection["features"][number]>();
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/territories", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Cartografía no disponible");
+        return response.json() as Promise<TerritoryCollection>;
+      })
+      .then((collection) => { setData(collection); setStatus("ready"); })
+      .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
+    return () => controller.abort();
+  }, []);
+
+  const visible = useMemo<TerritoryCollection>(() => ({
+    ...data,
+    features: data.features
+      .filter(({ properties }) => properties.kind === kind && normalize(properties.name).includes(normalize(query.trim())))
+      .toSorted((a, b) => a.properties.name.localeCompare(b.properties.name, "es-CO")),
+  }), [data, kind, query]);
+  const current = selected && visible.features.includes(selected) ? selected : undefined;
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <section aria-label="Explorar territorios" className="flex min-w-0 flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4">
+        <div>
+          <label htmlFor="territory-name" className="text-sm font-semibold">Buscar territorio</label>
+          <input
+            id="territory-name"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            className="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-emerald-700"
+            placeholder="Escribe un nombre"
+          />
+        </div>
+        <div role="group" aria-label="Tipo de territorio" className="flex flex-wrap gap-1.5">
+          {kinds.map((value) => (
+            <button type="button" key={value} aria-pressed={kind === value} onClick={() => { setKind(value); setSelected(undefined); }}
+              className="rounded-full border border-stone-300 px-3 py-1.5 text-xs aria-pressed:border-emerald-800 aria-pressed:bg-emerald-800 aria-pressed:text-white">
+              {territoryKinds[value]}
+            </button>
+          ))}
+        </div>
+        <p role="status" className="text-sm text-stone-600">
+          {status === "loading" ? "Buscando cartografía…" :
+            status === "unavailable" ? "La cartografía territorial no está disponible en este momento." :
+            data.features.length === 0 ? "Todavía no hay límites territoriales publicados." :
+            visible.features.length === 0 ? "No hay territorios que coincidan con la búsqueda." :
+            visible.features.length === 1 ? "1 territorio" : new Intl.NumberFormat("es-CO").format(visible.features.length) + " territorios"}
+        </p>
+        {current && (
+          <section aria-label="Ficha territorial" className="rounded-xl bg-emerald-50 p-3 text-sm">
+            <h2 className="font-semibold">{current.properties.name}</h2>
+            <p className="mt-1">{territoryKinds[current.properties.kind]} · {current.properties.code}</p>
+            {current.properties.updatedAt && (
+              <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(current.properties.updatedAt))}</p>
+            )}
+            <p className="mt-2 flex flex-wrap gap-x-3">
+              <a className="underline" href={current.properties.sourceUrl}>{current.properties.sourceName}</a>
+              <a className="underline" href={current.properties.licenseUrl}>Licencia de datos</a>
+            </p>
+          </section>
+        )}
+        {visible.features.length > 0 && (
+          <ul className="max-h-48 overflow-y-auto lg:max-h-64">
+            {visible.features.map((feature) => (
+              <li key={feature.properties.code}>
+                <button type="button" aria-pressed={current === feature} onClick={() => setSelected(feature)}
+                  className="w-full rounded px-2 py-2 text-left text-sm hover:bg-stone-100 aria-pressed:bg-emerald-50">
+                  {feature.properties.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section aria-label="Mapa interactivo de Medellín" className="isolate h-[55vh] min-h-96 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:h-[66vh]">
+        <BaseMap data={visible} selected={current} select={setSelected} />
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+import type { TerritoryCollection } from "../../src/config/map";
+
+const example: TerritoryCollection = {
+  type: "FeatureCollection",
+  features: [{
+    type: "Feature",
+    geometry: { type: "Polygon", coordinates: [[
+      [-75.59, 6.24], [-75.56, 6.24], [-75.56, 6.27], [-75.59, 6.27], [-75.59, 6.24],
+    ]] },
+    properties: {
+      code: "01", name: "Belén de prueba", kind: "barrio",
+      sourceName: "Fuente de prueba", sourceUrl: "https://example.com",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/", updatedAt: null,
+    },
+  }],
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://tile.openstreetmap.org/**", (route) => route.fulfill({
+    contentType: "image/png",
+    body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==", "base64"),
+  }));
+});
+
+test("muestra el mapa base y el estado vacío en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("/api/territories", (route) => route.fulfill({ json: { ...example, features: [] } }));
+  await page.goto("/");
+  await page.getByRole("link", { name: "Abrir mapa" }).click();
+  await expect(page.getByRole("heading", { name: "Mapa de Medellín" })).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Todavía no hay límites territoriales publicados.");
+  const map = page.getByRole("region", { name: "Mapa interactivo de Medellín" });
+  await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeVisible();
+  await expect(map.locator(".leaflet-control-zoom-in")).toBeVisible();
+});
+
+test("filtra por nombre y selecciona la ficha desde el polígono y el teclado", async ({ page }) => {
+  await page.route("/api/territories", (route) => route.fulfill({ json: example }));
+  await page.goto("/mapa");
+  await page.getByLabel("Buscar territorio").fill("Belen");
+  await expect(page.getByRole("status")).toHaveText("1 territorio");
+  await page.locator(".leaflet-overlay-pane path").click();
+  const detail = page.getByRole("region", { name: "Ficha territorial" });
+  await expect(detail.getByRole("heading", { name: "Belén de prueba" })).toBeVisible();
+  await expect(detail.getByRole("link", { name: "Licencia de datos" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Vereda", exact: true }).click();
+  await expect(detail).toHaveCount(0);
+  await page.getByRole("button", { name: "Barrio", exact: true }).click();
+  await page.getByRole("button", { name: "Belén de prueba" }).press("Enter");
+  await expect(detail).toBeVisible();
+});

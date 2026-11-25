@@ -47,3 +47,5 @@ Los pushes a Git tienen desactivado el despliegue automático mediante vercel.js
 - [ ] Confirmar publicación autorizada de la cartografía, build y pruebas de humo antes de desplegar.
 
 Ejecuta npm run check:deployment para probar desde el entorno actual las conexiones y los permisos de Neon en modo lectura, y comprobar la presencia de variables reservadas de autenticación y sincronización. El resultado imprime los nombres y estados, sin valores.
+
+El mapa base está en /mapa. La búsqueda y las fichas usan únicamente territorios publicados con licencia registrada. Si la cartografía todavía no está disponible, el mapa base se puede navegar. Véanse los [avisos de terceros](docs/THIRD_PARTY_NOTICES.md).

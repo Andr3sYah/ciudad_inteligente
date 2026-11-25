@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { projectName } from "../config/project";
 
 export default function Home() {
@@ -5,8 +6,11 @@ export default function Home() {
     <main className="mx-auto max-w-4xl px-6 py-16">
       <h1 className="text-4xl font-semibold tracking-tight">{projectName}</h1>
       <p className="mt-4 max-w-prose text-stone-700">
-        El mapa y las fichas territoriales estarán disponibles cuando se complete la importación de la cartografía oficial.
+        Explora Medellín y consulta la fuente de los límites territoriales disponibles.
       </p>
+      <Link href="/mapa" className="mt-6 inline-flex rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900">
+        Abrir mapa
+      </Link>
     </main>
   );
 }

@@ -13,3 +13,10 @@ Al retomar, revisar [PLAN.md](PLAN.md), el [catálogo de fuentes](docs/DATA_SOUR
 ## Seguimiento de despliegue
 
 Vercel queda en espera hasta revisar las variables y aprobar el despliegue. Se desactivaron los despliegues automáticos por Git. El comando npm run check:deployment resume la preparación de variables sin imprimir valores. El servicio alternativo de Catastro tiene licencia explícita CC BY 4.0 y sus solicitudes de datos devolvieron HTTP 502. La cartografía de producción sigue pendiente.
+
+## Mapa base y reutilización
+
+- F3-00 completada. Se añadió /mapa con Leaflet, React Leaflet y OpenStreetMap. Busca por nombre, filtra por tipo y muestra fichas y fuentes para registros publicables.
+- F2-03 y F3-01 conservan el bloqueo de licencia vectorial. El mapa base permanece disponible cuando el catálogo no devuelve límites publicados.
+- La API pasó una prueba real con PostGIS aislado. De tres geometrías de prueba, se devolvió únicamente la publicada con licencia. Pasaron ESLint, TypeScript, 4 pruebas de Vitest, 3 pruebas de Playwright y el build de producción.
+- Despliegue de Vercel en espera. Se mantiene la lista de variables y verificaciones de producción del README.
