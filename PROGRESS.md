@@ -58,3 +58,7 @@ F4-06 añadió una capa opcional de OpenStreetMap, con 47 puntos de referencia, 
 ## Cercanía al transporte
 
 F4-07 añadió una consulta local de las tres paradas más cercanas del modo seleccionado. Se elige un punto por clic o con el centro del mapa. Se verificaron el orden de distancias, las unidades, la posición del marcador y el recálculo al cambiar de modo. El resultado mide distancia en línea recta. Los recorridos y tiempos reales quedan pendientes.
+
+## Resumen verificable de la zona
+
+F6-03 añadió a la ficha la variación de la proyección poblacional y el conteo por modo de puntos OSM dentro del límite mostrado. La ficha enlaza la serie de seguridad municipal como cobertura independiente. El conjunto de entrada queda estructurado por zona, año y fuente. La vista funciona sin credenciales de IA. Se comprobaron ceros, datos faltantes y exclusión de puntos limítrofes con Vitest, y población, variación, paradas y enlaces en el navegador.

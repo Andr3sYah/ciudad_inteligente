@@ -7,3 +7,5 @@ Las rutas públicas pueden consultar desde el servidor sin ejecutar sincronizaci
 ## Operación de la ingesta territorial
 
 El CLI y la ruta autenticada comparten el ejecutor de sincronización. El bloqueo consultivo por fuente y ciudad coordina ambos puntos de entrada. Descarga, escritura y bitácora permanecen en el entorno de servidor. El endpoint público del mapa mantiene acceso exclusivo a los polígonos publicados con licencia registrada.
+
+El resumen de la ficha usa un conjunto de datos estructurado por zona, año y fuente. El navegador presenta la proyección y el conteo de transporte de forma determinista. Ese mismo conjunto podrá alimentar un resumen opcional, sujeto a la validación de la configuración de IA y de la salida.

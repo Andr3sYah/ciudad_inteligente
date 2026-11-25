@@ -63,6 +63,11 @@ test("ofrece las proyecciones oficiales aunque no haya conexión a Neon", async 
   const detail = page.getByRole("region", { name: "Ficha territorial" });
   await detail.getByLabel("Año de proyección").selectOption("2026");
   await expect(detail).toContainText("157.097 habitantes proyectados");
+  await expect(detail).toContainText("2.274 habitantes proyectados más que en 2025");
+  await expect(detail.getByRole("heading", { name: "Transporte dentro de la zona" })).toBeVisible();
+  await expect(detail.getByRole("list", { name: "Puntos por modo" })).toHaveText("Metrocable · 2");
+  await expect(detail.getByRole("link", { name: "OpenStreetMap" })).toBeVisible();
+  await expect(detail.getByRole("link", { name: "Consultar cifras municipales" })).toHaveAttribute("href", "/seguridad");
   await detail.getByLabel("Año de proyección").selectOption("2018");
   await expect(detail).toContainText("136.986 habitantes proyectados");
 });
