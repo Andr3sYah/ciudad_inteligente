@@ -54,3 +54,9 @@ El [metadato oficial](https://www.medellin.gov.co/giscatalogacion/srv/api/record
 Crédito: Distrito Especial de Ciencia, Tecnología e Innovación de Medellín - GeoMedellín - Dato proporcionado por Departamento Administrativo de Planeación - Subdirección de Prospectiva, Información y Evaluación Estratégica. Proyecciones alfanuméricas DANE, base Censo 2018.
 
 Es una serie de referencia del contrato de 2020. La Alcaldía también publica [proyecciones actualizadas en 2025](https://www.medellin.gov.co/es/centro-documental/proyecciones-poblacion-viviendas-y-hogares/). No se mezclan revisiones ni se extrapolan valores a barrios o veredas. Esta licencia cubre el producto poblacional vectorial y deja pendiente la verificación de las geometrías del otro servicio.
+
+## Consolidado anual de seguridad municipal
+
+El [consolidado SISC de MEData](https://medata.app.medellin.gov.co/node/16668) respondió HTTP 200 con los 147 registros de sus siete conductas entre 2003 y 2023. La ficha identifica la cobertura municipal, periodicidad anual y [licencia CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El archivo src/data/security-annual.json deriva del CSV por selección, renombre y orden de campos. Se comparte con la misma licencia. Crédito al Sistema de Información para la Seguridad y la Convivencia (SISC), Secretaría de Seguridad y Convivencia de la Alcaldía de Medellín.
+
+La vista de seguridad presenta casos registrados y calcula diferencias entre años consecutivos cuando ambas observaciones están disponibles. Conserva los ceros observados y muestra las celdas faltantes como Sin datos. La cobertura municipal de esta fuente excluye inferencias por barrio. No se calculan tasas con proyecciones de otra versión o nivel territorial.

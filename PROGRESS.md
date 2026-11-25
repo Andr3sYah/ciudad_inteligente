@@ -46,3 +46,7 @@ El .env corresponde a producción. Las pruebas se hacen en entornos aislados. La
 ## Comparador de población
 
 F6-00 añade /comparador. La pantalla usa la referencia oficial del contrato DANE–Medellín de 2020 y permite elegir dos comunas o corregimientos y un año entre 2018 y 2030. Presenta las dos proyecciones, la diferencia en habitantes y la fuente. El comparador de indicadores múltiples sigue en F6-02.
+
+## Seguridad municipal
+
+F4-05 añadió /seguridad con las siete conductas del consolidado anual SISC–MEData, 2003–2023. Se verificaron 147 filas y se añadió un comando reproducible de descarga. Las comparaciones son conteos municipales entre años consecutivos. La ingesta territorial de seguridad y las tasas quedan pendientes en F4-01.

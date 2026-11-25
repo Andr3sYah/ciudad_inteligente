@@ -16,7 +16,8 @@
     "geo:import": "tsx scripts/import-geomedellin.ts",
     "check:deployment": "tsx scripts/check-deployment.ts",
     "geo:history": "tsx scripts/geo-sync-history.ts",
-    "geo:population": "tsx scripts/import-population-reference.ts"
+    "geo:population": "tsx scripts/import-population-reference.ts",
+    "data:security": "tsx scripts/import-medata-security.ts"
   },
   "dependencies": {
     "leaflet": "1.9.4",
@@ -35,6 +36,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "csv-parse": "7.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",

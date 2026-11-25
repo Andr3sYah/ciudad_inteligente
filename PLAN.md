@@ -50,6 +50,7 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 | F3-01 | Publicar la cartografía verificada en el mapa y las fichas | F2-03, F3-00 | BLOQUEADO | Playwright verifica móvil, teclado, clic en polígonos, búsqueda, estados vacíos y fuente visible. |
 | F3-02 | Capas, leyendas, marcadores y filtros; calor sujeto a cobertura | F3-01 | PENDIENTE | Pruebas de bbox, paginación, rendimiento y diversidad de capas; cada capa habilitada requiere fuente validada. |
 | F4-00 | Referencia poblacional oficial para comunas y corregimientos | F3-00 | COMPLETADO | Validar la licencia, cotejar códigos, comprobar los 21 territorios y presentar la serie con su versión. |
+| F4-05 | Serie municipal anual de seguridad | F1-02 | COMPLETADO | Verificar el consolidado MEData, validar filas y presentar cifras por año y conducta con fuente municipal. |
 | F4-01 | Hurto, homicidio, otras categorías SISC y población | F2-03 | PENDIENTE | Confirmar contratos y licencias por recurso. Publicar agregados mensuales/anuales al nivel confirmado; probar denominadores y privacidad. |
 | F4-02 | Transporte y servicios municipales; ampliar con Overpass cuando responda | F2-03 | PENDIENTE | Validar estaciones, atributos y subtipos, prueba espacial en bordes y distinguir proximidad de rutas. |
 | F4-03 | Ambiente, riesgos, zonas verdes, ruido y temperatura según fuente | F2-03 | PENDIENTE | Verificar capa, vigencia y licencia por amenaza. Mostrar mediciones por estación y alcance real; pruebas de faltantes. |

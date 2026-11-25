@@ -1,0 +1,737 @@
+[
+  {
+    "year": 2003,
+    "category": "Extorsión",
+    "count": 144
+  },
+  {
+    "year": 2004,
+    "category": "Extorsión",
+    "count": 105
+  },
+  {
+    "year": 2005,
+    "category": "Extorsión",
+    "count": 68
+  },
+  {
+    "year": 2006,
+    "category": "Extorsión",
+    "count": 62
+  },
+  {
+    "year": 2007,
+    "category": "Extorsión",
+    "count": 50
+  },
+  {
+    "year": 2008,
+    "category": "Extorsión",
+    "count": 42
+  },
+  {
+    "year": 2009,
+    "category": "Extorsión",
+    "count": 115
+  },
+  {
+    "year": 2010,
+    "category": "Extorsión",
+    "count": 153
+  },
+  {
+    "year": 2011,
+    "category": "Extorsión",
+    "count": 197
+  },
+  {
+    "year": 2012,
+    "category": "Extorsión",
+    "count": 209
+  },
+  {
+    "year": 2013,
+    "category": "Extorsión",
+    "count": 457
+  },
+  {
+    "year": 2014,
+    "category": "Extorsión",
+    "count": 310
+  },
+  {
+    "year": 2015,
+    "category": "Extorsión",
+    "count": 243
+  },
+  {
+    "year": 2016,
+    "category": "Extorsión",
+    "count": 336
+  },
+  {
+    "year": 2017,
+    "category": "Extorsión",
+    "count": 487
+  },
+  {
+    "year": 2018,
+    "category": "Extorsión",
+    "count": 578
+  },
+  {
+    "year": 2019,
+    "category": "Extorsión",
+    "count": 629
+  },
+  {
+    "year": 2020,
+    "category": "Extorsión",
+    "count": 507
+  },
+  {
+    "year": 2021,
+    "category": "Extorsión",
+    "count": 613
+  },
+  {
+    "year": 2022,
+    "category": "Extorsión",
+    "count": 459
+  },
+  {
+    "year": 2023,
+    "category": "Extorsión",
+    "count": 776
+  },
+  {
+    "year": 2003,
+    "category": "Homicidio",
+    "count": 2007
+  },
+  {
+    "year": 2004,
+    "category": "Homicidio",
+    "count": 1187
+  },
+  {
+    "year": 2005,
+    "category": "Homicidio",
+    "count": 782
+  },
+  {
+    "year": 2006,
+    "category": "Homicidio",
+    "count": 804
+  },
+  {
+    "year": 2007,
+    "category": "Homicidio",
+    "count": 771
+  },
+  {
+    "year": 2008,
+    "category": "Homicidio",
+    "count": 1045
+  },
+  {
+    "year": 2009,
+    "category": "Homicidio",
+    "count": 2186
+  },
+  {
+    "year": 2010,
+    "category": "Homicidio",
+    "count": 2022
+  },
+  {
+    "year": 2011,
+    "category": "Homicidio",
+    "count": 1651
+  },
+  {
+    "year": 2012,
+    "category": "Homicidio",
+    "count": 1248
+  },
+  {
+    "year": 2013,
+    "category": "Homicidio",
+    "count": 927
+  },
+  {
+    "year": 2014,
+    "category": "Homicidio",
+    "count": 659
+  },
+  {
+    "year": 2015,
+    "category": "Homicidio",
+    "count": 496
+  },
+  {
+    "year": 2016,
+    "category": "Homicidio",
+    "count": 544
+  },
+  {
+    "year": 2017,
+    "category": "Homicidio",
+    "count": 582
+  },
+  {
+    "year": 2018,
+    "category": "Homicidio",
+    "count": 635
+  },
+  {
+    "year": 2019,
+    "category": "Homicidio",
+    "count": 593
+  },
+  {
+    "year": 2020,
+    "category": "Homicidio",
+    "count": 369
+  },
+  {
+    "year": 2021,
+    "category": "Homicidio",
+    "count": 405
+  },
+  {
+    "year": 2022,
+    "category": "Homicidio",
+    "count": 391
+  },
+  {
+    "year": 2023,
+    "category": "Homicidio",
+    "count": 343
+  },
+  {
+    "year": 2003,
+    "category": "Hurto a persona",
+    "count": 5486
+  },
+  {
+    "year": 2004,
+    "category": "Hurto a persona",
+    "count": 5600
+  },
+  {
+    "year": 2005,
+    "category": "Hurto a persona",
+    "count": 6888
+  },
+  {
+    "year": 2006,
+    "category": "Hurto a persona",
+    "count": 4399
+  },
+  {
+    "year": 2007,
+    "category": "Hurto a persona",
+    "count": 3487
+  },
+  {
+    "year": 2008,
+    "category": "Hurto a persona",
+    "count": 5166
+  },
+  {
+    "year": 2009,
+    "category": "Hurto a persona",
+    "count": 4384
+  },
+  {
+    "year": 2010,
+    "category": "Hurto a persona",
+    "count": 3310
+  },
+  {
+    "year": 2011,
+    "category": "Hurto a persona",
+    "count": 1894
+  },
+  {
+    "year": 2012,
+    "category": "Hurto a persona",
+    "count": 3568
+  },
+  {
+    "year": 2013,
+    "category": "Hurto a persona",
+    "count": 5908
+  },
+  {
+    "year": 2014,
+    "category": "Hurto a persona",
+    "count": 7719
+  },
+  {
+    "year": 2015,
+    "category": "Hurto a persona",
+    "count": 12051
+  },
+  {
+    "year": 2016,
+    "category": "Hurto a persona",
+    "count": 18034
+  },
+  {
+    "year": 2017,
+    "category": "Hurto a persona",
+    "count": 26307
+  },
+  {
+    "year": 2018,
+    "category": "Hurto a persona",
+    "count": 37652
+  },
+  {
+    "year": 2019,
+    "category": "Hurto a persona",
+    "count": 45502
+  },
+  {
+    "year": 2020,
+    "category": "Hurto a persona",
+    "count": 27639
+  },
+  {
+    "year": 2021,
+    "category": "Hurto a persona",
+    "count": 34650
+  },
+  {
+    "year": 2022,
+    "category": "Hurto a persona",
+    "count": 39139
+  },
+  {
+    "year": 2023,
+    "category": "Hurto a persona",
+    "count": 27706
+  },
+  {
+    "year": 2003,
+    "category": "Hurto a residencia",
+    "count": 2224
+  },
+  {
+    "year": 2004,
+    "category": "Hurto a residencia",
+    "count": 1586
+  },
+  {
+    "year": 2005,
+    "category": "Hurto a residencia",
+    "count": 1244
+  },
+  {
+    "year": 2006,
+    "category": "Hurto a residencia",
+    "count": 1178
+  },
+  {
+    "year": 2007,
+    "category": "Hurto a residencia",
+    "count": 574
+  },
+  {
+    "year": 2008,
+    "category": "Hurto a residencia",
+    "count": 1276
+  },
+  {
+    "year": 2009,
+    "category": "Hurto a residencia",
+    "count": 730
+  },
+  {
+    "year": 2010,
+    "category": "Hurto a residencia",
+    "count": 422
+  },
+  {
+    "year": 2011,
+    "category": "Hurto a residencia",
+    "count": 245
+  },
+  {
+    "year": 2012,
+    "category": "Hurto a residencia",
+    "count": 666
+  },
+  {
+    "year": 2013,
+    "category": "Hurto a residencia",
+    "count": 1189
+  },
+  {
+    "year": 2014,
+    "category": "Hurto a residencia",
+    "count": 1374
+  },
+  {
+    "year": 2015,
+    "category": "Hurto a residencia",
+    "count": 2450
+  },
+  {
+    "year": 2016,
+    "category": "Hurto a residencia",
+    "count": 2224
+  },
+  {
+    "year": 2017,
+    "category": "Hurto a residencia",
+    "count": 3895
+  },
+  {
+    "year": 2018,
+    "category": "Hurto a residencia",
+    "count": 4752
+  },
+  {
+    "year": 2019,
+    "category": "Hurto a residencia",
+    "count": 4588
+  },
+  {
+    "year": 2020,
+    "category": "Hurto a residencia",
+    "count": 4116
+  },
+  {
+    "year": 2021,
+    "category": "Hurto a residencia",
+    "count": 3677
+  },
+  {
+    "year": 2022,
+    "category": "Hurto a residencia",
+    "count": 2760
+  },
+  {
+    "year": 2023,
+    "category": "Hurto a residencia",
+    "count": 1503
+  },
+  {
+    "year": 2003,
+    "category": "Hurto de carro",
+    "count": 6820
+  },
+  {
+    "year": 2004,
+    "category": "Hurto de carro",
+    "count": 4974
+  },
+  {
+    "year": 2005,
+    "category": "Hurto de carro",
+    "count": 2698
+  },
+  {
+    "year": 2006,
+    "category": "Hurto de carro",
+    "count": 2320
+  },
+  {
+    "year": 2007,
+    "category": "Hurto de carro",
+    "count": 1822
+  },
+  {
+    "year": 2008,
+    "category": "Hurto de carro",
+    "count": 1639
+  },
+  {
+    "year": 2009,
+    "category": "Hurto de carro",
+    "count": 2430
+  },
+  {
+    "year": 2010,
+    "category": "Hurto de carro",
+    "count": 1622
+  },
+  {
+    "year": 2011,
+    "category": "Hurto de carro",
+    "count": 2000
+  },
+  {
+    "year": 2012,
+    "category": "Hurto de carro",
+    "count": 1846
+  },
+  {
+    "year": 2013,
+    "category": "Hurto de carro",
+    "count": 1651
+  },
+  {
+    "year": 2014,
+    "category": "Hurto de carro",
+    "count": 1185
+  },
+  {
+    "year": 2015,
+    "category": "Hurto de carro",
+    "count": 956
+  },
+  {
+    "year": 2016,
+    "category": "Hurto de carro",
+    "count": 859
+  },
+  {
+    "year": 2017,
+    "category": "Hurto de carro",
+    "count": 1028
+  },
+  {
+    "year": 2018,
+    "category": "Hurto de carro",
+    "count": 1020
+  },
+  {
+    "year": 2019,
+    "category": "Hurto de carro",
+    "count": 955
+  },
+  {
+    "year": 2020,
+    "category": "Hurto de carro",
+    "count": 931
+  },
+  {
+    "year": 2021,
+    "category": "Hurto de carro",
+    "count": 895
+  },
+  {
+    "year": 2022,
+    "category": "Hurto de carro",
+    "count": 1004
+  },
+  {
+    "year": 2023,
+    "category": "Hurto de carro",
+    "count": 916
+  },
+  {
+    "year": 2003,
+    "category": "Hurto de moto",
+    "count": 4516
+  },
+  {
+    "year": 2004,
+    "category": "Hurto de moto",
+    "count": 3190
+  },
+  {
+    "year": 2005,
+    "category": "Hurto de moto",
+    "count": 2717
+  },
+  {
+    "year": 2006,
+    "category": "Hurto de moto",
+    "count": 2538
+  },
+  {
+    "year": 2007,
+    "category": "Hurto de moto",
+    "count": 2141
+  },
+  {
+    "year": 2008,
+    "category": "Hurto de moto",
+    "count": 2128
+  },
+  {
+    "year": 2009,
+    "category": "Hurto de moto",
+    "count": 3341
+  },
+  {
+    "year": 2010,
+    "category": "Hurto de moto",
+    "count": 2287
+  },
+  {
+    "year": 2011,
+    "category": "Hurto de moto",
+    "count": 4947
+  },
+  {
+    "year": 2012,
+    "category": "Hurto de moto",
+    "count": 5095
+  },
+  {
+    "year": 2013,
+    "category": "Hurto de moto",
+    "count": 4924
+  },
+  {
+    "year": 2014,
+    "category": "Hurto de moto",
+    "count": 4668
+  },
+  {
+    "year": 2015,
+    "category": "Hurto de moto",
+    "count": 4376
+  },
+  {
+    "year": 2016,
+    "category": "Hurto de moto",
+    "count": 5126
+  },
+  {
+    "year": 2017,
+    "category": "Hurto de moto",
+    "count": 3982
+  },
+  {
+    "year": 2018,
+    "category": "Hurto de moto",
+    "count": 4813
+  },
+  {
+    "year": 2019,
+    "category": "Hurto de moto",
+    "count": 4969
+  },
+  {
+    "year": 2020,
+    "category": "Hurto de moto",
+    "count": 4244
+  },
+  {
+    "year": 2021,
+    "category": "Hurto de moto",
+    "count": 4776
+  },
+  {
+    "year": 2022,
+    "category": "Hurto de moto",
+    "count": 5823
+  },
+  {
+    "year": 2023,
+    "category": "Hurto de moto",
+    "count": 5809
+  },
+  {
+    "year": 2003,
+    "category": "Hurto de semoviente",
+    "count": 6
+  },
+  {
+    "year": 2004,
+    "category": "Hurto de semoviente",
+    "count": 8
+  },
+  {
+    "year": 2005,
+    "category": "Hurto de semoviente",
+    "count": 14
+  },
+  {
+    "year": 2006,
+    "category": "Hurto de semoviente",
+    "count": 6
+  },
+  {
+    "year": 2007,
+    "category": "Hurto de semoviente",
+    "count": 6
+  },
+  {
+    "year": 2008,
+    "category": "Hurto de semoviente",
+    "count": 4
+  },
+  {
+    "year": 2009,
+    "category": "Hurto de semoviente",
+    "count": 16
+  },
+  {
+    "year": 2010,
+    "category": "Hurto de semoviente",
+    "count": 2
+  },
+  {
+    "year": 2011,
+    "category": "Hurto de semoviente",
+    "count": 3
+  },
+  {
+    "year": 2012,
+    "category": "Hurto de semoviente",
+    "count": 3
+  },
+  {
+    "year": 2013,
+    "category": "Hurto de semoviente",
+    "count": 4
+  },
+  {
+    "year": 2014,
+    "category": "Hurto de semoviente",
+    "count": 4
+  },
+  {
+    "year": 2015,
+    "category": "Hurto de semoviente",
+    "count": 4
+  },
+  {
+    "year": 2016,
+    "category": "Hurto de semoviente",
+    "count": 2
+  },
+  {
+    "year": 2017,
+    "category": "Hurto de semoviente",
+    "count": 10
+  },
+  {
+    "year": 2018,
+    "category": "Hurto de semoviente",
+    "count": 9
+  },
+  {
+    "year": 2019,
+    "category": "Hurto de semoviente",
+    "count": 5
+  },
+  {
+    "year": 2020,
+    "category": "Hurto de semoviente",
+    "count": 10
+  },
+  {
+    "year": 2021,
+    "category": "Hurto de semoviente",
+    "count": 5
+  },
+  {
+    "year": 2022,
+    "category": "Hurto de semoviente",
+    "count": 4
+  },
+  {
+    "year": 2023,
+    "category": "Hurto de semoviente",
+    "count": 2
+  }
+]

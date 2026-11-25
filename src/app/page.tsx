@@ -8,12 +8,17 @@ export default function Home() {
       <p className="mt-4 max-w-prose text-stone-700">
         Explora Medellín y consulta la fuente de los límites territoriales disponibles.
       </p>
-      <Link href="/mapa" className="mt-6 inline-flex rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900">
-        Abrir mapa
-      </Link>
-      <Link href="/comparador" className="ml-3 mt-6 inline-flex rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">
-        Comparar población
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/mapa" className="inline-flex rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900">
+          Abrir mapa
+        </Link>
+        <Link href="/comparador" className="inline-flex rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">
+          Comparar población
+        </Link>
+        <Link href="/seguridad" className="inline-flex rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">
+          Cifras de seguridad
+        </Link>
+      </div>
     </main>
   );
 }
