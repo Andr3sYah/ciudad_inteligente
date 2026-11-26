@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
+import { normalizeTerritoryName, resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
 
 import transportData from "../../../public/datos/transport-osm.json";
 import type { MapPoint, TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
@@ -18,7 +18,6 @@ const BaseMap = dynamic(() => import("./base-map"), {
 
 const empty: TerritoryCollection = { type: "FeatureCollection", features: [] };
 const kinds = Object.keys(territoryKinds) as TerritoryKind[];
-const normalize = (value: string) => value.toLocaleLowerCase("es-CO").normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
 type TerritoryFeature = TerritoryCollection["features"][number];
 const zoneKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
@@ -76,7 +75,7 @@ export default function Explorer() {
   const visible = useMemo<TerritoryCollection>(() => ({
     ...data,
     features: data.features
-      .filter(({ properties }) => properties.kind === kind && normalize(properties.name).includes(normalize(query.trim())))
+      .filter(({ properties }) => properties.kind === kind && normalizeTerritoryName(properties.name).includes(normalizeTerritoryName(query.trim())))
       .toSorted((a, b) => a.properties.name.localeCompare(b.properties.name, "es-CO")),
   }), [data, kind, query]);
   const current = selected && visible.features.includes(selected) ? selected : undefined;

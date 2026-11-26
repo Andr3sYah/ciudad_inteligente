@@ -1,5 +1,17 @@
 import { expect, test } from "@playwright/test";
 
+test("busca un corregimiento desde el inicio sin escribir tildes", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: "Buscar zona" });
+  await search.fill("zzzz");
+  await expect(page.getByRole("status")).toHaveText("No hay zonas que coincidan con la búsqueda.");
+  await search.fill("san cristobal");
+  await expect(page.getByRole("status")).toHaveText("1 zona encontrada");
+  await page.getByRole("link", { name: "San Cristóbal", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Ficha territorial" })
+    .getByRole("heading", { name: "San Cristóbal", exact: true })).toBeVisible();
+});
+
 test("abre una ficha territorial desde el directorio del inicio", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Comunas (16)", { exact: true }).click();

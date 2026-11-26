@@ -1,11 +1,21 @@
 import Link from "next/link";
 import { populationReference } from "@/data/population";
 import { projectName } from "../config/project";
+import { ZoneDirectory } from "./zone-directory";
 
 const groups = [
   { kind: "comuna", label: "Comunas" },
   { kind: "corregimiento", label: "Corregimientos" },
 ] as const;
+
+const zoneGroups = groups.map(({ kind, label }) => ({
+  kind,
+  label,
+  zones: populationReference.features.map(({ properties }) => properties)
+    .filter((zone) => zone.kind === kind && zone.projections)
+    .toSorted((a, b) => a.name.localeCompare(b.name, "es-CO"))
+    .map(({ code, name }) => ({ code, name })),
+}));
 
 export default function Home() {
   return (
@@ -28,28 +38,7 @@ export default function Home() {
       <section aria-labelledby="zones-heading" className="mt-10 border-t border-stone-200 pt-6">
         <h2 id="zones-heading" className="text-xl font-semibold tracking-tight">Abrir la ficha de una zona</h2>
         <p className="mt-2 text-sm text-stone-700">Elige una comuna o un corregimiento con datos de población disponibles.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {groups.map(({ kind, label }) => {
-            const zones = populationReference.features.map(({ properties }) => properties)
-              .filter((zone) => zone.kind === kind && zone.projections)
-              .toSorted((a, b) => a.name.localeCompare(b.name, "es-CO"));
-            return (
-              <details key={kind} className="rounded-lg border border-stone-200 bg-white px-4 py-3">
-                <summary className="cursor-pointer text-sm font-semibold text-emerald-900">{label} ({zones.length})</summary>
-                <ul className="mt-2 grid gap-x-3 sm:grid-cols-2">
-                  {zones.map(({ code, name }) => (
-                    <li key={code}>
-                      <Link className="inline-block py-2 text-sm text-emerald-900 underline underline-offset-4"
-                        href={{ pathname: "/mapa", query: { zona: kind + ":" + code } }}>
-                        {name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            );
-          })}
-        </div>
+        <ZoneDirectory groups={zoneGroups} />
       </section>
     </main>
   );
