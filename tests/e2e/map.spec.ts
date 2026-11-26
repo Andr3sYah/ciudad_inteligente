@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("recupera la búsqueda y el tipo territorial desde el enlace del mapa", async ({ page }) => {
+  await page.goto("/mapa?tipo=corregimiento&buscar=cristobal");
+  const explorer = page.getByRole("region", { name: "Explorar territorios" });
+  const search = explorer.getByLabel("Buscar territorio");
+  await expect(explorer.getByRole("button", { name: "San Cristóbal", exact: true })).toBeVisible();
+  await expect(search).toHaveValue("cristobal");
+  await search.fill("palmitas");
+  await expect(page).toHaveURL(/tipo=corregimiento&buscar=palmitas/);
+  await page.reload();
+  await expect(explorer.getByRole("button", { name: /Palmitas/ })).toBeVisible();
+  await expect(search).toHaveValue("palmitas");
+  await search.clear();
+  await expect(page).not.toHaveURL(/buscar=/);
+});
+
 test("encuentra una comuna por su código en el inicio y el mapa", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Buscar zona" }).fill("1");

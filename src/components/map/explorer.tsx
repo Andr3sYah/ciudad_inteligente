@@ -22,10 +22,12 @@ const kinds = Object.keys(territoryKinds) as TerritoryKind[];
 type TerritoryFeature = TerritoryCollection["features"][number];
 const zoneKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
 
-function writeZone(feature?: TerritoryFeature) {
+function updateMapUrl(changes: Record<string, string | null>) {
   const url = new URL(window.location.href);
-  if (feature) url.searchParams.set("zona", zoneKey(feature));
-  else url.searchParams.delete("zona");
+  for (const [key, value] of Object.entries(changes)) {
+    if (value === null) url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  }
   window.history.replaceState(window.history.state, "", url);
 }
 
@@ -59,13 +61,12 @@ export default function Explorer() {
         const params = new URL(window.location.href).searchParams;
         const key = params.get("zona");
         const linkedZone = collection.features.find((feature) => zoneKey(feature) === key);
+        const linkedKind = kinds.find((value) => value === params.get("tipo"));
         setData(collection);
         setProjectionYear(resolvePopulationYear(params.get("anio")));
-        if (linkedZone) {
-          setKind(linkedZone.properties.kind);
-          setQuery("");
-          setSelected(linkedZone);
-        }
+        setKind(linkedZone?.properties.kind ?? linkedKind ?? "comuna");
+        setQuery(params.get("buscar") ?? "");
+        setSelected(linkedZone);
         setStatus("ready");
       })
       .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
@@ -83,14 +84,23 @@ export default function Explorer() {
   function selectZone(feature: TerritoryFeature) {
     setSelected(feature);
     setSelectedStop(undefined);
-    writeZone(feature);
+    updateMapUrl({ zona: zoneKey(feature) });
   }
 
   function changeProjectionYear(year: number) {
     setProjectionYear(year);
-    const url = new URL(window.location.href);
-    url.searchParams.set("anio", String(year));
-    window.history.replaceState(window.history.state, "", url);
+    updateMapUrl({ anio: String(year) });
+  }
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    updateMapUrl({ buscar: value.trim() || null });
+  }
+
+  function changeKind(value: TerritoryKind) {
+    setKind(value);
+    setSelected(undefined);
+    updateMapUrl({ tipo: value === "comuna" ? null : value, zona: null });
   }
 
   return (
@@ -101,14 +111,14 @@ export default function Explorer() {
           <input
             id="territory-name"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => changeQuery(event.target.value)}
             className="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-emerald-700"
             placeholder="Nombre o código"
           />
         </div>
         <div role="group" aria-label="Tipo de territorio" className="flex flex-wrap gap-1.5">
           {kinds.map((value) => (
-            <button type="button" key={value} aria-pressed={kind === value} onClick={() => { setKind(value); setSelected(undefined); writeZone(); }}
+            <button type="button" key={value} aria-pressed={kind === value} onClick={() => changeKind(value)}
               className="rounded-full border border-stone-300 px-3 py-1.5 text-xs aria-pressed:border-emerald-800 aria-pressed:bg-emerald-800 aria-pressed:text-white">
               {territoryKinds[value]}
             </button>
