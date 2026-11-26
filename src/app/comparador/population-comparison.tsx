@@ -35,10 +35,21 @@ function TerritorySelect({ label, value, other, options, onChange }: {
   );
 }
 
-export function PopulationComparison({ options }: { options: PopulationOption[] }) {
-  const [firstCode, setFirstCode] = useState(options[0]?.code ?? "");
-  const [secondCode, setSecondCode] = useState(options[1]?.code ?? "");
-  const [year, setYear] = useState(2026);
+type Selection = { firstCode: string; secondCode: string; year: number };
+
+export function PopulationComparison({ options, initialSelection }: { options: PopulationOption[]; initialSelection: Selection }) {
+  const [selection, setSelection] = useState(initialSelection);
+  const { firstCode, secondCode, year } = selection;
+
+  function updateSelection(change: Partial<Selection>) {
+    const next = { ...selection, ...change };
+    setSelection(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("zona1", next.firstCode);
+    url.searchParams.set("zona2", next.secondCode);
+    url.searchParams.set("anio", String(next.year));
+    window.history.replaceState(window.history.state, "", url);
+  }
   const first = options.find((option) => option.code === firstCode);
   const second = options.find((option) => option.code === secondCode);
   const firstTotal = first && populationProjection(first.projections, year);
@@ -47,11 +58,11 @@ export function PopulationComparison({ options }: { options: PopulationOption[] 
   return (
     <section aria-label="Comparación por territorio" className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-[1fr_1fr_8rem]">
-        <TerritorySelect label="Primera zona" value={firstCode} other={secondCode} options={options} onChange={setFirstCode} />
-        <TerritorySelect label="Segunda zona" value={secondCode} other={firstCode} options={options} onChange={setSecondCode} />
+        <TerritorySelect label="Primera zona" value={firstCode} other={secondCode} options={options} onChange={(code) => updateSelection({ firstCode: code })} />
+        <TerritorySelect label="Segunda zona" value={secondCode} other={firstCode} options={options} onChange={(code) => updateSelection({ secondCode: code })} />
         <div>
           <label htmlFor="comparison-year" className="text-sm font-semibold">Año</label>
-          <select id="comparison-year" className={selectClass} value={year} onChange={(event) => setYear(Number(event.target.value))}>
+          <select id="comparison-year" className={selectClass} value={year} onChange={(event) => updateSelection({ year: Number(event.target.value) })}>
             {years.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </div>

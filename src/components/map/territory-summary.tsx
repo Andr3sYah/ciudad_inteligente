@@ -63,6 +63,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
                   : formatColombianNumber(Math.abs(change)) + " habitantes proyectados " + (change > 0 ? "más" : "menos") + " que en " + previous.year + "."}
               </p>
             )}
+            <Link className="mt-1 inline-block text-xs font-medium underline" href={{ pathname: "/comparador", query: { zona1: properties.code, anio: year } }}>Comparar población</Link>
             <p className="mt-1 text-xs text-stone-600">Serie DANE–Medellín con base en el contrato de 2020. Límites simplificados para el mapa.</p>
           </>
         ) : <p className="mt-1 text-stone-700">Sin proyección disponible para esta zona y año.</p>}

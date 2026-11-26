@@ -20,3 +20,14 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await page.getByRole("link", { name: "Popular", exact: true }).click();
   await expect(page.getByRole("region", { name: "Ficha territorial" }).getByRole("heading", { name: "Popular" })).toBeVisible();
 });
+
+test("restaura una comparación compartida y guarda los cambios en su URL", async ({ page }) => {
+  await page.goto("/comparador?zona1=50&zona2=02&anio=2018");
+  await expect(page.getByLabel("Primera zona")).toHaveValue("50");
+  await expect(page.getByLabel("Segunda zona")).toHaveValue("02");
+  await expect(page.getByLabel("Año", { exact: true })).toHaveValue("2018");
+  await page.getByLabel("Año", { exact: true }).selectOption("2030");
+  await expect(page).toHaveURL(/zona1=50&zona2=02&anio=2030/);
+  await page.reload();
+  await expect(page.getByRole("table", { name: "Habitantes proyectados en 2030" })).toBeVisible();
+});
