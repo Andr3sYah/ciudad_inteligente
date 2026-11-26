@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
+import { CopyPageLink } from "@/components/copy-page-link";
 import { formatColombianNumber } from "@/config/project";
 import { populationEndYear, populationProjection, populationStartYear } from "@/config/map";
 import { transportSource } from "@/config/transport";
@@ -82,6 +83,12 @@ export function PopulationComparison({ options, initialSelection, transportDate,
           </select>
         </div>
       </div>
+      {first && second && (
+        <div className="mt-4">
+          <CopyPageLink key={JSON.stringify(selection)} label="Copiar enlace de la comparación"
+            parameters={{ zona1: firstCode, zona2: secondCode, anio: String(year) }} />
+        </div>
+      )}
       {canCompare && (
         <div className="mt-6">
           <table className="w-full text-left text-sm">

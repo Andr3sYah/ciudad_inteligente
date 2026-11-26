@@ -1,5 +1,21 @@
 import { expect, test } from "@playwright/test";
 
+test("comparte las zonas y el año aunque se usen los valores iniciales", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/comparador");
+  const labels = ["Primera zona", "Segunda zona", "Año"];
+  const selection = await Promise.all(labels.map((label) => page.getByLabel(label, { exact: true }).inputValue()));
+  await page.getByRole("button", { name: "Copiar enlace de la comparación" }).click();
+  await expect(page.getByText("Enlace copiado.", { exact: true })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const params = new URL(link).searchParams;
+  expect(["zona1", "zona2", "anio"].map((key) => params.get(key))).toEqual(selection);
+  await page.goto(link);
+  for (const [index, label] of labels.entries()) {
+    await expect(page.getByLabel(label, { exact: true })).toHaveValue(selection[index]);
+  }
+});
+
 test("compara dos zonas verificadas de forma pública y cambia el año", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Comparar población" }).click();

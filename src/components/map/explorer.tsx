@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
+import { CopyPageLink } from "@/components/copy-page-link";
 import { matchesTerritory, resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
 
 import transportData from "../../../public/datos/transport-osm.json";
@@ -35,7 +36,6 @@ export default function Explorer() {
   const [data, setData] = useState<TerritoryCollection>(empty);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [query, setQuery] = useState("");
-  const [share, setShare] = useState<{ url: string; copied: boolean }>();
   const [showTransport, setShowTransport] = useState(false);
   const [transportMode, setTransportMode] = useState<TransportMode>("metro");
   const [selectedStop, setSelectedStop] = useState<TransportStop>();
@@ -83,39 +83,25 @@ export default function Explorer() {
   const current = selected && visible.features.includes(selected) ? selected : undefined;
 
   function selectZone(feature: TerritoryFeature) {
-    setShare(undefined);
     setSelected(feature);
     setSelectedStop(undefined);
     updateMapUrl({ zona: zoneKey(feature) });
   }
 
   function changeProjectionYear(year: number) {
-    setShare(undefined);
     setProjectionYear(year);
     updateMapUrl({ anio: String(year) });
   }
 
   function changeQuery(value: string) {
-    setShare(undefined);
     setQuery(value);
     updateMapUrl({ buscar: value.trim() || null });
   }
 
   function changeKind(value: TerritoryKind) {
-    setShare(undefined);
     setKind(value);
     setSelected(undefined);
     updateMapUrl({ tipo: value === "comuna" ? null : value, zona: null });
-  }
-
-  async function copyMapLink() {
-    const url = window.location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      setShare({ url, copied: true });
-    } catch {
-      setShare({ url, copied: false });
-    }
   }
 
   return (
@@ -147,21 +133,8 @@ export default function Explorer() {
             visible.features.length === 1 ? "1 territorio" : new Intl.NumberFormat("es-CO").format(visible.features.length) + " territorios"}
         </p>
         {current && <TerritorySummary feature={current} year={projectionYear} onYearChange={changeProjectionYear} transport={transport} />}
-        <div>
-          <button type="button" onClick={copyMapLink} disabled={status !== "ready"}
-            className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 disabled:opacity-50">
-            Copiar enlace del mapa
-          </button>
-          {share && (share.copied ? (
-            <p role="status" className="mt-1 text-xs text-stone-700">Enlace copiado.</p>
-          ) : (
-            <label className="mt-2 block text-xs text-stone-700">
-              Selecciona y copia este enlace.
-              <input readOnly value={share.url} onFocus={(event) => event.target.select()}
-                className="mt-1 w-full rounded border border-stone-300 px-2 py-1" />
-            </label>
-          ))}
-        </div>
+        <CopyPageLink key={JSON.stringify([kind, query, projectionYear, selected && zoneKey(selected)])}
+          label="Copiar enlace del mapa" disabled={status !== "ready"} />
         {visible.features.length > 0 && (
           <ul className="max-h-48 overflow-y-auto lg:max-h-64">
             {visible.features.map((feature) => (
