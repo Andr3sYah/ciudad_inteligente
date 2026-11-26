@@ -26,8 +26,15 @@ test("restaura una comparación compartida y guarda los cambios en su URL", asyn
   await expect(page.getByLabel("Primera zona")).toHaveValue("50");
   await expect(page.getByLabel("Segunda zona")).toHaveValue("02");
   await expect(page.getByLabel("Año", { exact: true })).toHaveValue("2018");
+  const mapped = page.getByRole("table", { name: "Transporte, bibliotecas y parques" });
+  await expect(mapped.getByRole("row")).toHaveCount(4);
+  const parks = mapped.getByRole("row", { name: /Parques con nombre/ }).getByRole("cell");
+  await expect(parks).toHaveCount(2);
+  const parkCounts = await parks.allTextContents();
+  expect(parkCounts.every((value) => /^\d[\d.]*$/.test(value))).toBe(true);
   await page.getByLabel("Año", { exact: true }).selectOption("2030");
   await expect(page).toHaveURL(/zona1=50&zona2=02&anio=2030/);
+  await expect(parks).toHaveText(parkCounts);
   await page.reload();
   await expect(page.getByRole("table", { name: "Habitantes proyectados en 2030" })).toBeVisible();
 });

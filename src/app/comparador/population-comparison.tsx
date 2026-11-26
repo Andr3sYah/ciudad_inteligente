@@ -4,13 +4,23 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { formatColombianNumber } from "@/config/project";
 import { populationEndYear, populationProjection, populationStartYear } from "@/config/map";
+import { transportSource } from "@/config/transport";
 
 export interface PopulationOption {
   code: string;
   name: string;
   kind: "comuna" | "corregimiento";
   projections: number[];
+  transportPoints: number;
+  libraries: number;
+  parks: number;
 }
+
+const mappedIndicators = [
+  { key: "transportPoints", label: "Puntos de metro, tranvía y cable" },
+  { key: "libraries", label: "Bibliotecas con nombre" },
+  { key: "parks", label: "Parques con nombre" },
+] as const;
 
 const years = Array.from({ length: populationEndYear - populationStartYear + 1 }, (_, index) => populationStartYear + index);
 const selectClass = "mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm";
@@ -37,7 +47,12 @@ function TerritorySelect({ label, value, other, options, onChange }: {
 
 type Selection = { firstCode: string; secondCode: string; year: number };
 
-export function PopulationComparison({ options, initialSelection }: { options: PopulationOption[]; initialSelection: Selection }) {
+export function PopulationComparison({ options, initialSelection, transportDate, amenitiesDate }: {
+  options: PopulationOption[];
+  initialSelection: Selection;
+  transportDate: string;
+  amenitiesDate: string;
+}) {
   const [selection, setSelection] = useState(initialSelection);
   const { firstCode, secondCode, year } = selection;
 
@@ -127,6 +142,35 @@ export function PopulationComparison({ options, initialSelection }: { options: P
         </details>
       )}
       {!canCompare && <p role="status" className="mt-4 text-sm text-stone-700">No hay proyección disponible para ambas zonas en ese año.</p>}
+      {first && second && (
+        <div className="mt-5 border-t border-stone-200 pt-4">
+          <table className="w-full table-fixed text-left text-sm">
+            <caption className="pb-3 text-left text-base font-semibold">Transporte, bibliotecas y parques</caption>
+            <thead className="border-b border-stone-200">
+              <tr>
+                <th scope="col" className="w-1/2 pb-2">Indicador</th>
+                <th scope="col" className="px-2 pb-2 text-right [overflow-wrap:anywhere]">{first.name}</th>
+                <th scope="col" className="pb-2 text-right [overflow-wrap:anywhere]">{second.name}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mappedIndicators.map(({ key, label }) => (
+                <tr key={key} className="border-b border-stone-100">
+                  <th scope="row" className="py-2 font-medium">{label}</th>
+                  {[first, second].map((option) => (
+                    <td key={option.code} className="py-2 pl-2 text-right tabular-nums">{formatColombianNumber(option[key])}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-xs text-stone-600">
+            Conteos de <a className="underline" href={transportSource.copyright}>OpenStreetMap</a> dentro de los límites del mapa.
+            Corte de transporte {transportDate} y de bibliotecas y parques {amenitiesDate}.
+            Los conteos se mantienen al cambiar el año de la proyección poblacional.
+          </p>
+        </div>
+      )}
     </section>
   );
 }

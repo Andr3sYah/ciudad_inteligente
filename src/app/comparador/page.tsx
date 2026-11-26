@@ -1,19 +1,30 @@
 import Link from "next/link";
 import { populationMetadata, sourceLicense, populationStartYear, populationEndYear } from "@/config/map";
 import { populationReference } from "@/data/population";
+import { buildTerritoryFacts } from "@/services/territory-facts";
+import amenities from "../../../public/datos/amenities-osm.json";
+import transport from "../../../public/datos/transport-osm.json";
+import type { AmenitySnapshot } from "@/config/amenities";
+import type { TransportSnapshot } from "@/config/transport";
 import { PopulationComparison, type PopulationOption } from "./population-comparison";
 
 export const metadata = { title: "Comparar población en Medellín" };
 
+const options: PopulationOption[] = populationReference.features.flatMap((feature) => {
+  const { code, name, kind, projections } = feature.properties;
+  if (!projections || (kind !== "comuna" && kind !== "corregimiento")) return [];
+  const facts = buildTerritoryFacts(feature, populationStartYear, transport as TransportSnapshot, amenities as AmenitySnapshot);
+  return [{
+    code, name, kind, projections,
+    transportPoints: facts.transport.total,
+    libraries: facts.amenities?.byKind.library.length ?? 0,
+    parks: facts.amenities?.byKind.park.length ?? 0,
+  }];
+});
+
 export default async function ComparisonPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const options: PopulationOption[] = populationReference.features.flatMap(({ properties }) => {
-    const { code, name, kind, projections } = properties;
-    return projections && (kind === "comuna" || kind === "corregimiento")
-      ? [{ code, name, kind, projections }] : [];
-  });
-
   const query = await searchParams;
   const firstCode = options.find(({ code }) => code === query.zona1)?.code ?? options[0]?.code ?? "";
   const eligible = options.filter(({ code }) => code !== firstCode);
@@ -33,7 +44,9 @@ export default async function ComparisonPage({ searchParams }: {
         Elige dos comunas o corregimientos de Medellín y un año de la serie DANE–Medellín de 2020.
       </p>
       <PopulationComparison options={options} key={firstCode + ":" + secondCode + ":" + year}
-        initialSelection={{ firstCode, secondCode, year }} />
+        initialSelection={{ firstCode, secondCode, year }}
+        transportDate={transport.sourceTimestamp.slice(0, 10)}
+        amenitiesDate={amenities.sourceTimestamp.slice(0, 10)} />
       <p className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-stone-700">
         <a className="underline underline-offset-4" href={populationMetadata}>Fuente oficial de las proyecciones</a>
         <a className="underline underline-offset-4" href={sourceLicense}>Licencia CC BY-SA 4.0</a>
