@@ -23,6 +23,15 @@ const mappedIndicators = [
   { key: "parks", label: "Parques con nombre" },
 ] as const;
 
+function annualPopulationChange(projections: number[], year: number) {
+  const current = populationProjection(projections, year);
+  const previous = populationProjection(projections, year - 1);
+  return current === undefined || previous === undefined ? undefined : current - previous;
+}
+
+const annualChangeLabel = "Variación frente al año anterior";
+const signedNumber = new Intl.NumberFormat("es-CO", { signDisplay: "exceptZero" });
+
 function comparisonCsv(zones: PopulationOption[], year: number, transportDate: string, amenitiesDate: string) {
   const rows = [
     ["Tipo de zona", "Código", "Zona", "Indicador", "Valor", "Año de proyección", "Fecha de corte", "Fuente"],
@@ -30,6 +39,7 @@ function comparisonCsv(zones: PopulationOption[], year: number, transportDate: s
       const territory = [zone.kind, zone.code, zone.name];
       return [
         [...territory, "Habitantes proyectados", populationProjection(zone.projections, year) ?? "", year, "", populationMetadata],
+        [...territory, annualChangeLabel, annualPopulationChange(zone.projections, year) ?? "", year, "", populationMetadata],
         ...mappedIndicators.map(({ key, label }) => [
           ...territory, label, zone[key], "", key === "transportPoints" ? transportDate : amenitiesDate, transportSource.copyright,
         ]),
@@ -116,19 +126,25 @@ export function PopulationComparison({ options, initialSelection, transportDate,
           <table className="w-full text-left text-sm">
             <caption className="pb-3 text-left text-base font-semibold">Habitantes proyectados en {year}</caption>
             <thead className="border-b border-stone-200 text-stone-600">
-              <tr><th scope="col" className="pb-2">Zona</th><th scope="col" className="pb-2 text-right">Habitantes</th></tr>
+              <tr>
+                <th scope="col" className="pb-2">Zona</th>
+                <th scope="col" className="pb-2 pl-2 text-right">Habitantes</th>
+                <th scope="col" className="pb-2 pl-2 text-right">{annualChangeLabel}</th>
+              </tr>
             </thead>
             <tbody>
-              {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => (
-                <tr key={option.code} className="border-b border-stone-100">
+              {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => {
+                const change = annualPopulationChange(option.projections, year);
+                return <tr key={option.code} className="border-b border-stone-100">
                   <th scope="row" className="py-3 font-medium">
                     <Link className="underline underline-offset-4" href={{ pathname: "/mapa", query: { zona: option.kind + ":" + option.code, anio: year } }}>
                       {option.name}
                     </Link>
                   </th>
-                  <td className="py-3 text-right tabular-nums">{formatColombianNumber(total)}</td>
-                </tr>
-              ))}
+                  <td className="py-3 pl-2 text-right tabular-nums">{formatColombianNumber(total)}</td>
+                  <td className="py-3 pl-2 text-right tabular-nums">{change === undefined ? "Sin datos" : signedNumber.format(change)}</td>
+                </tr>;
+              })}
             </tbody>
           </table>
           <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-950">
