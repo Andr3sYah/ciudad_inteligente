@@ -34,10 +34,21 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   const population = facts.population;
   const previous = population?.previousYear;
   const change = population && previous ? population.projected - previous.projected : undefined;
+  const mappedPlaces = facts.amenities
+    ? facts.amenities.byKind.library.length + facts.amenities.byKind.park.length
+    : undefined;
   return (
     <section aria-label="Ficha territorial" className="rounded-xl bg-emerald-50 p-3 text-sm">
       <h2 className="font-semibold">{properties.name}</h2>
       <p className="mt-1">{territoryKinds[properties.kind]} · {properties.code}</p>
+      <p className="mt-2 text-sm leading-relaxed text-stone-800">
+        {population
+          ? `Para ${year} se proyectan ${formatColombianNumber(population.projected)} habitantes. `
+          : "La serie consultada no tiene proyección de población para esta zona y año. "}
+        {mappedPlaces === undefined
+          ? `OpenStreetMap registra ${formatColombianNumber(facts.transport.total)} puntos de transporte dentro del límite mostrado.`
+          : `Dentro del límite mostrado, OpenStreetMap registra ${formatColombianNumber(facts.transport.total)} puntos de transporte y ${formatColombianNumber(mappedPlaces)} lugares con nombre entre bibliotecas y parques.`}
+      </p>
       {properties.updatedAt && (
         <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(properties.updatedAt))}</p>
       )}

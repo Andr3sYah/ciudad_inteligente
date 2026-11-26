@@ -72,11 +72,13 @@ test("ofrece las proyecciones oficiales aunque no haya conexión a Neon", async 
   await amenities.getByText("Bibliotecas · 2").click();
   await expect(amenities.getByRole("link", { name: "Parque Biblioteca España" })).toBeVisible();
   await expect(amenities.getByText("Parques · 10")).toBeVisible();
+  await expect(detail).toContainText("12 lugares con nombre entre bibliotecas y parques");
   const download = await page.request.get("/datos/amenities-osm.json");
   expect(download.ok()).toBe(true);
   expect((await download.json()).license).toContain("/odbl/");
   await detail.getByLabel("Año de proyección").selectOption("2018");
   await expect(detail).toContainText("136.986 habitantes proyectados");
+  await expect(detail).toContainText("Para 2018 se proyectan 136.986 habitantes");
 });
 
 test("activa las paradas de transporte y filtra modos", async ({ page }) => {
