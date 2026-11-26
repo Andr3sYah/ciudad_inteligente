@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
+import { resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
 
 import transportData from "../../../public/datos/transport-osm.json";
 import type { MapPoint, TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
@@ -45,7 +45,7 @@ export default function Explorer() {
     setSelectedStop(undefined);
   }
   const stops = showTransport ? transport.stops.filter((stop) => stop.mode === transportMode) : [];
-  const [projectionYear, setProjectionYear] = useState(() => Math.min(2030, Math.max(2018, new Date().getUTCFullYear())));
+  const [projectionYear, setProjectionYear] = useState(() => resolvePopulationYear(undefined));
   const [kind, setKind] = useState<TerritoryKind>("comuna");
   const [selected, setSelected] = useState<TerritoryCollection["features"][number]>();
   useEffect(() => {
@@ -57,9 +57,11 @@ export default function Explorer() {
       })
       .then((collection) => {
         if (controller.signal.aborted) return;
-        const key = new URL(window.location.href).searchParams.get("zona");
+        const params = new URL(window.location.href).searchParams;
+        const key = params.get("zona");
         const linkedZone = collection.features.find((feature) => zoneKey(feature) === key);
         setData(collection);
+        setProjectionYear(resolvePopulationYear(params.get("anio")));
         if (linkedZone) {
           setKind(linkedZone.properties.kind);
           setQuery("");
@@ -83,6 +85,13 @@ export default function Explorer() {
     setSelected(feature);
     setSelectedStop(undefined);
     writeZone(feature);
+  }
+
+  function changeProjectionYear(year: number) {
+    setProjectionYear(year);
+    const url = new URL(window.location.href);
+    url.searchParams.set("anio", String(year));
+    window.history.replaceState(window.history.state, "", url);
   }
 
   return (
@@ -113,7 +122,7 @@ export default function Explorer() {
             visible.features.length === 0 ? (query.trim() ? "No hay territorios que coincidan con la búsqueda." : "No hay límites publicados para este tipo de territorio.") :
             visible.features.length === 1 ? "1 territorio" : new Intl.NumberFormat("es-CO").format(visible.features.length) + " territorios"}
         </p>
-        {current && <TerritorySummary feature={current} year={projectionYear} onYearChange={setProjectionYear} transport={transport} />}
+        {current && <TerritorySummary feature={current} year={projectionYear} onYearChange={changeProjectionYear} transport={transport} />}
         {visible.features.length > 0 && (
           <ul className="max-h-48 overflow-y-auto lg:max-h-64">
             {visible.features.map((feature) => (

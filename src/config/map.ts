@@ -27,6 +27,14 @@ export type TerritoryCollection = FeatureCollection<Polygon | MultiPolygon, MapT
 export const populationStartYear = 2018;
 export const populationEndYear = 2030;
 
+export function resolvePopulationYear(value: unknown) {
+  if (typeof value === "string" && /^\d{4}$/.test(value)) {
+    const year = Number(value);
+    if (year >= populationStartYear && year <= populationEndYear) return year;
+  }
+  return Math.min(populationEndYear, Math.max(populationStartYear, new Date().getUTCFullYear()));
+}
+
 export function populationProjection(series: number[], year: number) {
   if (!Number.isInteger(year) || year < populationStartYear || year > populationEndYear) return undefined;
   return series[year - populationStartYear];

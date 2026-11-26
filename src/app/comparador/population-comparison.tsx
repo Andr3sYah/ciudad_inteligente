@@ -93,7 +93,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
               {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => (
                 <tr key={option.code} className="border-b border-stone-100">
                   <th scope="row" className="py-3 font-medium">
-                    <Link className="underline underline-offset-4" href={{ pathname: "/mapa", query: { zona: option.kind + ":" + option.code } }}>
+                    <Link className="underline underline-offset-4" href={{ pathname: "/mapa", query: { zona: option.kind + ":" + option.code, anio: year } }}>
                       {option.name}
                     </Link>
                   </th>

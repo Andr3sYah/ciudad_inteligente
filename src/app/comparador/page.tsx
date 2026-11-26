@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { populationMetadata, sourceLicense, populationStartYear, populationEndYear } from "@/config/map";
+import { populationMetadata, sourceLicense, populationStartYear, resolvePopulationYear } from "@/config/map";
 import { populationReference } from "@/data/population";
 import { buildTerritoryFacts } from "@/services/territory-facts";
 import amenities from "../../../public/datos/amenities-osm.json";
@@ -29,9 +29,7 @@ export default async function ComparisonPage({ searchParams }: {
   const firstCode = options.find(({ code }) => code === query.zona1)?.code ?? options[0]?.code ?? "";
   const eligible = options.filter(({ code }) => code !== firstCode);
   const secondCode = eligible.find(({ code }) => code === query.zona2)?.code ?? eligible[0]?.code ?? "";
-  const requestedYear = typeof query.anio === "string" && /^\d{4}$/.test(query.anio) ? Number(query.anio) : 0;
-  const currentYear = Math.min(populationEndYear, Math.max(populationStartYear, new Date().getUTCFullYear()));
-  const year = requestedYear >= populationStartYear && requestedYear <= populationEndYear ? requestedYear : currentYear;
+  const year = resolvePopulationYear(query.anio);
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-7">

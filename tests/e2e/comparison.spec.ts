@@ -19,7 +19,17 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await expect(history.getByRole("row", { name: /2018/ })).toContainText("113.064");
   await expect(history.getByRole("row", { name: /2030/ })).toContainText("164.029");
   await page.getByRole("link", { name: "Popular", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Ficha territorial" }).getByRole("heading", { name: "Popular" })).toBeVisible();
+  const territory = page.getByRole("region", { name: "Ficha territorial" });
+  await expect(territory.getByRole("heading", { name: "Popular" })).toBeVisible();
+  const year = territory.getByLabel("Año de proyección");
+  await expect(year).toHaveValue("2030");
+  await year.selectOption("2018");
+  await expect(page).toHaveURL(/zona=comuna%3A01&anio=2018/);
+  await page.reload();
+  await expect(year).toHaveValue("2018");
+  await territory.getByRole("link", { name: "Comparar población" }).click();
+  await expect(page.getByLabel("Primera zona")).toHaveValue("01");
+  await expect(page.getByLabel("Año", { exact: true })).toHaveValue("2018");
 });
 
 test("restaura una comparación compartida y guarda los cambios en su URL", async ({ page }) => {
