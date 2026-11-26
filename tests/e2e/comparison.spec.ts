@@ -12,4 +12,11 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await page.getByLabel("Año", { exact: true }).selectOption("2030");
   await expect(page.getByRole("status")).toContainText("31.137 habitantes proyectados más que Santa Cruz");
   await expect(page.getByRole("link", { name: "Fuente oficial de las proyecciones" })).toBeVisible();
+  await page.getByText("Ver serie anual completa", { exact: true }).click();
+  const history = page.getByRole("table", { name: "Serie anual de habitantes proyectados" });
+  await expect(history.getByRole("row")).toHaveCount(14);
+  await expect(history.getByRole("row", { name: /2018/ })).toContainText("113.064");
+  await expect(history.getByRole("row", { name: /2030/ })).toContainText("164.029");
+  await page.getByRole("link", { name: "Popular", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Ficha territorial" }).getByRole("heading", { name: "Popular" })).toBeVisible();
 });

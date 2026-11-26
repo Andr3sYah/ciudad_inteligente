@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { formatColombianNumber } from "@/config/project";
 import { populationEndYear, populationProjection, populationStartYear } from "@/config/map";
@@ -65,7 +66,11 @@ export function PopulationComparison({ options }: { options: PopulationOption[] 
             <tbody>
               {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => (
                 <tr key={option.code} className="border-b border-stone-100">
-                  <th scope="row" className="py-3 font-medium">{option.name}</th>
+                  <th scope="row" className="py-3 font-medium">
+                    <Link className="underline underline-offset-4" href={{ pathname: "/mapa", query: { zona: option.kind + ":" + option.code } }}>
+                      {option.name}
+                    </Link>
+                  </th>
                   <td className="py-3 text-right tabular-nums">{formatColombianNumber(total)}</td>
                 </tr>
               ))}
@@ -79,6 +84,36 @@ export function PopulationComparison({ options }: { options: PopulationOption[] 
                 (firstTotal > secondTotal ? second.name : first.name) + "."}
           </p>
         </div>
+      )}
+      {first && second && (
+        <details className="mt-5 border-t border-stone-200 pt-4">
+          <summary className="cursor-pointer text-sm font-semibold text-emerald-900">Ver serie anual completa</summary>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Serie anual de habitantes proyectados</caption>
+              <thead className="border-b border-stone-200">
+                <tr>
+                  <th scope="col" className="pb-2">Año</th>
+                  <th scope="col" className="px-2 pb-2 text-right">{first.name}</th>
+                  <th scope="col" className="pb-2 text-right">{second.name}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {years.map((item) => (
+                  <tr key={item} className={item === year ? "bg-emerald-50" : "border-b border-stone-100"}>
+                    <th scope="row" className="py-2 font-medium">{item}</th>
+                    {[first, second].map((option) => {
+                      const total = populationProjection(option.projections, item);
+                      return <td key={option.code} className="py-2 pl-2 text-right tabular-nums">
+                        {total === undefined ? "Sin datos" : formatColombianNumber(total)}
+                      </td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
       {!canCompare && <p role="status" className="mt-4 text-sm text-stone-700">No hay proyección disponible para ambas zonas en ese año.</p>}
     </section>

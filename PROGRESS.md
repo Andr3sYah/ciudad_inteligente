@@ -66,3 +66,7 @@ F6-03 añadió a la ficha la variación de la proyección poblacional y el conte
 ## Bibliotecas y parques por zona
 
 F4-08 añadió 474 referencias con nombre de OpenStreetMap. La ficha agrupa bibliotecas y parques en secciones con nombres, enlaces, fecha de fuente y descarga ODbL. Se verificaron duplicados, bordes, descarga y cifras de Popular en el navegador. Los hospitales quedan pendientes de cotejo oficial debido a etiquetas problemáticas en la muestra OSM.
+
+## Serie comparativa y fichas
+
+El comparador permite desplegar la serie anual 2018–2030 de las dos zonas elegidas y abrir sus fichas directamente en el mapa. Los años sin proyección se muestran como Sin datos.
