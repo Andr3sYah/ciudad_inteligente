@@ -55,7 +55,22 @@ async function checkDatabase({ key, role, direct }: (typeof checks)[number]) {
 }
 
 async function main() {
+  const args = process.argv.slice(2);
+  const publicOnly = args.length === 1 && args[0] === "--public";
+  if (args.length && !publicOnly) {
+    console.error("Uso: npm run check:deployment -- [--public]");
+    process.exitCode = 1;
+    return;
+  }
   if (existsSync(".env")) process.loadEnvFile(".env");
+  if (publicOnly) {
+    const issue = process.env.DATABASE_URL?.trim() ? await checkDatabase(checks[0]) : null;
+    const state = issue ?? (process.env.DATABASE_URL?.trim() ? "verificada" : "sin configurar, se usará la referencia incluida");
+    console.log("DATABASE_URL — " + state);
+    console.log("La consulta pública funciona con los datos incluidos y sin claves de IA.");
+    if (issue) process.exitCode = 1;
+    return;
+  }
   const results = await Promise.all(checks.map(checkDatabase));
   let ready = true;
   for (const [index, { key }] of checks.entries()) {

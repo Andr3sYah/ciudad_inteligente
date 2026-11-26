@@ -40,13 +40,18 @@ Ejecuta `npm run geo:import` para descargar y conciliar los límites sin conexi�
 
 Los pushes a Git tienen desactivado el despliegue automático mediante vercel.json. Cuando esté lista la configuración de producción, el despliegue será un paso explícito.
 
+- [ ] Confirmar publicación autorizada de la cartografía, build y pruebas de humo antes de desplegar.
+
+Si se incorpora Neon a la publicación:
+
 - [ ] Probar DATABASE_URL con un login del rol ciudad_reader en la base de producción.
 - [ ] Verificar DATABASE_URL_DIRECT para aplicar migraciones fuera del proceso web.
 - [ ] Verificar DATABASE_URL_INGEST para la sincronización mediante un login de ingesta.
 - [ ] Configurar SYNC_SECRET cuando se habilite la sincronización automática.
-- [ ] Confirmar publicación autorizada de la cartografía, build y pruebas de humo antes de desplegar.
 
-Ejecuta npm run check:deployment para probar desde el entorno actual las conexiones y los permisos de Neon en modo lectura, y comprobar la presencia de la clave de sincronización. El resultado imprime los nombres y estados, sin valores.
+Para revisar una publicación con los datos incluidos, ejecuta `npm run check:deployment -- --public`. El mapa, el comparador y la serie de seguridad municipal pueden funcionar en Vercel sin variables de entorno. Si defines `DATABASE_URL`, la comprobación pública exige un login de lectura con privilegios mínimos.
+
+Ejecuta `npm run check:deployment` para comprobar las conexiones de lectura, migración e ingesta de Neon y la presencia de la clave de sincronización. Las credenciales de migración e ingesta corresponden a sus respectivos procesos. Ambos comandos imprimen estados sin valores de configuración.
 
 El mapa base está en /mapa. La búsqueda y las fichas usan únicamente territorios publicados con licencia registrada. Si la cartografía todavía no está disponible, el mapa base se puede navegar. Véanse los [avisos de terceros](docs/THIRD_PARTY_NOTICES.md).
 
