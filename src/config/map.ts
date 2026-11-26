@@ -27,8 +27,15 @@ export type TerritoryCollection = FeatureCollection<Polygon | MultiPolygon, MapT
 export const populationStartYear = 2018;
 export const populationEndYear = 2030;
 
-export function normalizeTerritoryName(value: string) {
+function normalizeTerritoryName(value: string) {
   return value.toLocaleLowerCase("es-CO").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
+export function matchesTerritory({ name, code }: { name: string; code: string }, query: string) {
+  const search = normalizeTerritoryName(query.trim());
+  if (normalizeTerritoryName(name).includes(search) || normalizeTerritoryName(code) === search) return true;
+  return /^\d+$/.test(search) && /^\d+$/.test(code) &&
+    search.replace(/^0+(?=\d)/, "") === code.replace(/^0+(?=\d)/, "");
 }
 
 export function resolvePopulationYear(value: unknown) {

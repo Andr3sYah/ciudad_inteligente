@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { normalizeTerritoryName, resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
+import { matchesTerritory, resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
 
 import transportData from "../../../public/datos/transport-osm.json";
 import type { MapPoint, TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
@@ -75,7 +75,7 @@ export default function Explorer() {
   const visible = useMemo<TerritoryCollection>(() => ({
     ...data,
     features: data.features
-      .filter(({ properties }) => properties.kind === kind && normalizeTerritoryName(properties.name).includes(normalizeTerritoryName(query.trim())))
+      .filter(({ properties }) => properties.kind === kind && matchesTerritory(properties, query))
       .toSorted((a, b) => a.properties.name.localeCompare(b.properties.name, "es-CO")),
   }), [data, kind, query]);
   const current = selected && visible.features.includes(selected) ? selected : undefined;
@@ -103,7 +103,7 @@ export default function Explorer() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-emerald-700"
-            placeholder="Escribe un nombre"
+            placeholder="Nombre o código"
           />
         </div>
         <div role="group" aria-label="Tipo de territorio" className="flex flex-wrap gap-1.5">

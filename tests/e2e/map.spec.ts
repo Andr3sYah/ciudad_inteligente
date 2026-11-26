@@ -1,5 +1,17 @@
 import { expect, test } from "@playwright/test";
 
+test("encuentra una comuna por su código en el inicio y el mapa", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("searchbox", { name: "Buscar zona" }).fill("1");
+  await expect(page.getByRole("status")).toHaveText("1 zona encontrada");
+  await page.getByRole("link", { name: "Popular", exact: true }).click();
+  const explorer = page.getByRole("region", { name: "Explorar territorios" });
+  await expect(explorer.getByRole("heading", { name: "Popular", exact: true })).toBeVisible();
+  await explorer.getByLabel("Buscar territorio").fill("02");
+  await expect(explorer.getByRole("button", { name: "Santa Cruz", exact: true })).toBeVisible();
+  await expect(explorer.getByRole("button", { name: "Popular", exact: true })).toHaveCount(0);
+});
+
 test("busca un corregimiento desde el inicio sin escribir tildes", async ({ page }) => {
   await page.goto("/");
   const search = page.getByRole("searchbox", { name: "Buscar zona" });
