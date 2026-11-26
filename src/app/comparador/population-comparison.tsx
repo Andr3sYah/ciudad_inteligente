@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { CopyPageLink } from "@/components/copy-page-link";
 import { formatColombianNumber } from "@/config/project";
-import { populationEndYear, populationProjection, populationStartYear } from "@/config/map";
+import { populationEndYear, populationMetadata, populationProjection, populationStartYear } from "@/config/map";
 import { transportSource } from "@/config/transport";
 
 export interface PopulationOption {
@@ -22,6 +22,23 @@ const mappedIndicators = [
   { key: "libraries", label: "Bibliotecas con nombre" },
   { key: "parks", label: "Parques con nombre" },
 ] as const;
+
+function comparisonCsv(zones: PopulationOption[], year: number, transportDate: string, amenitiesDate: string) {
+  const rows = [
+    ["Tipo de zona", "Código", "Zona", "Indicador", "Valor", "Año de proyección", "Fecha de corte", "Fuente"],
+    ...zones.flatMap((zone) => {
+      const territory = [zone.kind, zone.code, zone.name];
+      return [
+        [...territory, "Habitantes proyectados", populationProjection(zone.projections, year) ?? "", year, "", populationMetadata],
+        ...mappedIndicators.map(({ key, label }) => [
+          ...territory, label, zone[key], "", key === "transportPoints" ? transportDate : amenitiesDate, transportSource.copyright,
+        ]),
+      ];
+    }),
+  ];
+  const csv = rows.map((row) => row.map((value) => '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\r\n");
+  return "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv + "\r\n");
+}
 
 const years = Array.from({ length: populationEndYear - populationStartYear + 1 }, (_, index) => populationStartYear + index);
 const selectClass = "mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm";
@@ -84,9 +101,14 @@ export function PopulationComparison({ options, initialSelection, transportDate,
         </div>
       </div>
       {first && second && (
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap items-start gap-3">
           <CopyPageLink key={JSON.stringify(selection)} label="Copiar enlace de la comparación"
             parameters={{ zona1: firstCode, zona2: secondCode, anio: String(year) }} />
+          <a href={comparisonCsv([first, second], year, transportDate, amenitiesDate)}
+            download={`comparacion-medellin-${firstCode}-${secondCode}-${year}.csv`}
+            className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900">
+            Descargar comparación en CSV
+          </a>
         </div>
       )}
       {canCompare && (

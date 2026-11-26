@@ -1,4 +1,19 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+
+test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) => {
+  await page.goto("/comparador?zona1=01&zona2=02&anio=2018");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Descargar comparación en CSV" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("comparacion-medellin-01-02-2018.csv");
+  const csv = await readFile(await download.path(), "utf8");
+  expect(csv.trim().split("\r\n")).toHaveLength(9);
+  expect(csv).toContain('"Popular","Habitantes proyectados","136986","2018"');
+  expect(csv).toContain('"Santa Cruz","Habitantes proyectados","113064","2018"');
+  expect(csv).toMatch(/"Bibliotecas con nombre","\d+","","\d{4}-\d{2}-\d{2}","https:\/\//);
+});
 
 test("comparte las zonas y el año aunque se usen los valores iniciales", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
