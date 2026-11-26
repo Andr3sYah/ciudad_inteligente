@@ -1,5 +1,21 @@
 import { expect, test } from "@playwright/test";
 
+test("copia un enlace que recupera la búsqueda, la zona y el año", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/mapa?buscar=popular");
+  const explorer = page.getByRole("region", { name: "Explorar territorios" });
+  await explorer.getByRole("button", { name: "Popular", exact: true }).click();
+  await explorer.getByLabel("Año de proyección").selectOption("2018");
+  await explorer.getByRole("button", { name: "Copiar enlace del mapa" }).click();
+  await expect(explorer.getByText("Enlace copiado.", { exact: true })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toBe(page.url());
+  await page.goto(link);
+  await expect(explorer.getByLabel("Buscar territorio")).toHaveValue("popular");
+  await expect(explorer.getByRole("heading", { name: "Popular", exact: true })).toBeVisible();
+  await expect(explorer.getByLabel("Año de proyección")).toHaveValue("2018");
+});
+
 test("recupera la búsqueda y el tipo territorial desde el enlace del mapa", async ({ page }) => {
   await page.goto("/mapa?tipo=corregimiento&buscar=cristobal");
   const explorer = page.getByRole("region", { name: "Explorar territorios" });
