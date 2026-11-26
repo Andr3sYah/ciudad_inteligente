@@ -1,4 +1,13 @@
 import { expect, test } from "@playwright/test";
+
+test("abre una ficha territorial desde el directorio del inicio", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Comunas (16)", { exact: true }).click();
+  await page.getByRole("link", { name: "Popular", exact: true }).click();
+  await expect(page).toHaveURL(/zona=comuna%3A01/);
+  await expect(page.getByRole("region", { name: "Ficha territorial" })
+    .getByRole("heading", { name: "Popular", exact: true })).toBeVisible();
+});
 import type { TerritoryCollection } from "../../src/config/map";
 
 const example: TerritoryCollection = {
