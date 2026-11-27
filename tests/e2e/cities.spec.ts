@@ -13,6 +13,12 @@ test("abre el mapa y la fuente de Bogotá desde el directorio nacional", async (
   const toggle = page.getByRole("checkbox", { name: "Estaciones troncales de TransMilenio (145)" });
   await expect(toggle).toBeChecked();
   await expect(page.locator(".city-transit-stop")).toHaveCount(145);
+  await page.getByRole("button", { name: "Buscar estaciones cercanas" }).click();
+  await page.getByRole("button", { name: "Usar centro del mapa" }).click();
+  const nearby = page.getByRole("region", { name: "Estaciones más cercanas" });
+  await expect(nearby.getByRole("listitem")).toHaveCount(3);
+  await expect(nearby.getByRole("listitem").first()).toContainText(/\d+\s*(m|km)/);
   await toggle.uncheck();
   await expect(page.locator(".city-transit-stop")).toHaveCount(0);
+  await expect(nearby).toHaveCount(0);
 });

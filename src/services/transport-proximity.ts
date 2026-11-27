@@ -1,11 +1,11 @@
 import distance from "@turf/distance";
-import type { MapPoint, TransportStop } from "../config/transport";
+import type { MapPoint } from "../config/transport";
 
-export function nearestTransportStops(point: MapPoint, stops: TransportStop[]) {
+export function nearestTransportStops<Stop extends MapPoint & { id: string | number }>(point: MapPoint, stops: readonly Stop[]) {
   return stops.map((stop) => ({
     stop,
     meters: distance([point.lon, point.lat], [stop.lon, stop.lat], { units: "meters" }),
-  })).sort((a, b) => a.meters - b.meters || a.stop.id.localeCompare(b.stop.id)).slice(0, 3);
+  })).sort((a, b) => a.meters - b.meters || String(a.stop.id).localeCompare(String(b.stop.id))).slice(0, 3);
 }
 
 const decimal = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
