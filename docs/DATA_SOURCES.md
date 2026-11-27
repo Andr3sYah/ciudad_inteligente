@@ -1,5 +1,7 @@
 # Fuentes de datos
 
+La consulta de ruido de Medellín recoge los 271 registros visibles de la tabla 7 del [informe del Área Metropolitana del Valle de Aburrá](https://portalarea.metropol.gov.co/ambiental/Ruido/INFORME%20MAPA%20DE%20RUIDO%202022%20-%20%20MEDELLIN.pdf#page=30), páginas 30–44 del PDF. Se transcribieron únicamente el nombre y los dos indicadores numéricos Gdn y Gnight. El texto del informe anuncia 279 barrios. La consulta conserva las filas homónimas y la página de procedencia, y presenta los ceros como valores no interpretables.
+
 Pruebas acotadas del 25 de noviembre de 2026. Los estados describen el recurso probado y su alcance. Un HTTP 200 del catálogo o de autenticación no equivale a acceso a todos los datos.
 
 | Fuente y estado | Solicitud y evidencia | Alcance y condiciones |

@@ -170,6 +170,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
           </div>
           <div>
             <dt className="font-semibold">Ruido ambiental</dt>
+            <dd><Link className="underline" href="/ruido">Consultar indicadores de ruido por barrio</Link>.</dd>
             <dd>Consulta el ruido diurno y nocturno en el punto que te interesa.{" "}
               <a className="underline" href="https://www.metropol.gov.co/area-metropolitana/Pages/Aire/Acciones-%20por-el-territorio/Mapas_de_ruido.aspx">Mapas del Área Metropolitana</a>.</dd>
           </div>

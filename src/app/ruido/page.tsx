@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { noiseReportUrl } from "@/config/noise";
+import { NoiseDirectory } from "./noise-directory";
+
+export const metadata = { title: "Ruido ambiental por barrio en Medellín" };
+
+export default function NoisePage() {
+  return (
+    <main className="mx-auto max-w-5xl px-5 py-8 sm:px-9">
+      <Link href="/" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Volver al mapa</Link>
+      <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Ruido ambiental en Medellín</h1>
+      <p className="mt-3 max-w-prose text-stone-700">
+        Consulta los indicadores de exposición al ruido de día y de noche por barrio, según el estudio de 2022 del Área Metropolitana del Valle de Aburrá.
+      </p>
+      <NoiseDirectory />
+      <section aria-labelledby="noise-method" className="mt-6 max-w-prose border-t border-stone-300 pt-4 text-sm leading-relaxed text-stone-700">
+        <h2 id="noise-method" className="font-semibold text-emerald-950">Cómo leer estas cifras</h2>
+        <p className="mt-1">Gdn y Gnight resumen la exposición al ruido ambiental en un indicador por barrio para cada periodo. El modelo incluye tráfico, transporte férreo, aeropuerto e industria. La exposición puede variar entre calles y dentro de una vivienda. Para bares y otros comercios se requieren mediciones específicas.</p>
+        <p className="mt-1">La consulta reproduce los 271 registros visibles en la tabla. Los valores de 0,00 se muestran como «Sin dato» para evitar interpretarlos como silencio.</p>
+        <a className="mt-2 inline-block font-medium underline underline-offset-4" href={noiseReportUrl + "#page=30"}>Informe oficial · tabla 7</a>
+      </section>
+    </main>
+  );
+}

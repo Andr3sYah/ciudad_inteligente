@@ -1,0 +1,1628 @@
+[
+  {
+    "name": "Aldea Pablo VI",
+    "day": 63.01,
+    "night": 59.17,
+    "page": 30
+  },
+  {
+    "name": "Alejandria",
+    "day": 66.02,
+    "night": 62.2,
+    "page": 30
+  },
+  {
+    "name": "Alejandro Echavarria",
+    "day": 64.63,
+    "night": 62.04,
+    "page": 30
+  },
+  {
+    "name": "Alfonso Lopez",
+    "day": 66.12,
+    "night": 61.91,
+    "page": 30
+  },
+  {
+    "name": "Altamira",
+    "day": 66.37,
+    "night": 61.3,
+    "page": 30
+  },
+  {
+    "name": "Altavista",
+    "day": 65.82,
+    "night": 61.83,
+    "page": 30
+  },
+  {
+    "name": "Altos del Poblado",
+    "day": 67.91,
+    "night": 63.15,
+    "page": 30
+  },
+  {
+    "name": "Andalucía",
+    "day": 60.53,
+    "night": 57.31,
+    "page": 30
+  },
+  {
+    "name": "Antonio Nariño",
+    "day": 66.86,
+    "night": 63.0,
+    "page": 30
+  },
+  {
+    "name": "Aranjuez",
+    "day": 64.38,
+    "night": 60.4,
+    "page": 30
+  },
+  {
+    "name": "Asomadera No 1",
+    "day": 62.93,
+    "night": 58.58,
+    "page": 30
+  },
+  {
+    "name": "Asomadera No 2",
+    "day": 64.71,
+    "night": 60.45,
+    "page": 30
+  },
+  {
+    "name": "Asomadera No 3",
+    "day": 66.22,
+    "night": 61.22,
+    "page": 30
+  },
+  {
+    "name": "Astorga",
+    "day": 67.65,
+    "night": 62.69,
+    "page": 30
+  },
+  {
+    "name": "Aures No 1",
+    "day": 64.97,
+    "night": 61.15,
+    "page": 30
+  },
+  {
+    "name": "Aures No 2",
+    "day": 61.88,
+    "night": 58.1,
+    "page": 30
+  },
+  {
+    "name": "Barrio Colombia",
+    "day": 67.5,
+    "night": 62.5,
+    "page": 30
+  },
+  {
+    "name": "Barrios de Jesus",
+    "day": 61.81,
+    "night": 58.35,
+    "page": 31
+  },
+  {
+    "name": "Batallón Girardot",
+    "day": 62.32,
+    "night": 58.74,
+    "page": 31
+  },
+  {
+    "name": "Belalcázar",
+    "day": 70.01,
+    "night": 67.84,
+    "page": 31
+  },
+  {
+    "name": "Belén",
+    "day": 68.02,
+    "night": 63.5,
+    "page": 31
+  },
+  {
+    "name": "Belencito",
+    "day": 64.71,
+    "night": 60.5,
+    "page": 31
+  },
+  {
+    "name": "Bello Horizonte",
+    "day": 65.08,
+    "night": 61.42,
+    "page": 31
+  },
+  {
+    "name": "Berlín",
+    "day": 65.96,
+    "night": 61.7,
+    "page": 31
+  },
+  {
+    "name": "Bermejal Los Álamos",
+    "day": 65.68,
+    "night": 61.24,
+    "page": 31
+  },
+  {
+    "name": "Betania",
+    "day": 65.79,
+    "night": 61.77,
+    "page": 31
+  },
+  {
+    "name": "Blanquizal",
+    "day": 59.71,
+    "night": 55.61,
+    "page": 31
+  },
+  {
+    "name": "Bolivariana",
+    "day": 67.59,
+    "night": 64.86,
+    "page": 31
+  },
+  {
+    "name": "Bombona No 1",
+    "day": 69.44,
+    "night": 66.81,
+    "page": 31
+  },
+  {
+    "name": "Bombona No 2",
+    "day": 62.27,
+    "night": 58.53,
+    "page": 31
+  },
+  {
+    "name": "Bosques de San Pablo",
+    "day": 70.27,
+    "night": 65.28,
+    "page": 31
+  },
+  {
+    "name": "Boston",
+    "day": 68.79,
+    "night": 64.63,
+    "page": 31
+  },
+  {
+    "name": "Boyacá",
+    "day": 63.92,
+    "night": 59.64,
+    "page": 31
+  },
+  {
+    "name": "Brasilia",
+    "day": 66.17,
+    "night": 62.4,
+    "page": 31
+  },
+  {
+    "name": "Buenos Aires",
+    "day": 69.19,
+    "night": 64.96,
+    "page": 31
+  },
+  {
+    "name": "San Cristóbal",
+    "day": 65.68,
+    "night": 61.68,
+    "page": 31
+  },
+  {
+    "name": "Caicedo",
+    "day": 67.87,
+    "night": 64.44,
+    "page": 32
+  },
+  {
+    "name": "Calasanz",
+    "day": 67.75,
+    "night": 63.21,
+    "page": 32
+  },
+  {
+    "name": "Calasanz Parte Alta",
+    "day": 65.35,
+    "night": 60.98,
+    "page": 32
+  },
+  {
+    "name": "Calle Nueva",
+    "day": 69.67,
+    "night": 66.03,
+    "page": 32
+  },
+  {
+    "name": "Campo Alegre",
+    "day": 65.69,
+    "night": 61.83,
+    "page": 32
+  },
+  {
+    "name": "Campo Amor",
+    "day": 64.59,
+    "night": 60.28,
+    "page": 32
+  },
+  {
+    "name": "Campo Valdés No 1",
+    "day": 66.91,
+    "night": 62.91,
+    "page": 32
+  },
+  {
+    "name": "Campo Valdés No 2",
+    "day": 66.2,
+    "night": 62.55,
+    "page": 32
+  },
+  {
+    "name": "Caribe",
+    "day": 74.14,
+    "night": 71.68,
+    "page": 32
+  },
+  {
+    "name": "Carlos E Restrepo",
+    "day": 70.67,
+    "night": 66.68,
+    "page": 32
+  },
+  {
+    "name": "Carpinelo",
+    "day": 63.51,
+    "night": 60.0,
+    "page": 32
+  },
+  {
+    "name": "Castilla",
+    "day": 67.21,
+    "night": 63.49,
+    "page": 32
+  },
+  {
+    "name": "Castropol",
+    "day": 66.45,
+    "night": 62.56,
+    "page": 32
+  },
+  {
+    "name": "Cataluña",
+    "day": 62.37,
+    "night": 58.41,
+    "page": 32
+  },
+  {
+    "name": "Cementerio Universal",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 32
+  },
+  {
+    "name": "Centro Administrativo",
+    "day": 77.06,
+    "night": 72.5,
+    "page": 32
+  },
+  {
+    "name": "Cerro El Volador",
+    "day": 67.68,
+    "night": 65.92,
+    "page": 32
+  },
+  {
+    "name": "Cerro Nutibara",
+    "day": 68.91,
+    "night": 63.91,
+    "page": 32
+  },
+  {
+    "name": "Colon",
+    "day": 71.41,
+    "night": 68.46,
+    "page": 32
+  },
+  {
+    "name": "Corazón de Jesus",
+    "day": 77.5,
+    "night": 72.5,
+    "page": 33
+  },
+  {
+    "name": "Cordoba",
+    "day": 62.8,
+    "night": 58.34,
+    "page": 33
+  },
+  {
+    "name": "Cristo Rey",
+    "day": 70.86,
+    "night": 66.67,
+    "page": 33
+  },
+  {
+    "name": "Cristóbal",
+    "day": 64.23,
+    "night": 59.97,
+    "page": 33
+  },
+  {
+    "name": "Cuarta Brigada",
+    "day": 70.88,
+    "night": 66.37,
+    "page": 33
+  },
+  {
+    "name": "Cucaracho",
+    "day": 62.16,
+    "night": 59.14,
+    "page": 33
+  },
+  {
+    "name": "Diego Echavarria",
+    "day": 69.64,
+    "night": 64.87,
+    "page": 33
+  },
+  {
+    "name": "Doce de Octubre No 1",
+    "day": 60.47,
+    "night": 56.64,
+    "page": 33
+  },
+  {
+    "name": "Doce de Octubre No 2",
+    "day": 63.35,
+    "night": 59.39,
+    "page": 33
+  },
+  {
+    "name": "Eduardo Santos",
+    "day": 64.97,
+    "night": 60.5,
+    "page": 33
+  },
+  {
+    "name": "El Castillo",
+    "day": 65.21,
+    "night": 60.81,
+    "page": 33
+  },
+  {
+    "name": "El Chagualo",
+    "day": 67.12,
+    "night": 62.12,
+    "page": 33
+  },
+  {
+    "name": "El Compromiso",
+    "day": 58.52,
+    "night": 55.52,
+    "page": 33
+  },
+  {
+    "name": "El Corazón",
+    "day": 64.53,
+    "night": 60.41,
+    "page": 33
+  },
+  {
+    "name": "El Danubio",
+    "day": 66.09,
+    "night": 62.08,
+    "page": 33
+  },
+  {
+    "name": "El Diamante",
+    "day": 66.08,
+    "night": 62.05,
+    "page": 33
+  },
+  {
+    "name": "El Diamante No 2",
+    "day": 62.51,
+    "night": 58.74,
+    "page": 33
+  },
+  {
+    "name": "El Estadio",
+    "day": 63.85,
+    "night": 59.77,
+    "page": 33
+  },
+  {
+    "name": "El Nogal - Los Almendros",
+    "day": 64.99,
+    "night": 60.59,
+    "page": 33
+  },
+  {
+    "name": "El Pesebre",
+    "day": 62.48,
+    "night": 58.52,
+    "page": 34
+  },
+  {
+    "name": "El Pinal",
+    "day": 63.7,
+    "night": 59.68,
+    "page": 34
+  },
+  {
+    "name": "El Poblado",
+    "day": 68.9,
+    "night": 67.28,
+    "page": 34
+  },
+  {
+    "name": "El Pomar",
+    "day": 65.99,
+    "night": 62.08,
+    "page": 34
+  },
+  {
+    "name": "El Progreso",
+    "day": 67.03,
+    "night": 62.92,
+    "page": 34
+  },
+  {
+    "name": "El Progreso No 2",
+    "day": 53.38,
+    "night": 52.65,
+    "page": 34
+  },
+  {
+    "name": "El Raizal",
+    "day": 65.52,
+    "night": 61.43,
+    "page": 34
+  },
+  {
+    "name": "El Rincón",
+    "day": 64.59,
+    "night": 61.46,
+    "page": 34
+  },
+  {
+    "name": "El Rodeo",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 34
+  },
+  {
+    "name": "El Salado",
+    "day": 62.78,
+    "night": 58.86,
+    "page": 34
+  },
+  {
+    "name": "El Salvador",
+    "day": 68.43,
+    "night": 64.22,
+    "page": 34
+  },
+  {
+    "name": "El Socorro",
+    "day": 66.54,
+    "night": 62.81,
+    "page": 34
+  },
+  {
+    "name": "El Tesoro",
+    "day": 64.79,
+    "night": 61.05,
+    "page": 34
+  },
+  {
+    "name": "El Triunfo",
+    "day": 52.5,
+    "night": 52.5,
+    "page": 34
+  },
+  {
+    "name": "El Velódromo",
+    "day": 65.48,
+    "night": 61.77,
+    "page": 34
+  },
+  {
+    "name": "Enciso",
+    "day": 62.72,
+    "night": 58.83,
+    "page": 34
+  },
+  {
+    "name": "Estación Villa",
+    "day": 71.85,
+    "night": 67.03,
+    "page": 34
+  },
+  {
+    "name": "Facultad de Minas",
+    "day": 65.98,
+    "night": 61.31,
+    "page": 34
+  },
+  {
+    "name": "Fatima",
+    "day": 69.77,
+    "night": 63.63,
+    "page": 34
+  },
+  {
+    "name": "Ferrini",
+    "day": 68.13,
+    "night": 63.59,
+    "page": 35
+  },
+  {
+    "name": "Florencia",
+    "day": 63.3,
+    "night": 59.09,
+    "page": 35
+  },
+  {
+    "name": "Florida Nueva",
+    "day": 67.49,
+    "night": 63.37,
+    "page": 35
+  },
+  {
+    "name": "Francisco Antonio Zea",
+    "day": 67.2,
+    "night": 63.29,
+    "page": 35
+  },
+  {
+    "name": "Fuente Clara",
+    "day": 57.4,
+    "night": 54.43,
+    "page": 35
+  },
+  {
+    "name": "Gerona",
+    "day": 66.59,
+    "night": 63.29,
+    "page": 35
+  },
+  {
+    "name": "Girardot",
+    "day": 68.05,
+    "night": 64.01,
+    "page": 35
+  },
+  {
+    "name": "Granada",
+    "day": 68.59,
+    "night": 64.02,
+    "page": 35
+  },
+  {
+    "name": "Granizal",
+    "day": 64.6,
+    "night": 60.75,
+    "page": 35
+  },
+  {
+    "name": "Guayabal",
+    "day": 68.63,
+    "night": 65.54,
+    "page": 35
+  },
+  {
+    "name": "Guayaquil",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 35
+  },
+  {
+    "name": "Hector Abad Gómez",
+    "day": 72.5,
+    "night": 68.68,
+    "page": 35
+  },
+  {
+    "name": "Jesus Nazareno",
+    "day": 69.05,
+    "night": 64.78,
+    "page": 35
+  },
+  {
+    "name": "Juan Pablo II",
+    "day": 61.93,
+    "night": 58.27,
+    "page": 35
+  },
+  {
+    "name": "Juan XXIII La Quiebra",
+    "day": 65.63,
+    "night": 61.87,
+    "page": 35
+  },
+  {
+    "name": "Kennedy",
+    "day": 65.05,
+    "night": 60.85,
+    "page": 35
+  },
+  {
+    "name": "La Aguacatala",
+    "day": 68.23,
+    "night": 64.47,
+    "page": 35
+  },
+  {
+    "name": "La América",
+    "day": 67.38,
+    "night": 62.89,
+    "page": 35
+  },
+  {
+    "name": "La Avanzada",
+    "day": 63.82,
+    "night": 60.14,
+    "page": 35
+  },
+  {
+    "name": "La Candelaria",
+    "day": 71.38,
+    "night": 67.1,
+    "page": 36
+  },
+  {
+    "name": "La Castellana",
+    "day": 62.27,
+    "night": 58.39,
+    "page": 36
+  },
+  {
+    "name": "La Colina",
+    "day": 63.75,
+    "night": 59.32,
+    "page": 36
+  },
+  {
+    "name": "La Cruz",
+    "day": 61.38,
+    "night": 57.83,
+    "page": 36
+  },
+  {
+    "name": "La Esperanza",
+    "day": 67.03,
+    "night": 63.09,
+    "page": 36
+  },
+  {
+    "name": "La Esperanza No 2",
+    "day": 66.01,
+    "night": 61.83,
+    "page": 36
+  },
+  {
+    "name": "La Floresta",
+    "day": 64.18,
+    "night": 60.09,
+    "page": 36
+  },
+  {
+    "name": "La Florida",
+    "day": 65.02,
+    "night": 60.62,
+    "page": 36
+  },
+  {
+    "name": "La Francia",
+    "day": 63.07,
+    "night": 59.27,
+    "page": 36
+  },
+  {
+    "name": "La Frontera",
+    "day": 66.69,
+    "night": 63.17,
+    "page": 36
+  },
+  {
+    "name": "La Gloria",
+    "day": 67.31,
+    "night": 63.34,
+    "page": 36
+  },
+  {
+    "name": "La Hondonada",
+    "day": 61.73,
+    "night": 57.9,
+    "page": 36
+  },
+  {
+    "name": "La Isla",
+    "day": 64.4,
+    "night": 60.7,
+    "page": 36
+  },
+  {
+    "name": "La Ladera",
+    "day": 54.1,
+    "night": 52.81,
+    "page": 36
+  },
+  {
+    "name": "La Libertad",
+    "day": 61.23,
+    "night": 57.73,
+    "page": 36
+  },
+  {
+    "name": "La Mansión",
+    "day": 63.65,
+    "night": 59.46,
+    "page": 36
+  },
+  {
+    "name": "La Milagrosa",
+    "day": 66.62,
+    "night": 63.13,
+    "page": 36
+  },
+  {
+    "name": "La Mota",
+    "day": 67.86,
+    "night": 63.3,
+    "page": 36
+  },
+  {
+    "name": "La Palma",
+    "day": 69.59,
+    "night": 65.69,
+    "page": 36
+  },
+  {
+    "name": "La Pilarica",
+    "day": 65.86,
+    "night": 61.34,
+    "page": 37
+  },
+  {
+    "name": "La Piñuela",
+    "day": 66.85,
+    "night": 63.03,
+    "page": 37
+  },
+  {
+    "name": "La Pradera",
+    "day": 66.42,
+    "night": 62.41,
+    "page": 37
+  },
+  {
+    "name": "La Rosa",
+    "day": 66.23,
+    "night": 62.08,
+    "page": 37
+  },
+  {
+    "name": "La Salle",
+    "day": 65.74,
+    "night": 61.76,
+    "page": 37
+  },
+  {
+    "name": "La Sierra",
+    "day": 56.34,
+    "night": 53.82,
+    "page": 37
+  },
+  {
+    "name": "Lalinde",
+    "day": 63.31,
+    "night": 59.8,
+    "page": 37
+  },
+  {
+    "name": "Las Acacias",
+    "day": 64.34,
+    "night": 60.06,
+    "page": 37
+  },
+  {
+    "name": "Las Brisas",
+    "day": 63.57,
+    "night": 59.3,
+    "page": 37
+  },
+  {
+    "name": "Las Esmeraldas",
+    "day": 68.24,
+    "night": 64.27,
+    "page": 37
+  },
+  {
+    "name": "Las Estancias",
+    "day": 63.58,
+    "night": 59.4,
+    "page": 37
+  },
+  {
+    "name": "Las Granjas",
+    "day": 65.65,
+    "night": 61.59,
+    "page": 37
+  },
+  {
+    "name": "Las Independencias",
+    "day": 62.08,
+    "night": 58.39,
+    "page": 37
+  },
+  {
+    "name": "Las Lomas No 1",
+    "day": 64.16,
+    "night": 60.51,
+    "page": 37
+  },
+  {
+    "name": "Las Lomas No 2",
+    "day": 65.71,
+    "night": 61.46,
+    "page": 37
+  },
+  {
+    "name": "Las Mercedes",
+    "day": 67.35,
+    "night": 63.41,
+    "page": 37
+  },
+  {
+    "name": "Las Palmas",
+    "day": 70.49,
+    "night": 66.39,
+    "page": 37
+  },
+  {
+    "name": "Las Playas",
+    "day": 68.24,
+    "night": 63.9,
+    "page": 37
+  },
+  {
+    "name": "Las Violetas",
+    "day": 63.59,
+    "night": 59.85,
+    "page": 37
+  },
+  {
+    "name": "Laureles",
+    "day": 65.32,
+    "night": 61.35,
+    "page": 38
+  },
+  {
+    "name": "Llanaditas",
+    "day": 57.24,
+    "night": 54.6,
+    "page": 38
+  },
+  {
+    "name": "Loma de Los Bernal",
+    "day": 65.29,
+    "night": 61.75,
+    "page": 38
+  },
+  {
+    "name": "Lopez de Mesa",
+    "day": 62.51,
+    "night": 57.61,
+    "page": 38
+  },
+  {
+    "name": "Lorena",
+    "day": 67.23,
+    "night": 63.24,
+    "page": 38
+  },
+  {
+    "name": "Loreto",
+    "day": 63.95,
+    "night": 60.2,
+    "page": 38
+  },
+  {
+    "name": "Los Alcázares",
+    "day": 67.95,
+    "night": 63.77,
+    "page": 38
+  },
+  {
+    "name": "Los Alpes",
+    "day": 69.22,
+    "night": 64.54,
+    "page": 38
+  },
+  {
+    "name": "Los Ángeles",
+    "day": 69.24,
+    "night": 64.59,
+    "page": 38
+  },
+  {
+    "name": "Los Balsos No 1",
+    "day": 67.07,
+    "night": 62.33,
+    "page": 38
+  },
+  {
+    "name": "Los Balsos No 2",
+    "day": 66.34,
+    "night": 61.78,
+    "page": 38
+  },
+  {
+    "name": "Los Cerros El Vergel",
+    "day": 66.57,
+    "night": 62.58,
+    "page": 38
+  },
+  {
+    "name": "Los Colores",
+    "day": 67.6,
+    "night": 63.36,
+    "page": 38
+  },
+  {
+    "name": "Los Conquistadores",
+    "day": 67.64,
+    "night": 62.95,
+    "page": 38
+  },
+  {
+    "name": "Los Mangos",
+    "day": 64.31,
+    "night": 60.46,
+    "page": 38
+  },
+  {
+    "name": "Los Naranjos",
+    "day": 65.2,
+    "night": 61.76,
+    "page": 38
+  },
+  {
+    "name": "Los Pinos",
+    "day": 67.77,
+    "night": 63.16,
+    "page": 38
+  },
+  {
+    "name": "Manila",
+    "day": 66.09,
+    "night": 62.02,
+    "page": 38
+  },
+  {
+    "name": "Manrique Central No 1",
+    "day": 67.09,
+    "night": 62.92,
+    "page": 38
+  },
+  {
+    "name": "Manrique Central No 2",
+    "day": 66.67,
+    "night": 63.09,
+    "page": 39
+  },
+  {
+    "name": "Manrique Oriental",
+    "day": 66.19,
+    "night": 62.04,
+    "page": 39
+  },
+  {
+    "name": "Maria Cano Carambolas",
+    "day": 63.77,
+    "night": 59.44,
+    "page": 39
+  },
+  {
+    "name": "Metropolitano",
+    "day": 62.77,
+    "night": 58.93,
+    "page": 39
+  },
+  {
+    "name": "Mirador del Doce",
+    "day": 58.76,
+    "night": 55.49,
+    "page": 39
+  },
+  {
+    "name": "Miraflores",
+    "day": 68.2,
+    "night": 64.46,
+    "page": 39
+  },
+  {
+    "name": "Miranda",
+    "day": 67.06,
+    "night": 63.0,
+    "page": 39
+  },
+  {
+    "name": "Miravalle",
+    "day": 63.97,
+    "night": 59.34,
+    "page": 39
+  },
+  {
+    "name": "Monteclaro",
+    "day": 55.61,
+    "night": 52.99,
+    "page": 39
+  },
+  {
+    "name": "Moravia",
+    "day": 66.4,
+    "night": 62.82,
+    "page": 39
+  },
+  {
+    "name": "Moscú No 1",
+    "day": 64.69,
+    "night": 60.56,
+    "page": 39
+  },
+  {
+    "name": "Moscú No 2",
+    "day": 64.43,
+    "night": 60.29,
+    "page": 39
+  },
+  {
+    "name": "Naranjal",
+    "day": 69.4,
+    "night": 64.55,
+    "page": 39
+  },
+  {
+    "name": "Nueva Villa de la Iguana",
+    "day": 68.3,
+    "night": 63.05,
+    "page": 39
+  },
+  {
+    "name": "Nueva Villa del Aburra",
+    "day": 66.72,
+    "night": 65.82,
+    "page": 39
+  },
+  {
+    "name": "Nuevos Conquistadores",
+    "day": 65.41,
+    "night": 61.19,
+    "page": 39
+  },
+  {
+    "name": "Ocho de Marzo",
+    "day": 56.4,
+    "night": 54.07,
+    "page": 39
+  },
+  {
+    "name": "Olaya Herrera",
+    "day": 63.75,
+    "night": 59.82,
+    "page": 39
+  },
+  {
+    "name": "Oleoducto",
+    "day": 77.21,
+    "night": 77.21,
+    "page": 39
+  },
+  {
+    "name": "Oriente",
+    "day": 63.67,
+    "night": 59.55,
+    "page": 40
+  },
+  {
+    "name": "Pablo VI",
+    "day": 63.67,
+    "night": 59.5,
+    "page": 40
+  },
+  {
+    "name": "Pajarito",
+    "day": 56.65,
+    "night": 53.88,
+    "page": 40
+  },
+  {
+    "name": "Palenque",
+    "day": 63.27,
+    "night": 59.24,
+    "page": 40
+  },
+  {
+    "name": "Palermo",
+    "day": 66.85,
+    "night": 62.72,
+    "page": 40
+  },
+  {
+    "name": "Parque Juan Pablo II",
+    "day": 67.5,
+    "night": 62.5,
+    "page": 40
+  },
+  {
+    "name": "Parque Norte",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 40
+  },
+  {
+    "name": "Patio Bonito",
+    "day": 69.57,
+    "night": 67.04,
+    "page": 40
+  },
+  {
+    "name": "Pedregal",
+    "day": 63.84,
+    "night": 59.89,
+    "page": 40
+  },
+  {
+    "name": "Perpetuo Socorro",
+    "day": 71.31,
+    "night": 66.31,
+    "page": 40
+  },
+  {
+    "name": "Picachito",
+    "day": 63.52,
+    "night": 59.5,
+    "page": 40
+  },
+  {
+    "name": "Picacho",
+    "day": 58.71,
+    "night": 55.38,
+    "page": 40
+  },
+  {
+    "name": "Playón de Los Comuneros",
+    "day": 65.23,
+    "night": 61.46,
+    "page": 40
+  },
+  {
+    "name": "Plaza de Ferias",
+    "day": 61.93,
+    "night": 57.08,
+    "page": 40
+  },
+  {
+    "name": "Popular",
+    "day": 65.86,
+    "night": 62.09,
+    "page": 40
+  },
+  {
+    "name": "Prado",
+    "day": 68.66,
+    "night": 64.96,
+    "page": 40
+  },
+  {
+    "name": "Robledo",
+    "day": 69.81,
+    "night": 65.04,
+    "page": 40
+  },
+  {
+    "name": "Rosales",
+    "day": 66.7,
+    "night": 61.8,
+    "page": 40
+  },
+  {
+    "name": "San Antonio",
+    "day": 53.04,
+    "night": 52.64,
+    "page": 40
+  },
+  {
+    "name": "San Antonio de Prado",
+    "day": 65.27,
+    "night": 61.24,
+    "page": 41
+  },
+  {
+    "name": "San Benito",
+    "day": 70.43,
+    "night": 65.45,
+    "page": 41
+  },
+  {
+    "name": "San Bernardo",
+    "day": 67.09,
+    "night": 62.47,
+    "page": 41
+  },
+  {
+    "name": "San Diego",
+    "day": 69.24,
+    "night": 65.23,
+    "page": 41
+  },
+  {
+    "name": "San German",
+    "day": 66.99,
+    "night": 63.23,
+    "page": 41
+  },
+  {
+    "name": "San Isidro",
+    "day": 64.95,
+    "night": 60.94,
+    "page": 41
+  },
+  {
+    "name": "San Javier No 1",
+    "day": 70.06,
+    "night": 66.04,
+    "page": 41
+  },
+  {
+    "name": "San Javier No 2",
+    "day": 64.93,
+    "night": 60.46,
+    "page": 41
+  },
+  {
+    "name": "San Joaquín",
+    "day": 70.56,
+    "night": 65.61,
+    "page": 41
+  },
+  {
+    "name": "San Jose La Cima No 1",
+    "day": 59.02,
+    "night": 55.85,
+    "page": 41
+  },
+  {
+    "name": "San Jose La Cima No 2",
+    "day": 54.14,
+    "night": 52.84,
+    "page": 41
+  },
+  {
+    "name": "San Lucas",
+    "day": 61.51,
+    "night": 57.64,
+    "page": 41
+  },
+  {
+    "name": "San Martin de Porras",
+    "day": 65.51,
+    "night": 61.24,
+    "page": 41
+  },
+  {
+    "name": "San Miguel",
+    "day": 63.78,
+    "night": 60.09,
+    "page": 41
+  },
+  {
+    "name": "San Pablo",
+    "day": 63.44,
+    "night": 59.81,
+    "page": 41
+  },
+  {
+    "name": "San Pedro",
+    "day": 68.38,
+    "night": 64.03,
+    "page": 41
+  },
+  {
+    "name": "Santa Cruz",
+    "day": 64.03,
+    "night": 60.43,
+    "page": 41
+  },
+  {
+    "name": "Santa Fe",
+    "day": 67.76,
+    "night": 63.45,
+    "page": 41
+  },
+  {
+    "name": "Santa Inés",
+    "day": 67.12,
+    "night": 63.32,
+    "page": 41
+  },
+  {
+    "name": "Santa Lucia",
+    "day": 62.39,
+    "night": 58.62,
+    "page": 42
+  },
+  {
+    "name": "Santa Margarita",
+    "day": 67.55,
+    "night": 63.44,
+    "page": 42
+  },
+  {
+    "name": "Santa Maria de Los Ángeles",
+    "day": 68.45,
+    "night": 65.29,
+    "page": 42
+  },
+  {
+    "name": "Santa Monica",
+    "day": 64.98,
+    "night": 60.88,
+    "page": 42
+  },
+  {
+    "name": "Santa Rosa de Lima",
+    "day": 62.01,
+    "night": 57.2,
+    "page": 42
+  },
+  {
+    "name": "Santa Teresita",
+    "day": 63.07,
+    "night": 58.87,
+    "page": 42
+  },
+  {
+    "name": "Santander",
+    "day": 63.77,
+    "night": 59.22,
+    "page": 42
+  },
+  {
+    "name": "Santo Domingo Savio No 1",
+    "day": 63.7,
+    "night": 59.82,
+    "page": 42
+  },
+  {
+    "name": "Santo Domingo Savio No 2",
+    "day": 60.23,
+    "night": 56.88,
+    "page": 42
+  },
+  {
+    "name": "Sevilla",
+    "day": 67.29,
+    "night": 62.29,
+    "page": 42
+  },
+  {
+    "name": "Simón Bolivar",
+    "day": 64.27,
+    "night": 59.61,
+    "page": 42
+  },
+  {
+    "name": "Sucre",
+    "day": 67.46,
+    "night": 63.57,
+    "page": 42
+  },
+  {
+    "name": "Suramericana",
+    "day": 70.5,
+    "night": 65.84,
+    "page": 42
+  },
+  {
+    "name": "Tejelo",
+    "day": 65.31,
+    "night": 60.94,
+    "page": 42
+  },
+  {
+    "name": "Tenche",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 42
+  },
+  {
+    "name": "Terminal de Transporte",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 42
+  },
+  {
+    "name": "Toscana",
+    "day": 71.08,
+    "night": 66.76,
+    "page": 42
+  },
+  {
+    "name": "Trece de Noviembre",
+    "day": 61.82,
+    "night": 58.12,
+    "page": 42
+  },
+  {
+    "name": "Tricentenario",
+    "day": 66.6,
+    "night": 63.01,
+    "page": 42
+  },
+  {
+    "name": "Trinidad",
+    "day": 70.05,
+    "night": 65.18,
+    "page": 43
+  },
+  {
+    "name": "UD Atanasio Girardot",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 43
+  },
+  {
+    "name": "Veinte de Julio",
+    "day": 67.28,
+    "night": 62.73,
+    "page": 43
+  },
+  {
+    "name": "Versalles No 1",
+    "day": 64.9,
+    "night": 60.88,
+    "page": 43
+  },
+  {
+    "name": "Versalles No 2",
+    "day": 60.11,
+    "night": 56.82,
+    "page": 43
+  },
+  {
+    "name": "Villa Carlota",
+    "day": 66.62,
+    "night": 61.69,
+    "page": 43
+  },
+  {
+    "name": "Villa Del Socorro",
+    "day": 65.7,
+    "night": 61.84,
+    "page": 43
+  },
+  {
+    "name": "Villa Flora",
+    "day": 62.95,
+    "night": 58.67,
+    "page": 43
+  },
+  {
+    "name": "Villa Guadalupe",
+    "day": 65.19,
+    "night": 61.45,
+    "page": 43
+  },
+  {
+    "name": "Villa Hermosa",
+    "day": 63.13,
+    "night": 59.23,
+    "page": 43
+  },
+  {
+    "name": "Villa Liliam",
+    "day": 61.07,
+    "night": 58.09,
+    "page": 43
+  },
+  {
+    "name": "Villa Niza",
+    "day": 64.58,
+    "night": 61.62,
+    "page": 43
+  },
+  {
+    "name": "Villa Nueva",
+    "day": 68.62,
+    "night": 64.38,
+    "page": 43
+  },
+  {
+    "name": "Villa Turbay",
+    "day": 55.43,
+    "night": 53.55,
+    "page": 43
+  },
+  {
+    "name": "Villatina",
+    "day": 62.09,
+    "night": 58.77,
+    "page": 43
+  },
+  {
+    "name": "Facultad de Veterinaria",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 43
+  },
+  {
+    "name": "Hospital San Vicente de Paul",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 43
+  },
+  {
+    "name": "Jardín Botánico",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 43
+  },
+  {
+    "name": "La Alpujarra",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 43
+  },
+  {
+    "name": "Universidad de Antioquia",
+    "day": 62.12,
+    "night": 59.59,
+    "page": 44
+  },
+  {
+    "name": "Universidad Nacional",
+    "day": 65.14,
+    "night": 60.2,
+    "page": 44
+  },
+  {
+    "name": "UPB",
+    "day": 0.0,
+    "night": 0.0,
+    "page": 44
+  },
+  {
+    "name": "Altavista",
+    "day": 63.36,
+    "night": 59.52,
+    "page": 44
+  },
+  {
+    "name": "Buga - Patio Bonito",
+    "day": 63.86,
+    "night": 59.82,
+    "page": 44
+  },
+  {
+    "name": "La Esperanza",
+    "day": 63.87,
+    "night": 59.33,
+    "page": 44
+  },
+  {
+    "name": "Total",
+    "day": 62.48,
+    "night": 58.76,
+    "page": 44
+  }
+]
