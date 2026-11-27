@@ -1,6 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
+test("recalcula la tasa de parques cuando cambia el año de población", async ({ page }) => {
+  await page.goto("/comparador?zona1=01&zona2=02&anio=2018");
+  await page.getByRole("checkbox", { name: "Mostrar tasas por cada 10.000 habitantes" }).check();
+  const parks = page.getByRole("row", { name: /Parques con nombre/ });
+  await expect(parks).toContainText("0,73 por 10.000");
+  await page.getByLabel("Año", { exact: true }).selectOption("2030");
+  await expect(parks).toContainText("0,61 por 10.000");
+  await expect(page.getByText(/población proyectada para 2030\./)).toBeVisible();
+});
+
 test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) => {
   await page.goto("/comparador?zona1=01&zona2=02&anio=2018");
   const [download] = await Promise.all([

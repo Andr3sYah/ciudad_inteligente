@@ -34,6 +34,7 @@ function annualPopulationChange(projections: number[], year: number) {
 const annualChangeLabel = "Variación frente al año anterior";
 const annualPercentLabel = "Variación porcentual frente al año anterior (%)";
 const signedNumber = new Intl.NumberFormat("es-CO", { signDisplay: "exceptZero" });
+const rateNumber = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
 const signedPercent = new Intl.NumberFormat("es-CO", { style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 2 });
 
 function csvPercent(ratio: number | undefined) {
@@ -96,6 +97,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
   amenitiesDate: string;
 }) {
   const [selection, setSelection] = useState(initialSelection);
+  const [showRates, setShowRates] = useState(false);
   const { firstCode, secondCode, year } = selection;
 
   function updateSelection(change: Partial<Selection>) {
@@ -219,6 +221,10 @@ export function PopulationComparison({ options, initialSelection, transportDate,
       {!canCompare && <p role="status" className="mt-4 text-sm text-stone-700">No hay proyección disponible para ambas zonas en ese año.</p>}
       {first && second && (
         <div className="mt-5 border-t border-stone-200 pt-4">
+          <label className="mb-3 flex items-center gap-2 text-sm text-stone-800">
+            <input type="checkbox" checked={showRates} onChange={(event) => setShowRates(event.target.checked)} />
+            Mostrar tasas por cada 10.000 habitantes
+          </label>
           <table className="w-full table-fixed text-left text-sm">
             <caption className="pb-3 text-left text-base font-semibold">Transporte, bibliotecas y parques</caption>
             <thead className="border-b border-stone-200">
@@ -232,8 +238,15 @@ export function PopulationComparison({ options, initialSelection, transportDate,
               {mappedIndicators.map(({ key, label }) => (
                 <tr key={key} className="border-b border-stone-100">
                   <th scope="row" className="py-2 font-medium">{label}</th>
-                  {[first, second].map((option) => (
-                    <td key={option.code} className="py-2 pl-2 text-right tabular-nums">{formatColombianNumber(option[key])}</td>
+                  {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => (
+                    <td key={option.code} className="py-2 pl-2 text-right tabular-nums">
+                      {formatColombianNumber(option[key])}
+                      {showRates && (
+                        <span className="block text-xs text-stone-600">
+                          {total && total > 0 ? rateNumber.format(option[key] * 10_000 / total) + " por 10.000" : "Tasa sin datos"}
+                        </span>
+                      )}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -243,6 +256,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
             Conteos de <a className="underline" href={transportSource.copyright}>OpenStreetMap</a> dentro de los límites del mapa.
             Corte de transporte {transportDate} y de bibliotecas y parques {amenitiesDate}.
             Los conteos se mantienen al cambiar el año de la proyección poblacional.
+            {showRates && ` Las tasas dividen los conteos del corte indicado por la población proyectada para ${year}.`}
           </p>
         </div>
       )}
