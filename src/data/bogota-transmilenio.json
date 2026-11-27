@@ -1,0 +1,1162 @@
+[
+  {
+    "id": 624,
+    "name": "AV. Chile",
+    "address": "KR 30 - CL 72",
+    "lat": 4.666352641436107,
+    "lon": -74.07457455288298,
+    "works": false
+  },
+  {
+    "id": 625,
+    "name": "CAN",
+    "address": "KR 60",
+    "lat": 4.646876393808474,
+    "lon": -74.09904645134877,
+    "works": false
+  },
+  {
+    "id": 626,
+    "name": "Campín - UAN",
+    "address": "KR 30 - CL 53",
+    "lat": 4.645397563881436,
+    "lon": -74.07871009145556,
+    "works": false
+  },
+  {
+    "id": 627,
+    "name": "San Diego",
+    "address": "KR 10 - CL 23",
+    "lat": 4.6108990861605195,
+    "lon": -74.07150007434937,
+    "works": false
+  },
+  {
+    "id": 628,
+    "name": "Granja - Kr 77",
+    "address": "KR 77 Bis",
+    "lat": 4.699150963155722,
+    "lon": -74.09601773277603,
+    "works": false
+  },
+  {
+    "id": 629,
+    "name": "Ricaurte - NQS",
+    "address": "KR 30 - CL 10",
+    "lat": 4.611683784449027,
+    "lon": -74.09386594942337,
+    "works": false
+  },
+  {
+    "id": 630,
+    "name": "Quirigua",
+    "address": "KR 94",
+    "lat": 4.7067252451522466,
+    "lon": -74.10873932323864,
+    "works": false
+  },
+  {
+    "id": 631,
+    "name": "Suba - Calle 100",
+    "address": "AV Suba - CL 100",
+    "lat": 4.686664075105651,
+    "lon": -74.06430481905278,
+    "works": false
+  },
+  {
+    "id": 632,
+    "name": "Calle 75 - Zona M",
+    "address": "KR 30 - CL 75A",
+    "lat": 4.670151012299509,
+    "lon": -74.07130491506688,
+    "works": false
+  },
+  {
+    "id": 633,
+    "name": "AV. Boyacá",
+    "address": "TV 69 Bis",
+    "lat": 4.693553929576481,
+    "lon": -74.08675371760854,
+    "works": false
+  },
+  {
+    "id": 634,
+    "name": "Calle 40 Sur",
+    "address": "CL 38 Sur - CL 40 Sur",
+    "lat": 4.575794151709622,
+    "lon": -74.12007924002512,
+    "works": false
+  },
+  {
+    "id": 635,
+    "name": "AV. Américas - AV. Boyacá",
+    "address": "AV Americas - KR 71",
+    "lat": 4.630117798427176,
+    "lon": -74.13422457070207,
+    "works": false
+  },
+  {
+    "id": 636,
+    "name": "Marsella",
+    "address": "AV Americas - KR 69C",
+    "lat": 4.629677230521839,
+    "lon": -74.13016384632475,
+    "works": false
+  },
+  {
+    "id": 637,
+    "name": "Niza - Calle 127",
+    "address": "AV Suba - CL 127",
+    "lat": 4.712001231323956,
+    "lon": -74.07230719784444,
+    "works": false
+  },
+  {
+    "id": 638,
+    "name": "La Campiña",
+    "address": "AV Suba - KR 98A",
+    "lat": 4.742916929058509,
+    "lon": -74.0915060498986,
+    "works": false
+  },
+  {
+    "id": 639,
+    "name": "Transversal 86",
+    "address": "AV Americas - TV 86",
+    "lat": 4.634194653572966,
+    "lon": -74.15206783620962,
+    "works": false
+  },
+  {
+    "id": 640,
+    "name": "Corferias",
+    "address": "KR 43",
+    "lat": 4.634395531732532,
+    "lon": -74.08994044210418,
+    "works": false
+  },
+  {
+    "id": 641,
+    "name": "Guatoque - Veraguas",
+    "address": "KR 27",
+    "lat": 4.604034291395541,
+    "lon": -74.0947495897,
+    "works": false
+  },
+  {
+    "id": 642,
+    "name": "CDS - Carrera 32",
+    "address": "AV Americas - KR 32",
+    "lat": 4.616136161567741,
+    "lon": -74.09394954026446,
+    "works": false
+  },
+  {
+    "id": 643,
+    "name": "Ciudad Universitaria",
+    "address": "KR 34",
+    "lat": 4.630875429616791,
+    "lon": -74.08352723499065,
+    "works": false
+  },
+  {
+    "id": 644,
+    "name": "Universidad Nacional",
+    "address": "KR 30 - CL 45",
+    "lat": 4.6371210477982805,
+    "lon": -74.07932617980647,
+    "works": false
+  },
+  {
+    "id": 645,
+    "name": "Avenida Rojas - UNISALESIANA",
+    "address": "CL 26 - KR 69 D",
+    "lat": 4.661944439127925,
+    "lon": -74.10877199870127,
+    "works": false
+  },
+  {
+    "id": 647,
+    "name": "Concejo de Bogotá",
+    "address": "CL 38",
+    "lat": 4.6259873656835975,
+    "lon": -74.08028965895312,
+    "works": false
+  },
+  {
+    "id": 648,
+    "name": "Cl38A sur - CENTRO MAYOR",
+    "address": "Autosur - KR 39A",
+    "lat": 4.593809438726154,
+    "lon": -74.123755076579,
+    "works": false
+  },
+  {
+    "id": 649,
+    "name": "7 de Agosto",
+    "address": "KR 30 - CL 63",
+    "lat": 4.657295279916713,
+    "lon": -74.07768645941138,
+    "works": false
+  },
+  {
+    "id": 650,
+    "name": "AV. 68",
+    "address": "KR 68D",
+    "lat": 4.686100882846748,
+    "lon": -74.08076896014731,
+    "works": false
+  },
+  {
+    "id": 651,
+    "name": "Distrito Grafiti",
+    "address": "Americas - KR 53A",
+    "lat": 4.627850045092682,
+    "lon": -74.11158410680022,
+    "works": false
+  },
+  {
+    "id": 652,
+    "name": "Polo - FINCOMERCIO",
+    "address": "TV 27",
+    "lat": 4.670162650409122,
+    "lon": -74.06433866057165,
+    "works": false
+  },
+  {
+    "id": 653,
+    "name": "Tygua - San José",
+    "address": "KR 18",
+    "lat": 4.599787201672794,
+    "lon": -74.08876139103779,
+    "works": false
+  },
+  {
+    "id": 654,
+    "name": "Quinta Paredes -RTVC",
+    "address": "KR 47",
+    "lat": 4.637503527999294,
+    "lon": -74.09313226319551,
+    "works": false
+  },
+  {
+    "id": 655,
+    "name": "Salitre - El Greco",
+    "address": "KR 66",
+    "lat": 4.650982052341222,
+    "lon": -74.10171935493257,
+    "works": false
+  },
+  {
+    "id": 656,
+    "name": "Zona Industrial",
+    "address": "CL 13 - KR 38",
+    "lat": 4.620325258204576,
+    "lon": -74.09868610794165,
+    "works": false
+  },
+  {
+    "id": 657,
+    "name": "León XIII",
+    "address": "Soacha",
+    "lat": 4.592172811180285,
+    "lon": -74.19313531304007,
+    "works": false
+  },
+  {
+    "id": 658,
+    "name": "Paloquemao",
+    "address": "KR 30 - CL 19",
+    "lat": 4.616921876915299,
+    "lon": -74.089553444556,
+    "works": false
+  },
+  {
+    "id": 659,
+    "name": "Carrera 90",
+    "address": "KR 90",
+    "lat": 4.70487199855203,
+    "lon": -74.1050502345663,
+    "works": false
+  },
+  {
+    "id": 660,
+    "name": "Gobernación",
+    "address": "KR 54",
+    "lat": 4.6430127510424155,
+    "lon": -74.09665220938193,
+    "works": false
+  },
+  {
+    "id": 661,
+    "name": "Terreros - Hospital Cardio Vascular",
+    "address": "Soacha",
+    "lat": 4.588962704262017,
+    "lon": -74.199522612371,
+    "works": false
+  },
+  {
+    "id": 662,
+    "name": "Escuela Militar",
+    "address": "KR 40",
+    "lat": 4.675535012017993,
+    "lon": -74.06980215105027,
+    "works": false
+  },
+  {
+    "id": 663,
+    "name": "Mandalay",
+    "address": "AV Americas KR 73",
+    "lat": 4.630863657469235,
+    "lon": -74.14129817180734,
+    "works": false
+  },
+  {
+    "id": 664,
+    "name": "AV. Cali",
+    "address": "KR 86",
+    "lat": 4.702211226918516,
+    "lon": -74.09993048407954,
+    "works": false
+  },
+  {
+    "id": 665,
+    "name": "Suba TV 91 – OMNILIFE SEYTÚ",
+    "address": "AV Suba KR 90",
+    "lat": 4.739408717712319,
+    "lon": -74.08746339298014,
+    "works": false
+  },
+  {
+    "id": 666,
+    "name": "Ricaurte - CL 13",
+    "address": "CL 13 - KR 28",
+    "lat": 4.612680959785939,
+    "lon": -74.09009249415548,
+    "works": false
+  },
+  {
+    "id": 667,
+    "name": "Restrepo",
+    "address": "CL 19 Sur - AV 1 De M",
+    "lat": 4.581849057280713,
+    "lon": -74.10142878243313,
+    "works": false
+  },
+  {
+    "id": 668,
+    "name": "Prado",
+    "address": "CL 128 B",
+    "lat": 4.714558425952716,
+    "lon": -74.0525582922202,
+    "works": false
+  },
+  {
+    "id": 669,
+    "name": "Terminal",
+    "address": "CL 190",
+    "lat": 4.768253143203189,
+    "lon": -74.04366242900103,
+    "works": false
+  },
+  {
+    "id": 670,
+    "name": "Virrey – Cendiatra",
+    "address": "CL 90",
+    "lat": 4.675997370862644,
+    "lon": -74.05901951709693,
+    "works": false
+  },
+  {
+    "id": 671,
+    "name": "Toberin",
+    "address": "CL 165",
+    "lat": 4.746184978881875,
+    "lon": -74.04725484779414,
+    "works": false
+  },
+  {
+    "id": 672,
+    "name": "Pepe Sierra Universidad UTEL",
+    "address": "CL 116",
+    "lat": 4.698126889760766,
+    "lon": -74.05530879980195,
+    "works": false
+  },
+  {
+    "id": 673,
+    "name": "Calle 100 - Marketmedios",
+    "address": "CL 97",
+    "lat": 4.683949437564952,
+    "lon": -74.05771229681588,
+    "works": false
+  },
+  {
+    "id": 674,
+    "name": "Calle 142",
+    "address": "CL 142",
+    "lat": 4.726850089637862,
+    "lon": -74.05050333189976,
+    "works": false
+  },
+  {
+    "id": 675,
+    "name": "Portal Norte – Unicervantes",
+    "address": "CL 173",
+    "lat": 4.754622860218019,
+    "lon": -74.04604464924742,
+    "works": false
+  },
+  {
+    "id": 676,
+    "name": "Calle 187",
+    "address": "CL 184",
+    "lat": 4.762808125248429,
+    "lon": -74.04452767198975,
+    "works": false
+  },
+  {
+    "id": 677,
+    "name": "Alcalá – Colegio S. Tomás Dominicos",
+    "address": "CL 137",
+    "lat": 4.721158197762578,
+    "lon": -74.05145916301784,
+    "works": false
+  },
+  {
+    "id": 678,
+    "name": "Calle 146",
+    "address": "CL 146",
+    "lat": 4.730891064158206,
+    "lon": -74.04981122855385,
+    "works": false
+  },
+  {
+    "id": 679,
+    "name": "Calle 127",
+    "address": "CL 127",
+    "lat": 4.704639636465494,
+    "lon": -74.0542251639966,
+    "works": false
+  },
+  {
+    "id": 680,
+    "name": "Héroes - Colmena Seguros",
+    "address": "CL 80",
+    "lat": 4.668136029647685,
+    "lon": -74.06030995135728,
+    "works": false
+  },
+  {
+    "id": 681,
+    "name": "Calle 161",
+    "address": "CL 160",
+    "lat": 4.741915299191302,
+    "lon": -74.04800034951191,
+    "works": false
+  },
+  {
+    "id": 682,
+    "name": "Calle 106",
+    "address": "CL 106",
+    "lat": 4.692982600439019,
+    "lon": -74.05618243307303,
+    "works": false
+  },
+  {
+    "id": 683,
+    "name": "Mazurén",
+    "address": "CL 152",
+    "lat": 4.734588554219222,
+    "lon": -74.04922623638949,
+    "works": false
+  },
+  {
+    "id": 685,
+    "name": "Carrera 53",
+    "address": "KR 53",
+    "lat": 4.681804753883138,
+    "lon": -74.07742142136232,
+    "works": false
+  },
+  {
+    "id": 686,
+    "name": "La Castellana",
+    "address": "KR 30 KR 24",
+    "lat": 4.675611154981965,
+    "lon": -74.06444316945309,
+    "works": false
+  },
+  {
+    "id": 687,
+    "name": "AV. 1 Mayo",
+    "address": "AV 1 De Mayo Con KR 7",
+    "lat": 4.576939314363686,
+    "lon": -74.0937094048318,
+    "works": false
+  },
+  {
+    "id": 688,
+    "name": "De La Sabana",
+    "address": "CL 13 - KR 16",
+    "lat": 4.605421100257434,
+    "lon": -74.08189427103363,
+    "works": false
+  },
+  {
+    "id": 689,
+    "name": "La Despensa",
+    "address": "Soacha",
+    "lat": 4.59459381881802,
+    "lon": -74.18811218177783,
+    "works": false
+  },
+  {
+    "id": 690,
+    "name": "Calle 72 - Areandina",
+    "address": "CL 72 - CL 70A",
+    "lat": 4.657178789680679,
+    "lon": -74.06225979610669,
+    "works": false
+  },
+  {
+    "id": 691,
+    "name": "Centro Memoria",
+    "address": "KR 20",
+    "lat": 4.620464994750269,
+    "lon": -74.07632059291059,
+    "works": false
+  },
+  {
+    "id": 692,
+    "name": "Carrera 43 - Comapan",
+    "address": "AV Americas - KR 43",
+    "lat": 4.62278153734826,
+    "lon": -74.10143787790989,
+    "works": false
+  },
+  {
+    "id": 693,
+    "name": "Consuelo",
+    "address": "KR 11A - KR 10C",
+    "lat": 4.5600935055591,
+    "lon": -74.12381078699146,
+    "works": false
+  },
+  {
+    "id": 694,
+    "name": "Temporal AV. Jiménez - Inter Eléctricas",
+    "address": "CL 13 - CL 11",
+    "lat": 4.600166621036774,
+    "lon": -74.08232653412165,
+    "works": false
+  },
+  {
+    "id": 695,
+    "name": "Comuneros",
+    "address": "KR 30 - CL 6A",
+    "lat": 4.604249975583671,
+    "lon": -74.0998613741849,
+    "works": false
+  },
+  {
+    "id": 696,
+    "name": "El Tiempo – Cámara de Comercio de Bogotá",
+    "address": "KR 68D",
+    "lat": 4.6570670471491,
+    "lon": -74.10564665978902,
+    "works": false
+  },
+  {
+    "id": 697,
+    "name": "Biblioteca Tintal",
+    "address": "AV Cali - CL 26 Sur",
+    "lat": 4.638263789456411,
+    "lon": -74.15895645390489,
+    "works": false
+  },
+  {
+    "id": 698,
+    "name": "Ciudad Jardín - UAN",
+    "address": "KR 10 - CL 12 Sur",
+    "lat": 4.581542540921835,
+    "lon": -74.09035159822346,
+    "works": false
+  },
+  {
+    "id": 699,
+    "name": "Bicentenario",
+    "address": "KR 10 - CL 5",
+    "lat": 4.5933159856874815,
+    "lon": -74.08233056329063,
+    "works": false
+  },
+  {
+    "id": 700,
+    "name": "Temporal Calle 57",
+    "address": "CL 57 - CL 54",
+    "lat": 4.6450140036178516,
+    "lon": -74.06544770345945,
+    "works": false
+  },
+  {
+    "id": 701,
+    "name": "Biblioteca",
+    "address": "CL 48A Sur",
+    "lat": 4.57030351923882,
+    "lon": -74.1303886787077,
+    "works": false
+  },
+  {
+    "id": 702,
+    "name": "AV. ElDorado",
+    "address": "KR 30 AV 28",
+    "lat": 4.630121524783391,
+    "lon": -74.07995827950504,
+    "works": false
+  },
+  {
+    "id": 703,
+    "name": "Calle 26 - Atrio",
+    "address": "AV Calle 28 - CL 2",
+    "lat": 4.616651548430109,
+    "lon": -74.07215845806978,
+    "works": false
+  },
+  {
+    "id": 704,
+    "name": "Alquería",
+    "address": "Autosur - KR 48",
+    "lat": 4.594269934546364,
+    "lon": -74.13426992732451,
+    "works": false
+  },
+  {
+    "id": 705,
+    "name": "Bosa",
+    "address": "Soacha",
+    "lat": 4.596887946711874,
+    "lon": -74.18122499859422,
+    "works": false
+  },
+  {
+    "id": 706,
+    "name": "CAD",
+    "address": "KR 30 - CL 26",
+    "lat": 4.623415731317321,
+    "lon": -74.0841812050935,
+    "works": false
+  },
+  {
+    "id": 707,
+    "name": "Banderas",
+    "address": "AV Americas - KR 78",
+    "lat": 4.631294536922991,
+    "lon": -74.1457699625961,
+    "works": false
+  },
+  {
+    "id": 709,
+    "name": "Temporal AV. Jiménez - Inter Eléctricas",
+    "address": "CL 13 - Caracas",
+    "lat": 4.602953402308559,
+    "lon": -74.07896838385648,
+    "works": false
+  },
+  {
+    "id": 710,
+    "name": "Movistar Arena",
+    "address": "KR 30 - CL 57",
+    "lat": 4.649840483904393,
+    "lon": -74.07837670962138,
+    "works": false
+  },
+  {
+    "id": 714,
+    "name": "Calle 85",
+    "address": "CL 85",
+    "lat": 4.672312786740467,
+    "lon": -74.05964363107933,
+    "works": false
+  },
+  {
+    "id": 715,
+    "name": "NQS - Calle 30 S",
+    "address": "Autosur - DG 26 Sur",
+    "lat": 4.5947389074334275,
+    "lon": -74.11814917192282,
+    "works": false
+  },
+  {
+    "id": 716,
+    "name": "Country Sur",
+    "address": "KR 10 - CL 28 Sur",
+    "lat": 4.571416733654898,
+    "lon": -74.09863412542575,
+    "works": false
+  },
+  {
+    "id": 717,
+    "name": "Carrera 47",
+    "address": "KR 46",
+    "lat": 4.677755746127176,
+    "lon": -74.07325476094951,
+    "works": false
+  },
+  {
+    "id": 718,
+    "name": "Portal 80",
+    "address": "KR 96",
+    "lat": 4.709829487984559,
+    "lon": -74.11050626882579,
+    "works": false
+  },
+  {
+    "id": 719,
+    "name": "Olaya",
+    "address": "CL 24 Sur - CL 27 Sur",
+    "lat": 4.578915188912788,
+    "lon": -74.1073638244642,
+    "works": false
+  },
+  {
+    "id": 720,
+    "name": "Molinos",
+    "address": "KR 9A",
+    "lat": 4.557064564002366,
+    "lon": -74.12182778886832,
+    "works": false
+  },
+  {
+    "id": 721,
+    "name": "Nariño",
+    "address": "CL 8 Sur - CL 11 Sur",
+    "lat": 4.58628470770093,
+    "lon": -74.09392541573067,
+    "works": false
+  },
+  {
+    "id": 722,
+    "name": "Gratamira",
+    "address": "AV Suba - CL 135",
+    "lat": 4.727455840781251,
+    "lon": -74.07472333854827,
+    "works": false
+  },
+  {
+    "id": 723,
+    "name": "Pradera - Plaza Central",
+    "address": "AV Americas - KR 64",
+    "lat": 4.628506463940081,
+    "lon": -74.11867713273622,
+    "works": false
+  },
+  {
+    "id": 724,
+    "name": "Las Nieves",
+    "address": "KR 10 - CL 18",
+    "lat": 4.606065335057134,
+    "lon": -74.07432674893896,
+    "works": false
+  },
+  {
+    "id": 725,
+    "name": "Modelia",
+    "address": "KR 84",
+    "lat": 4.675024658729783,
+    "lon": -74.11714710072533,
+    "works": false
+  },
+  {
+    "id": 726,
+    "name": "Portal El Dorado – C.C. Nuestro Bogotá",
+    "address": "KR 87",
+    "lat": 4.681622028944145,
+    "lon": -74.1213980169888,
+    "works": false
+  },
+  {
+    "id": 728,
+    "name": "Museo del Oro",
+    "address": "KR 2",
+    "lat": 4.601152978963138,
+    "lon": -74.07290843384371,
+    "works": false
+  },
+  {
+    "id": 729,
+    "name": "General Santander",
+    "address": "Autosur - KR 43",
+    "lat": 4.593563621920067,
+    "lon": -74.1302273362648,
+    "works": false
+  },
+  {
+    "id": 730,
+    "name": "Portal 20 de Julio",
+    "address": "KR 5 A CL 33 Sur",
+    "lat": 4.565718118715743,
+    "lon": -74.09700840600513,
+    "works": false
+  },
+  {
+    "id": 731,
+    "name": "Humedal Córdoba",
+    "address": "AV Suba - CL 119",
+    "lat": 4.7066898225286575,
+    "lon": -74.07117426613561,
+    "works": false
+  },
+  {
+    "id": 732,
+    "name": "Parque",
+    "address": "CL 55 Sur",
+    "lat": 4.568326563753448,
+    "lon": -74.13541451320731,
+    "works": false
+  },
+  {
+    "id": 733,
+    "name": "Policarpa",
+    "address": "KR 10 - CL 3 Sur",
+    "lat": 4.586115815512399,
+    "lon": -74.08701653918725,
+    "works": false
+  },
+  {
+    "id": 734,
+    "name": "Museo Nacional",
+    "address": "KR 7 - CL 32",
+    "lat": 4.615244902037747,
+    "lon": -74.06921969311787,
+    "works": false
+  },
+  {
+    "id": 736,
+    "name": "Normandía",
+    "address": "KR 73A",
+    "lat": 4.669008681376298,
+    "lon": -74.11328003037636,
+    "works": false
+  },
+  {
+    "id": 737,
+    "name": "Perdomo",
+    "address": "Autosur - KR 78C",
+    "lat": 4.595787784538717,
+    "lon": -74.1649697299199,
+    "works": false
+  },
+  {
+    "id": 738,
+    "name": "Hortúa",
+    "address": "CL 1 Sur - CL 3 Sur",
+    "lat": 4.590774624236426,
+    "lon": -74.09030532494877,
+    "works": false
+  },
+  {
+    "id": 739,
+    "name": "Portal Usme",
+    "address": "CL 65C Sur",
+    "lat": 4.531714583945091,
+    "lon": -74.11939099086611,
+    "works": false
+  },
+  {
+    "id": 740,
+    "name": "Ferias",
+    "address": "TV 67 Bis",
+    "lat": 4.690885926692645,
+    "lon": -74.0846012702891,
+    "works": false
+  },
+  {
+    "id": 741,
+    "name": "Calle 53 – Universidad Manuela Beltrán",
+    "address": "CL 53 - CL 49",
+    "lat": 4.638726720866685,
+    "lon": -74.06657210677373,
+    "works": false
+  },
+  {
+    "id": 742,
+    "name": "Patio Bonito",
+    "address": "AV Cali - CL 40 Sur",
+    "lat": 4.633180282913106,
+    "lon": -74.16461426660447,
+    "works": false
+  },
+  {
+    "id": 743,
+    "name": "Portal Tunal",
+    "address": "AV Boyaca",
+    "lat": 4.569571464031223,
+    "lon": -74.13924020305714,
+    "works": false
+  },
+  {
+    "id": 744,
+    "name": "Fucha",
+    "address": "CL 13 Sur - CL 16 Sur",
+    "lat": 4.582863533953761,
+    "lon": -74.09959636956023,
+    "works": false
+  },
+  {
+    "id": 745,
+    "name": "Minuto de Dios",
+    "address": "KR 73 A",
+    "lat": 4.696881601543901,
+    "lon": -74.09193284888886,
+    "works": false
+  },
+  {
+    "id": 746,
+    "name": "Portal Américas",
+    "address": "AV Cali - CL 43 Sur",
+    "lat": 4.629381310202615,
+    "lon": -74.17305846411314,
+    "works": false
+  },
+  {
+    "id": 747,
+    "name": "Las Aguas - Centro Colombo Americano",
+    "address": "KR 3",
+    "lat": 4.602579756576608,
+    "lon": -74.06840143842119,
+    "works": false
+  },
+  {
+    "id": 748,
+    "name": "Portal Suba",
+    "address": "AV Suba AV Cali",
+    "lat": 4.746815071110087,
+    "lon": -74.09427890362022,
+    "works": false
+  },
+  {
+    "id": 749,
+    "name": "Suba - AV. Boyacá",
+    "address": "AV Suba AV Boyaca",
+    "lat": 4.721267158257204,
+    "lon": -74.0747116339291,
+    "works": false
+  },
+  {
+    "id": 750,
+    "name": "Santa Lucía",
+    "address": "CL 46A Sur - Diagonal 4",
+    "lat": 4.570968483577163,
+    "lon": -74.12470871898489,
+    "works": false
+  },
+  {
+    "id": 751,
+    "name": "San Martín",
+    "address": "AV Suba - CL 81",
+    "lat": 4.676389657040512,
+    "lon": -74.06717673781442,
+    "works": false
+  },
+  {
+    "id": 752,
+    "name": "Universidades – CityU",
+    "address": "KR 3",
+    "lat": 4.604646225337709,
+    "lon": -74.0673158462673,
+    "works": false
+  },
+  {
+    "id": 753,
+    "name": "Santa Isabel",
+    "address": "KR 30 AV 3",
+    "lat": 4.601487676868069,
+    "lon": -74.10284554081562,
+    "works": false
+  },
+  {
+    "id": 754,
+    "name": "Suba - Calle 95",
+    "address": "AV Suba - CL 97",
+    "lat": 4.684694637263692,
+    "lon": -74.06321827093115,
+    "works": false
+  },
+  {
+    "id": 755,
+    "name": "Puente Aranda",
+    "address": "CL 13 KR 47",
+    "lat": 4.625669742217356,
+    "lon": -74.10463943333943,
+    "works": false
+  },
+  {
+    "id": 756,
+    "name": "Quiroga",
+    "address": "CL 31 Sur - CL 32 Sur",
+    "lat": 4.5768097249310795,
+    "lon": -74.11438050582953,
+    "works": false
+  },
+  {
+    "id": 757,
+    "name": "Puentelargo",
+    "address": "AV Suba TV 48",
+    "lat": 4.693400771058854,
+    "lon": -74.06720873995816,
+    "works": false
+  },
+  {
+    "id": 758,
+    "name": "San Victorino",
+    "address": "KR 10 - CL 12",
+    "lat": 4.601029434184011,
+    "lon": -74.07742242431827,
+    "works": false
+  },
+  {
+    "id": 759,
+    "name": "CC Paseo Villa del Río - Madelena",
+    "address": "Autosur - KR 67",
+    "lat": 4.596280940258974,
+    "lon": -74.15688105483866,
+    "works": false
+  },
+  {
+    "id": 760,
+    "name": "San Mateo - CC Unisur",
+    "address": "Soacha",
+    "lat": 4.586118444166164,
+    "lon": -74.20512641295089,
+    "works": false
+  },
+  {
+    "id": 761,
+    "name": "Sevillana",
+    "address": "Sevillana",
+    "lat": 4.5951072628133565,
+    "lon": -74.14741028754624,
+    "works": false
+  },
+  {
+    "id": 762,
+    "name": "Rionegro",
+    "address": "AV Suba - CL 87",
+    "lat": 4.680351057056148,
+    "lon": -74.06481662477188,
+    "works": false
+  },
+  {
+    "id": 763,
+    "name": "Suba - Calle 116",
+    "address": "AV Suba CLL 114",
+    "lat": 4.699241108397645,
+    "lon": -74.06984394178146,
+    "works": false
+  },
+  {
+    "id": 764,
+    "name": "San Bernardo",
+    "address": "KR 10 - CL 1B Sur",
+    "lat": 4.590195556533074,
+    "lon": -74.08432732198928,
+    "works": false
+  },
+  {
+    "id": 766,
+    "name": "San Facon Carrera 22",
+    "address": "AV Americas - KR 22",
+    "lat": 4.609735205577463,
+    "lon": -74.0867947813114,
+    "works": false
+  },
+  {
+    "id": 767,
+    "name": "Socorro",
+    "address": "KR 13B - KR 13C",
+    "lat": 4.564653275897263,
+    "lon": -74.12558393515768,
+    "works": false
+  },
+  {
+    "id": 768,
+    "name": "21 Ángeles",
+    "address": "AV Suba - CL 136",
+    "lat": 4.73550811160933,
+    "lon": -74.08098652277597,
+    "works": false
+  },
+  {
+    "id": 770,
+    "name": "Venecia",
+    "address": "Autosur - AV 54",
+    "lat": 4.595541119557523,
+    "lon": -74.1428626037974,
+    "works": false
+  },
+  {
+    "id": 873,
+    "name": "Danubio",
+    "address": "Av. Calle 51 Sur entre carrera 5 y calle 56 sur",
+    "lat": 4.54608225841435,
+    "lon": -74.12104842261635,
+    "works": false
+  },
+  {
+    "id": 931,
+    "name": "Portal Sur - JFK Coop. Financiera",
+    "address": "Autosur - KR 82",
+    "lat": 4.5969399451608615,
+    "lon": -74.16929783953442,
+    "works": false
+  },
+  {
+    "id": 933,
+    "name": "Temporal Calle 22",
+    "address": "CL 24 - CL 22",
+    "lat": 4.609481671097837,
+    "lon": -74.0758202688674,
+    "works": false
+  },
+  {
+    "id": 934,
+    "name": "Temporal AV. 39",
+    "address": "AV 39 - AV Calle",
+    "lat": 4.62653462660227,
+    "lon": -74.06876409813857,
+    "works": false
+  },
+  {
+    "id": 935,
+    "name": "Temporal Flores – Areandina",
+    "address": "CL 69 - CL 67",
+    "lat": 4.652760673923601,
+    "lon": -74.06399583760741,
+    "works": false
+  },
+  {
+    "id": 1335,
+    "name": "Tibanica - Primavera",
+    "address": "CL 78 A Y CL 78 F",
+    "lat": 4.606750488612641,
+    "lon": -74.20606384952211,
+    "works": false
+  },
+  {
+    "id": 1337,
+    "name": "Los Laureles",
+    "address": "Entre CL 80 J Y CL 81",
+    "lat": 4.611099685179863,
+    "lon": -74.20234039259637,
+    "works": false
+  },
+  {
+    "id": 1338,
+    "name": "Islandia",
+    "address": "KR 70 A Sur Y CL 69 Sur",
+    "lat": 4.61436236468546,
+    "lon": -74.19375664961298,
+    "works": false
+  }
+]
