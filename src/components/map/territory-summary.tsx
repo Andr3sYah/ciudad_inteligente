@@ -128,13 +128,18 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
       </section>
 
       <details className="mt-3 border-t border-emerald-200 pt-3">
-        <summary className="cursor-pointer font-semibold">Condiciones de vida, vivienda y ruido</summary>
+        <summary className="cursor-pointer font-semibold">Datos para conocer la zona</summary>
         <dl className="mt-2 space-y-3 text-xs leading-relaxed text-stone-700">
           <div>
             <dt className="font-semibold">Pobreza multidimensional · 2025</dt>
             <dd>{poverty === undefined ? "Sin dato para este límite territorial." : (
               <><strong>{formatColombianNumber(poverty)} %.</strong> El índice recoge privaciones en vivienda, educación, salud y trabajo.</>
             )}{" "}<a className="underline" href={livingConditionsSource}>Encuesta de Calidad de Vida · informe oficial</a>.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Seguridad y convivencia</dt>
+            <dd>El SISC publica balances territoriales de homicidios, hurtos y otras conductas.{" "}
+              <a className="underline" href="https://www.medellin.gov.co/es/secretaria-seguridad/sisc/">Balances oficiales por comuna y corregimiento</a>.</dd>
           </div>
           <div>
             <dt className="font-semibold">Ruido ambiental</dt>
@@ -145,6 +150,10 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
             <dt className="font-semibold">Vivienda e inversión</dt>
             <dd>El Observatorio publica ofertas históricas de arriendo y venta, con mapas hasta 2021.{" "}
               <a className="underline" href="https://www.medellin.gov.co/es/secretaria-gestion-y-control-territorial/oime/">Observatorio Inmobiliario de Medellín</a>.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Educación, salud y empleo</dt>
+            <dd><a className="underline" href="https://www.medellin.gov.co/es/departamento-administrativo-de-planeacion/indicadores-y-estadisticas/">Indicadores territoriales de Planeación</a>.</dd>
           </div>
         </dl>
       </details>

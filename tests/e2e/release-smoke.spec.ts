@@ -24,6 +24,10 @@ test("la versión pública permite consultar una ficha, exportar y leer la serie
   await expect(profile.getByRole("heading", { name: "Popular", exact: true })).toBeVisible();
   await expect(profile.getByRole("heading", { name: "Transporte dentro de la zona" })).toBeVisible();
   await expect(profile.getByText("Parques · 10", { exact: true })).toBeVisible();
+  await profile.getByText("Datos para conocer la zona", { exact: true }).click();
+  await expect(profile.getByText("24,05 %.", { exact: true })).toBeVisible();
+  await expect(profile.getByRole("link", { name: "Mapas del Área Metropolitana" })).toBeVisible();
+  await expect(profile.getByRole("link", { name: "Balances oficiales por comuna y corregimiento" })).toBeVisible();
 
   await profile.getByRole("link", { name: "Comparar población" }).click();
   const [csv] = await Promise.all([
