@@ -8,7 +8,7 @@ import { formatColombianNumber } from "@/config/project";
 import { transportModes, type TransportMode, type TransportSnapshot } from "@/config/transport";
 import { buildTerritoryFacts, type TerritoryFeature } from "@/services/territory-facts";
 import { livingConditionsSource, multidimensionalPoverty2025 } from "@/data/living-conditions";
-import { homicideSource, territorialHomicides } from "@/data/territory-safety";
+import { homicideSource, residentialTheftReports, territorialHomicides } from "@/data/territory-safety";
 
 const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
@@ -37,6 +37,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   const territoryKey = properties.kind + ":" + properties.code;
   const poverty = multidimensionalPoverty2025[territoryKey];
   const homicides = territorialHomicides[territoryKey];
+  const residentialTheft = residentialTheftReports[territoryKey];
   const previous = population?.previousYear;
   const change = population && previous ? population.projected - previous.projected : undefined;
   const mappedPlaces = facts.amenities
@@ -149,7 +150,12 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
                   <a className="underline" href={homicideSource}>Balance SISC · semana 41</a>.
                 </p>
               )}
-              El SISC también publica balances de hurtos y otras conductas.{" "}
+              {residentialTheft && (
+                <p className="mb-1">
+                  <strong>{residentialTheft[1]} denuncias de hurto a residencias en 2026</strong> y {residentialTheft[0]} en 2025,
+                  del 1 de enero al 9 de octubre de cada año.
+                </p>
+              )}
               <a className="underline" href="https://www.medellin.gov.co/es/secretaria-seguridad/sisc/">Balances oficiales por comuna y corregimiento</a>.</dd>
           </div>
           <div>
