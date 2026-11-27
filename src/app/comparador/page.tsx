@@ -30,6 +30,7 @@ export default async function ComparisonPage({ searchParams }: {
   const eligible = options.filter(({ code }) => code !== firstCode);
   const secondCode = eligible.find(({ code }) => code === query.zona2)?.code ?? eligible[0]?.code ?? "";
   const year = resolvePopulationYear(query.anio);
+  const showRates = query.tasas === "1";
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-7">
@@ -42,7 +43,7 @@ export default async function ComparisonPage({ searchParams }: {
         Elige dos comunas o corregimientos de Medellín y un año de la serie DANE–Medellín de 2020.
       </p>
       <PopulationComparison options={options} key={firstCode + ":" + secondCode + ":" + year}
-        initialSelection={{ firstCode, secondCode, year }}
+        initialSelection={{ firstCode, secondCode, year, showRates }}
         transportDate={transport.sourceTimestamp.slice(0, 10)}
         amenitiesDate={amenities.sourceTimestamp.slice(0, 10)} />
       <p className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-stone-700">

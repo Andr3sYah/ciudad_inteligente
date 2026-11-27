@@ -98,7 +98,7 @@ function TerritorySelect({ label, value, other, options, onChange }: {
   );
 }
 
-type Selection = { firstCode: string; secondCode: string; year: number };
+type Selection = { firstCode: string; secondCode: string; year: number; showRates: boolean };
 
 export function PopulationComparison({ options, initialSelection, transportDate, amenitiesDate }: {
   options: PopulationOption[];
@@ -107,8 +107,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
   amenitiesDate: string;
 }) {
   const [selection, setSelection] = useState(initialSelection);
-  const [showRates, setShowRates] = useState(false);
-  const { firstCode, secondCode, year } = selection;
+  const { firstCode, secondCode, year, showRates } = selection;
 
   function updateSelection(change: Partial<Selection>) {
     const next = { ...selection, ...change };
@@ -117,6 +116,8 @@ export function PopulationComparison({ options, initialSelection, transportDate,
     url.searchParams.set("zona1", next.firstCode);
     url.searchParams.set("zona2", next.secondCode);
     url.searchParams.set("anio", String(next.year));
+    if (next.showRates) url.searchParams.set("tasas", "1");
+    else url.searchParams.delete("tasas");
     window.history.replaceState(window.history.state, "", url);
   }
   const first = options.find((option) => option.code === firstCode);
@@ -139,7 +140,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
       {first && second && (
         <div className="mt-4 flex flex-wrap items-start gap-3">
           <CopyPageLink key={JSON.stringify(selection)} label="Copiar enlace de la comparación"
-            parameters={{ zona1: firstCode, zona2: secondCode, anio: String(year) }} />
+            parameters={{ zona1: firstCode, zona2: secondCode, anio: String(year), ...(showRates ? { tasas: "1" } : {}) }} />
           <a href={comparisonCsv([first, second], year, transportDate, amenitiesDate)}
             download={`comparacion-medellin-${firstCode}-${secondCode}-${year}.csv`}
             className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900">
@@ -232,7 +233,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
       {first && second && (
         <div className="mt-5 border-t border-stone-200 pt-4">
           <label className="mb-3 flex items-center gap-2 text-sm text-stone-800">
-            <input type="checkbox" checked={showRates} onChange={(event) => setShowRates(event.target.checked)} />
+            <input type="checkbox" checked={showRates} onChange={(event) => updateSelection({ showRates: event.target.checked })} />
             Mostrar tasas por cada 10.000 habitantes
           </label>
           <table className="w-full table-fixed text-left text-sm">

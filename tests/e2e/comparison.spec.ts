@@ -3,12 +3,19 @@ import { expect, test } from "@playwright/test";
 
 test("recalcula la tasa de parques cuando cambia el año de población", async ({ page }) => {
   await page.goto("/comparador?zona1=01&zona2=02&anio=2018");
-  await page.getByRole("checkbox", { name: "Mostrar tasas por cada 10.000 habitantes" }).check();
+  const rates = page.getByRole("checkbox", { name: "Mostrar tasas por cada 10.000 habitantes" });
+  await rates.check();
+  await expect(page).toHaveURL(/tasas=1/);
   const parks = page.getByRole("row", { name: /Parques con nombre/ });
   await expect(parks).toContainText("0,73 por 10.000");
   await page.getByLabel("Año", { exact: true }).selectOption("2030");
   await expect(parks).toContainText("0,61 por 10.000");
   await expect(page.getByText(/población proyectada para 2030\./)).toBeVisible();
+  await page.reload();
+  await expect(rates).toBeChecked();
+  await expect(parks).toContainText("0,61 por 10.000");
+  await rates.uncheck();
+  await expect(page).not.toHaveURL(/tasas=/);
 });
 
 test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) => {
