@@ -76,6 +76,39 @@ function csvDownloadUrl(rows: (string | number)[][]) {
 }
 
 const years = Array.from({ length: populationEndYear - populationStartYear + 1 }, (_, index) => populationStartYear + index);
+
+function PopulationSeriesChart({ first, second, year }: { first: PopulationOption; second: PopulationOption; year: number }) {
+  const values = years.map((item) => ({
+    year: item,
+    totals: [populationProjection(first.projections, item), populationProjection(second.projections, item)],
+  }));
+  const maximum = Math.max(1, ...values.flatMap(({ totals }) => totals.map((total) => total ?? 0)));
+
+  return (
+    <figure className="mt-3 rounded-lg border border-stone-200 p-3">
+      <figcaption className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-700">
+        <span><span aria-hidden="true" className="mr-1 inline-block h-2 w-2 rounded-sm bg-emerald-700" />{first.name}</span>
+        <span><span aria-hidden="true" className="mr-1 inline-block h-2 w-2 rounded-sm bg-indigo-600" />{second.name}</span>
+      </figcaption>
+      <div className="overflow-x-auto">
+        <div role="img" aria-label={`Proyecciones de ${first.name} y ${second.name} entre ${populationStartYear} y ${populationEndYear}. Año destacado ${year}. Los valores están en la tabla siguiente.`}
+          className="grid min-w-[32rem] gap-1" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}>
+          {values.map(({ year: item, totals }) => (
+            <div key={item} aria-hidden="true" className={item === year ? "rounded bg-emerald-50" : undefined}>
+              <div className="flex h-28 items-end justify-center gap-1 border-b border-stone-300 px-1">
+                {totals.map((total, index) => (
+                  <div key={index} className={`w-2/5 rounded-t ${index === 0 ? "bg-emerald-700" : "bg-indigo-600"}`}
+                    style={{ height: `${(total ?? 0) * 100 / maximum}%` }} />
+                ))}
+              </div>
+              <div className={`py-1 text-center text-xs ${item === year ? "font-bold text-emerald-950" : "text-stone-600"}`}>{item}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </figure>
+  );
+}
 const selectClass = "mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm";
 
 function TerritorySelect({ label, value, other, options, onChange }: {
@@ -189,6 +222,7 @@ export function PopulationComparison({ options, initialSelection, transportDate,
       {first && second && (
         <details className="mt-5 border-t border-stone-200 pt-4">
           <summary className="cursor-pointer text-sm font-semibold text-emerald-900">Ver serie anual completa</summary>
+          <PopulationSeriesChart first={first} second={second} year={year} />
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Serie anual de habitantes proyectados</caption>

@@ -82,6 +82,7 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await expect(page.getByRole("link", { name: "Fuente oficial de las proyecciones" })).toBeVisible();
   await page.getByText("Ver serie anual completa", { exact: true }).click();
   const history = page.getByRole("table", { name: "Serie anual de habitantes proyectados" });
+  await expect(page.getByRole("img", { name: /Popular y Santa Cruz.*Año destacado 2030/ })).toBeVisible();
   await expect(history.getByRole("row")).toHaveCount(14);
   await expect(history.getByRole("row", { name: /2018/ })).toContainText("113.064");
   await expect(history.getByRole("row", { name: /2030/ })).toContainText("164.029");
