@@ -40,7 +40,12 @@ Ejecuta `npm run geo:import` para descargar y conciliar los límites sin conexi�
 
 Los pushes a Git tienen desactivado el despliegue automático mediante vercel.json. Cuando esté lista la configuración de producción, el despliegue será un paso explícito.
 
-- [ ] Confirmar publicación autorizada de la cartografía, build y pruebas de humo antes de desplegar.
+La primera versión pública cubre 16 comunas y 5 corregimientos. Incluye mapa, fichas, proyecciones de población, comparador, descargas CSV, transporte y servicios de OpenStreetMap y seguridad a escala municipal. Las fuentes y licencias se documentan en el [catálogo de datos](docs/DATA_SOURCES.md).
+
+- [ ] Verificar que el commit a publicar tenga CI en verde, incluida la comprobación pública, el build y Playwright.
+- [ ] Tras autorizar el despliegue, comprobar en la URL de Vercel que el inicio abre una ficha, el mapa carga sus capas, el comparador descarga el CSV y la página de seguridad muestra la serie municipal.
+
+La cobertura de barrios y veredas depende de validar la licencia vectorial. El [plan original](PLAN.md) registra la ampliación de cobertura y los indicadores adicionales pendientes.
 
 Si se incorpora Neon a la publicación:
 
