@@ -8,6 +8,7 @@ import { formatColombianNumber } from "@/config/project";
 import { transportModes, type TransportMode, type TransportSnapshot } from "@/config/transport";
 import { buildTerritoryFacts, type TerritoryFeature } from "@/services/territory-facts";
 import { livingConditionsSource, multidimensionalPoverty2025 } from "@/data/living-conditions";
+import { homicideSource, territorialHomicides } from "@/data/territory-safety";
 
 const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
@@ -33,7 +34,9 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   }, []);
   const facts = buildTerritoryFacts(feature, year, transport, amenities ?? undefined);
   const population = facts.population;
-  const poverty = multidimensionalPoverty2025[properties.kind + ":" + properties.code];
+  const territoryKey = properties.kind + ":" + properties.code;
+  const poverty = multidimensionalPoverty2025[territoryKey];
+  const homicides = territorialHomicides[territoryKey];
   const previous = population?.previousYear;
   const change = population && previous ? population.projected - previous.projected : undefined;
   const mappedPlaces = facts.amenities
@@ -138,7 +141,15 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
           </div>
           <div>
             <dt className="font-semibold">Seguridad y convivencia</dt>
-            <dd>El SISC publica balances territoriales de homicidios, hurtos y otras conductas.{" "}
+            <dd>
+              {homicides && (
+                <p className="mb-1">
+                  <strong>{homicides[1]} homicidios registrados en 2026</strong> y {homicides[0]} en 2025,
+                  del 1 de enero al 9 de octubre de cada año.{" "}
+                  <a className="underline" href={homicideSource}>Balance SISC · semana 41</a>.
+                </p>
+              )}
+              El SISC también publica balances de hurtos y otras conductas.{" "}
               <a className="underline" href="https://www.medellin.gov.co/es/secretaria-seguridad/sisc/">Balances oficiales por comuna y corregimiento</a>.</dd>
           </div>
           <div>
