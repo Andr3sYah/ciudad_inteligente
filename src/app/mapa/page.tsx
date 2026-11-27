@@ -12,6 +12,7 @@ export default function MapPage() {
           <Link href="/zonas" className="hover:underline">Directorio de zonas</Link>
           <Link href="/comparador" className="hover:underline">Comparar población</Link>
           <Link href="/seguridad" className="hover:underline">Cifras de seguridad</Link>
+          <Link href="/costo-de-vida" className="hover:underline">Costo de vida</Link>
         </nav>
       </header>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">

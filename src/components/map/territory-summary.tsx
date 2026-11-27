@@ -175,6 +175,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
           </div>
           <div>
             <dt className="font-semibold">Vivienda e inversión</dt>
+            <dd><Link className="underline" href="/costo-de-vida">Calcular presupuesto mensual</Link>.</dd>
             <dd>El Observatorio publica ofertas históricas de arriendo y venta, con mapas hasta 2021.{" "}
               <a className="underline" href="https://www.medellin.gov.co/es/secretaria-gestion-y-control-territorial/oime/">Observatorio Inmobiliario de Medellín</a>.</dd>
           </div>
