@@ -69,6 +69,15 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 | F8-02 | Programador externo y activación de tareas | F8-00 | PENDIENTE | Configurar frecuencia, política de reintentos y seguimiento de cuotas en el entorno aprobado. |
 | F9-01 | Accesibilidad, seguridad, carga, regresión y despliegue | F3–F8 para capacidades incluidas | PENDIENTE | CI verde, prueba de humo en entorno de despliegue, manual de operación y verificación del plan gratuito. |
 
+## Entregas de datos por ciudad
+
+1. **Medellín, ficha piloto de Buenos Aires.** Mostrar el ruido diurno y nocturno de los 17 barrios de la Comuna 9 dentro de la ficha del mapa. Conciliar nombres con el perfil territorial de la Alcaldía y comprobar que cada lectura enlaza a la tabla del Área Metropolitana.
+2. **Extender las fichas de Medellín.** Repetir la conciliación en otras comunas y probar la lectura en móvil. Ordenar los datos por necesidades del ciudadano, empezando por ruido, seguridad, movilidad cotidiana y costo. Mostrar la escala de cada cifra y conservar los faltantes.
+3. **Bogotá.** Probar la descarga o consulta de los mapas estratégicos de ruido de la Secretaría Distrital de Ambiente, con licencia CC BY 4.0. Verificar rangos, cobertura y periodos antes de mostrar un resultado por punto. Evaluar seguridad por localidad con una fuente y un periodo compatibles.
+4. **Cali, Barranquilla, Cartagena y Bucaramanga.** Priorizar un dato útil por ciudad después de verificar su fuente, vigencia, licencia y nivel geográfico. Registrar qué fuentes se consultan sin credenciales y qué acceso requiere un proveedor. Pedir claves únicamente cuando una fuente concreta lo requiera.
+
+La aceptación de cada entrega incluye abrir la zona desde el mapa, encontrar el dato sin salir de la ficha y comprobar en el navegador la cifra, la fecha, el alcance y la fuente. El build y las pruebas deben pasar antes de publicar. Vercel requiere un despliegue explícito.
+
 ## Metodología y control de entrega
 
 Indicadores 0–100 únicamente con datos, periodo y fórmula verificables. Usar tasas por 100.000 habitantes cuando coincidan territorio y periodo poblacional. Documentar orientación, límites de normalización y cobertura; calibrar antes de publicar. Para la puntuación general, calcular media ponderada de indicadores comparables disponibles y mostrar el peso cubierto sobre el total, sujeto a un mínimo de cobertura validado. Conservar conteos oficiales, noticias y percepción con su procedencia. La percepción es una muestra de publicaciones, con confianza de clasificación y sin inferir el lugar de publicación a partir del texto.
