@@ -106,7 +106,7 @@ export default function Explorer() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
-      <section aria-label="Explorar territorios" className="flex min-w-0 flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4">
+      <section aria-label="Explorar territorios" className="col-start-1 row-start-2 flex min-w-0 flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4 lg:row-start-1">
         <div>
           <label htmlFor="territory-name" className="text-sm font-semibold">Buscar territorio</label>
           <input
@@ -158,7 +158,7 @@ export default function Explorer() {
           proximityPoint={proximityPoint} pickingPoint={pickingPoint} startPicking={() => setPickingPoint(true)}
           clearPoint={() => { setProximityPoint(undefined); setPickingPoint(false); }} />
       </section>
-      <section aria-label="Mapa interactivo de Medellín" className="isolate h-[55vh] min-h-96 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:h-[66vh]">
+      <section aria-label="Mapa interactivo de Medellín" className="isolate col-start-1 row-start-1 h-[49vh] min-h-80 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:col-start-2 lg:h-[70vh]">
         <BaseMap data={visible} selected={current} select={selectZone}
           stops={stops} selectedStop={selectedStop} selectStop={setSelectedStop}
           proximityPoint={proximityPoint} pickingPoint={pickingPoint} pickPoint={pickPoint} />

@@ -5,16 +5,18 @@ test("carga la aplicación en español colombiano", async ({ page }) => {
   expect(response?.ok()).toBe(true);
   await expect(page.locator("html")).toHaveAttribute("lang", "es-CO");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Medellín, zona por zona.",
+    "Mapa de Medellín",
   );
 });
 
-test("el inicio carga la ilustración y conserva la búsqueda en una pantalla estrecha", async ({ page }) => {
+test("el mapa aparece antes del buscador en una pantalla estrecha", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const hero = page.getByRole("img", { name: /Ilustración del Valle de Aburrá/ });
-  await expect(hero).toBeVisible();
-  await expect.poll(() => hero.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.getByRole("searchbox", { name: "Buscar zona" })).toBeVisible();
+  const map = page.getByRole("region", { name: "Mapa interactivo de Medellín" });
+  await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeVisible();
+  const search = page.getByLabel("Buscar territorio");
+  await expect(search).toBeVisible();
+  expect((await map.boundingBox())!.y).toBeLessThan((await search.boundingBox())!.y);
+  await expect(page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Comparar población" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

@@ -7,6 +7,7 @@ import { territoryKinds, populationStartYear } from "@/config/map";
 import { formatColombianNumber } from "@/config/project";
 import { transportModes, type TransportMode, type TransportSnapshot } from "@/config/transport";
 import { buildTerritoryFacts, type TerritoryFeature } from "@/services/territory-facts";
+import { livingConditionsSource, multidimensionalPoverty2025 } from "@/data/living-conditions";
 
 const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
@@ -32,6 +33,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   }, []);
   const facts = buildTerritoryFacts(feature, year, transport, amenities ?? undefined);
   const population = facts.population;
+  const poverty = multidimensionalPoverty2025[properties.kind + ":" + properties.code];
   const previous = population?.previousYear;
   const change = population && previous ? population.projected - previous.projected : undefined;
   const mappedPlaces = facts.amenities
@@ -124,6 +126,28 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
           {amenities === null ? "La capa de servicios no está disponible." : "Cargando capa de servicios…"}
         </p>}
       </section>
+
+      <details className="mt-3 border-t border-emerald-200 pt-3">
+        <summary className="cursor-pointer font-semibold">Condiciones de vida, vivienda y ruido</summary>
+        <dl className="mt-2 space-y-3 text-xs leading-relaxed text-stone-700">
+          <div>
+            <dt className="font-semibold">Pobreza multidimensional · 2025</dt>
+            <dd>{poverty === undefined ? "Sin dato para este límite territorial." : (
+              <><strong>{formatColombianNumber(poverty)} %.</strong> El índice recoge privaciones en vivienda, educación, salud y trabajo.</>
+            )}{" "}<a className="underline" href={livingConditionsSource}>Encuesta de Calidad de Vida · informe oficial</a>.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Ruido ambiental</dt>
+            <dd>Consulta el ruido diurno y nocturno en el punto que te interesa.{" "}
+              <a className="underline" href="https://www.metropol.gov.co/area-metropolitana/Pages/Aire/Acciones-%20por-el-territorio/Mapas_de_ruido.aspx">Mapas del Área Metropolitana</a>.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Vivienda e inversión</dt>
+            <dd>El Observatorio publica ofertas históricas de arriendo y venta, con mapas hasta 2021.{" "}
+              <a className="underline" href="https://www.medellin.gov.co/es/secretaria-gestion-y-control-territorial/oime/">Observatorio Inmobiliario de Medellín</a>.</dd>
+          </div>
+        </dl>
+      </details>
 
       <p className="mt-3 border-t border-emerald-200 pt-3 text-xs text-stone-700">
         La serie disponible de seguridad abarca toda la ciudad.{" "}

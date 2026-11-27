@@ -31,8 +31,8 @@ test("recupera la búsqueda y el tipo territorial desde el enlace del mapa", asy
   await expect(page).not.toHaveURL(/buscar=/);
 });
 
-test("encuentra una comuna por su código en el inicio y el mapa", async ({ page }) => {
-  await page.goto("/");
+test("encuentra una comuna por su código en el directorio y el mapa", async ({ page }) => {
+  await page.goto("/zonas");
   await page.getByRole("searchbox", { name: "Buscar zona" }).fill("1");
   await expect(page.getByRole("status")).toHaveText("1 zona encontrada");
   await page.getByRole("link", { name: "Popular", exact: true }).click();
@@ -43,8 +43,8 @@ test("encuentra una comuna por su código en el inicio y el mapa", async ({ page
   await expect(explorer.getByRole("button", { name: "Popular", exact: true })).toHaveCount(0);
 });
 
-test("busca un corregimiento desde el inicio sin escribir tildes", async ({ page }) => {
-  await page.goto("/");
+test("busca un corregimiento desde el directorio sin escribir tildes", async ({ page }) => {
+  await page.goto("/zonas");
   const search = page.getByRole("searchbox", { name: "Buscar zona" });
   await search.fill("zzzz");
   await expect(page.getByRole("status")).toHaveText("No hay zonas que coincidan con la búsqueda.");
@@ -55,8 +55,8 @@ test("busca un corregimiento desde el inicio sin escribir tildes", async ({ page
     .getByRole("heading", { name: "San Cristóbal", exact: true })).toBeVisible();
 });
 
-test("abre una ficha territorial desde el directorio del inicio", async ({ page }) => {
-  await page.goto("/");
+test("abre una ficha territorial desde el directorio", async ({ page }) => {
+  await page.goto("/zonas");
   await page.getByText("Comunas (16)", { exact: true }).click();
   await page.getByRole("link", { name: "Popular", exact: true }).click();
   await expect(page).toHaveURL(/zona=comuna%3A01/);
@@ -91,7 +91,6 @@ test("muestra el mapa base y el estado vacío en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("/api/territories", (route) => route.fulfill({ json: { ...example, features: [] } }));
   await page.goto("/");
-  await page.getByRole("link", { name: "Abrir mapa" }).click();
   await expect(page.getByRole("heading", { name: "Mapa de Medellín" })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Todavía no hay límites territoriales publicados.");
   const map = page.getByRole("region", { name: "Mapa interactivo de Medellín" });

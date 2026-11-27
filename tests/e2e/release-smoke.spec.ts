@@ -18,8 +18,8 @@ test("la API pública entrega las 21 zonas de referencia con su fuente y licenci
 
 test("la versión pública permite consultar una ficha, exportar y leer la serie municipal", { tag: "@release-smoke" }, async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("searchbox", { name: "Buscar zona" }).fill("Popular");
-  await page.getByRole("link", { name: "Popular", exact: true }).click();
+  await page.getByLabel("Buscar territorio").fill("Popular");
+  await page.getByRole("button", { name: "Popular", exact: true }).click();
   const profile = page.getByRole("region", { name: "Ficha territorial" });
   await expect(profile.getByRole("heading", { name: "Popular", exact: true })).toBeVisible();
   await expect(profile.getByRole("heading", { name: "Transporte dentro de la zona" })).toBeVisible();
