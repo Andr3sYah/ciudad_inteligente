@@ -82,7 +82,12 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await expect(page.getByRole("link", { name: "Fuente oficial de las proyecciones" })).toBeVisible();
   await page.getByText("Ver serie anual completa", { exact: true }).click();
   const history = page.getByRole("table", { name: "Serie anual de habitantes proyectados" });
-  await expect(page.getByRole("img", { name: /Popular y Santa Cruz.*Año destacado 2030/ })).toBeVisible();
+  const chart = page.getByRole("group", { name: "Elegir año en el gráfico de Popular y Santa Cruz" });
+  await expect(chart.getByRole("button", { name: "2030", pressed: true })).toBeVisible();
+  await chart.getByRole("button", { name: "2018" }).press("Enter");
+  await expect(chart.getByRole("button", { name: "2018", pressed: true })).toBeVisible();
+  await expect(page.getByLabel("Año", { exact: true })).toHaveValue("2018");
+  await expect(page).toHaveURL(/anio=2018/);
   await expect(history.getByRole("row")).toHaveCount(14);
   await expect(history.getByRole("row", { name: /2018/ })).toContainText("113.064");
   await expect(history.getByRole("row", { name: /2030/ })).toContainText("164.029");
