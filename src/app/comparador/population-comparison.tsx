@@ -46,6 +46,10 @@ function comparisonCsv(zones: PopulationOption[], year: number, transportDate: s
       ];
     }),
   ];
+  return csvDownloadUrl(rows);
+}
+
+function csvDownloadUrl(rows: (string | number)[][]) {
   const csv = rows.map((row) => row.map((value) => '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\r\n");
   return "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv + "\r\n");
 }
@@ -184,6 +188,16 @@ export function PopulationComparison({ options, initialSelection, transportDate,
               </tbody>
             </table>
           </div>
+          <a href={csvDownloadUrl([
+            ["Año de proyección", "Código", "Zona", "Habitantes proyectados", annualChangeLabel, "Fuente"],
+            ...years.flatMap((item) => [first, second].map((option) => [
+              item, option.code, option.name, populationProjection(option.projections, item) ?? "",
+              annualPopulationChange(option.projections, item) ?? "", populationMetadata,
+            ])),
+          ])} download={`serie-poblacion-medellin-${firstCode}-${secondCode}.csv`}
+            className="mt-3 inline-block text-sm font-medium text-emerald-900 underline underline-offset-4">
+            Descargar serie anual en CSV
+          </a>
         </details>
       )}
       {!canCompare && <p role="status" className="mt-4 text-sm text-stone-700">No hay proyección disponible para ambas zonas en ese año.</p>}

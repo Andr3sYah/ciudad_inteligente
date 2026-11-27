@@ -14,6 +14,17 @@ test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) =
   expect(csv).toContain('"Santa Cruz","Habitantes proyectados","113064","2018"');
   expect(csv).toContain('"Popular","Variación frente al año anterior","","2018"');
   expect(csv).toMatch(/"Bibliotecas con nombre","\d+","","\d{4}-\d{2}-\d{2}","https:\/\//);
+  await page.getByText("Ver serie anual completa", { exact: true }).click();
+  const [series] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Descargar serie anual en CSV" }).click(),
+  ]);
+  expect(series.suggestedFilename()).toBe("serie-poblacion-medellin-01-02.csv");
+  const history = await readFile(await series.path(), "utf8");
+  expect(history.trim().split("\r\n")).toHaveLength(27);
+  expect(history).toContain('"2018","01","Popular","136986",""');
+  expect(history).toContain('"2026","01","Popular","157097","2274"');
+  expect(history).toContain('"2030","01","Popular","164029"');
 });
 
 test("comparte las zonas y el año aunque se usen los valores iniciales", async ({ page, context }) => {
