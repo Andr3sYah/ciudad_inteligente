@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("la versión pública permite consultar una ficha, exportar y leer la serie municipal", async ({ page }) => {
+test("la versión pública permite consultar una ficha, exportar y leer la serie municipal", { tag: "@release-smoke" }, async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Buscar zona" }).fill("Popular");
   await page.getByRole("link", { name: "Popular", exact: true }).click();
