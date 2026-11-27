@@ -9,10 +9,11 @@ test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) =
   ]);
   expect(download.suggestedFilename()).toBe("comparacion-medellin-01-02-2018.csv");
   const csv = await readFile(await download.path(), "utf8");
-  expect(csv.trim().split("\r\n")).toHaveLength(11);
+  expect(csv.trim().split("\r\n")).toHaveLength(13);
   expect(csv).toContain('"Popular","Habitantes proyectados","136986","2018"');
   expect(csv).toContain('"Santa Cruz","Habitantes proyectados","113064","2018"');
   expect(csv).toContain('"Popular","Variación frente al año anterior","","2018"');
+  expect(csv).toContain('"Popular","Variación porcentual frente al año anterior (%)","","2018"');
   expect(csv).toMatch(/"Bibliotecas con nombre","\d+","","\d{4}-\d{2}-\d{2}","https:\/\//);
   await page.getByText("Ver serie anual completa", { exact: true }).click();
   const [series] = await Promise.all([
@@ -23,7 +24,7 @@ test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) =
   const history = await readFile(await series.path(), "utf8");
   expect(history.trim().split("\r\n")).toHaveLength(27);
   expect(history).toContain('"2018","01","Popular","136986",""');
-  expect(history).toContain('"2026","01","Popular","157097","2274"');
+  expect(history).toContain('"2026","01","Popular","157097","2274","1.47"');
   expect(history).toContain('"2030","01","Popular","164029"');
 });
 
@@ -57,6 +58,7 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await page.getByLabel("Año", { exact: true }).selectOption("2026");
   const currentProjection = page.getByRole("table", { name: "Habitantes proyectados en 2026" });
   await expect(currentProjection.getByRole("row", { name: /Popular/ })).toContainText("+2.274");
+  await expect(currentProjection.getByRole("row", { name: /Popular/ })).toContainText(/\+1,47\s*%/);
   await page.getByLabel("Año", { exact: true }).selectOption("2030");
   await expect(page.getByRole("status")).toContainText("31.137 habitantes proyectados más que Santa Cruz");
   await expect(page.getByRole("link", { name: "Fuente oficial de las proyecciones" })).toBeVisible();

@@ -26,20 +26,30 @@ const mappedIndicators = [
 function annualPopulationChange(projections: number[], year: number) {
   const current = populationProjection(projections, year);
   const previous = populationProjection(projections, year - 1);
-  return current === undefined || previous === undefined ? undefined : current - previous;
+  if (current === undefined || previous === undefined) return undefined;
+  const difference = current - previous;
+  return { difference, ratio: previous > 0 ? difference / previous : undefined };
 }
 
 const annualChangeLabel = "Variación frente al año anterior";
+const annualPercentLabel = "Variación porcentual frente al año anterior (%)";
 const signedNumber = new Intl.NumberFormat("es-CO", { signDisplay: "exceptZero" });
+const signedPercent = new Intl.NumberFormat("es-CO", { style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 2 });
+
+function csvPercent(ratio: number | undefined) {
+  return ratio === undefined ? "" : (ratio * 100).toFixed(2);
+}
 
 function comparisonCsv(zones: PopulationOption[], year: number, transportDate: string, amenitiesDate: string) {
   const rows = [
     ["Tipo de zona", "Código", "Zona", "Indicador", "Valor", "Año de proyección", "Fecha de corte", "Fuente"],
     ...zones.flatMap((zone) => {
       const territory = [zone.kind, zone.code, zone.name];
+      const change = annualPopulationChange(zone.projections, year);
       return [
         [...territory, "Habitantes proyectados", populationProjection(zone.projections, year) ?? "", year, "", populationMetadata],
-        [...territory, annualChangeLabel, annualPopulationChange(zone.projections, year) ?? "", year, "", populationMetadata],
+        [...territory, annualChangeLabel, change?.difference ?? "", year, "", populationMetadata],
+        [...territory, annualPercentLabel, csvPercent(change?.ratio), year, "", populationMetadata],
         ...mappedIndicators.map(({ key, label }) => [
           ...territory, label, zone[key], "", key === "transportPoints" ? transportDate : amenitiesDate, transportSource.copyright,
         ]),
@@ -146,7 +156,10 @@ export function PopulationComparison({ options, initialSelection, transportDate,
                     </Link>
                   </th>
                   <td className="py-3 pl-2 text-right tabular-nums">{formatColombianNumber(total)}</td>
-                  <td className="py-3 pl-2 text-right tabular-nums">{change === undefined ? "Sin datos" : signedNumber.format(change)}</td>
+                  <td className="py-3 pl-2 text-right tabular-nums">
+                    {change === undefined ? "Sin datos" : signedNumber.format(change.difference)}
+                    {change?.ratio !== undefined && <span className="block text-xs text-stone-600">{signedPercent.format(change.ratio)}</span>}
+                  </td>
                 </tr>;
               })}
             </tbody>
@@ -189,11 +202,14 @@ export function PopulationComparison({ options, initialSelection, transportDate,
             </table>
           </div>
           <a href={csvDownloadUrl([
-            ["Año de proyección", "Código", "Zona", "Habitantes proyectados", annualChangeLabel, "Fuente"],
-            ...years.flatMap((item) => [first, second].map((option) => [
-              item, option.code, option.name, populationProjection(option.projections, item) ?? "",
-              annualPopulationChange(option.projections, item) ?? "", populationMetadata,
-            ])),
+            ["Año de proyección", "Código", "Zona", "Habitantes proyectados", annualChangeLabel, annualPercentLabel, "Fuente"],
+            ...years.flatMap((item) => [first, second].map((option) => {
+              const change = annualPopulationChange(option.projections, item);
+              return [
+                item, option.code, option.name, populationProjection(option.projections, item) ?? "",
+                change?.difference ?? "", csvPercent(change?.ratio), populationMetadata,
+              ];
+            })),
           ])} download={`serie-poblacion-medellin-${firstCode}-${secondCode}.csv`}
             className="mt-3 inline-block text-sm font-medium text-emerald-900 underline underline-offset-4">
             Descargar serie anual en CSV
