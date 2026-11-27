@@ -12,7 +12,7 @@ test("abre el mapa y la fuente de Bogotá desde el directorio nacional", async (
   await expect(page.getByRole("link", { name: "Datos abiertos de Bogotá" })).toHaveAttribute("href", "https://datosabiertos.bogota.gov.co/");
   const toggle = page.getByRole("checkbox", { name: "Estaciones troncales de TransMilenio (145)" });
   await expect(toggle).toBeChecked();
-  await expect(page.locator(".city-transit-stop").first()).toBeVisible();
+  await expect(page.locator(".city-transit-stop")).toHaveCount(145);
   await toggle.uncheck();
   await expect(page.locator(".city-transit-stop")).toHaveCount(0);
 });

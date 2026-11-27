@@ -10,8 +10,8 @@ export default function CityMap({ center, stations }: { center: readonly [number
     <MapContainer center={[...center]} zoom={12} minZoom={9} scrollWheelZoom={false} className="h-full w-full">
       <OpenStreetMapTiles />
       {stations?.map(({ id, name, address, lat, lon, works }) => (
-        <CircleMarker key={id} center={[lat, lon]} radius={5}
-          pathOptions={{ className: "city-transit-stop", color: "#065f46", weight: 2, fillColor: "#fff", fillOpacity: 0.95 }}>
+        <CircleMarker key={id} center={[lat, lon]} radius={5} className="city-transit-stop"
+          pathOptions={{ color: "#065f46", weight: 2, fillColor: "#fff", fillOpacity: 0.95 }}>
           <Popup>
             <strong>{name}</strong>
             {address && <div>{address}</div>}
