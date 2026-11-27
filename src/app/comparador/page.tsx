@@ -38,7 +38,7 @@ export default async function ComparisonPage({ searchParams }: {
         <Link href="/" className="underline underline-offset-4">Inicio</Link>
         <Link href="/mapa" className="underline underline-offset-4">Mapa</Link>
       </nav>
-      <h1 className="mb-2 mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Comparar población</h1>
+      <h1 className="mb-2 mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Comparar población</h1>
       <p className="mb-6 max-w-prose text-sm text-stone-700">
         Elige dos comunas o corregimientos de Medellín y un año de la serie DANE–Medellín de 2020.
       </p>

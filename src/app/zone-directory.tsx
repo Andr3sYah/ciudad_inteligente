@@ -21,9 +21,9 @@ export function ZoneDirectory({ groups }: { groups: ZoneGroup[] }) {
 
   return (
     <>
-      <label htmlFor="zone-directory-search" className="mt-4 block text-sm font-semibold">Buscar zona</label>
+      <label htmlFor="zone-directory-search" className="block text-sm font-semibold text-emerald-950">Buscar zona</label>
       <input id="zone-directory-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
-        className="mt-2 w-full max-w-sm rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+        className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-emerald-800"
         placeholder="Nombre o código" />
       <p role="status" className="mt-2 text-sm text-stone-700">
         {search && (count === 0 ? "No hay zonas que coincidan con la búsqueda." : count === 1 ? "1 zona encontrada" : count + " zonas encontradas")}

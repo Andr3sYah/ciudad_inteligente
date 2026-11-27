@@ -13,7 +13,7 @@ export default function SecurityPage() {
         <Link href="/" className="underline underline-offset-4">Inicio</Link>
         <Link href="/mapa" className="underline underline-offset-4">Mapa</Link>
       </nav>
-      <h1 className="mb-2 mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Seguridad en Medellín</h1>
+      <h1 className="mb-2 mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Seguridad en Medellín</h1>
       <p className="mb-6 max-w-prose text-sm text-stone-700">
         Casos registrados para todo el municipio. El último año disponible en esta serie es {latestYear}.
       </p>
