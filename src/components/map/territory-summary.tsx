@@ -58,6 +58,32 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
       {properties.updatedAt && (
         <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(properties.updatedAt))}</p>
       )}
+      {(homicides || residentialTheft || poverty !== undefined) && (
+        <section aria-label="Seguridad y condiciones de vida" className="mt-3 rounded-lg border border-emerald-200 bg-white/75 p-3">
+          {(homicides || residentialTheft) && (
+            <>
+              <h3 className="font-semibold">Seguridad y convivencia</h3>
+              <ul className="mt-1 space-y-1 text-xs leading-relaxed">
+                {homicides && <li><strong>{homicides[1]} homicidios registrados en 2026</strong> · {homicides[0]} en 2025</li>}
+                {residentialTheft && <li><strong>{residentialTheft[1]} denuncias de hurto a residencias en 2026</strong> · {residentialTheft[0]} en 2025</li>}
+              </ul>
+              <p className="mt-1 text-xs text-stone-600">
+                Del 1 de enero al 9 de octubre de cada año.{" "}
+                <a className="underline" href={homicideSource}>Balance SISC · semana 41</a>.
+              </p>
+            </>
+          )}
+          {poverty !== undefined && (
+            <div className={homicides || residentialTheft ? "mt-2 border-t border-emerald-100 pt-2" : undefined}>
+              <h3 className="font-semibold">Pobreza multidimensional · 2025</h3>
+              <p className="mt-1 text-xs leading-relaxed">
+                <strong>{formatColombianNumber(poverty)} %.</strong> El índice recoge privaciones en vivienda, educación, salud y trabajo.{" "}
+                <a className="underline" href={livingConditionsSource}>Encuesta de Calidad de Vida · informe oficial</a>.
+              </p>
+            </div>
+          )}
+        </section>
+      )}
       <div className="mt-3 border-t border-emerald-200 pt-3">
         <h3 className="font-semibold">Población</h3>
         {properties.projections && (
@@ -135,27 +161,8 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
         <summary className="cursor-pointer font-semibold">Datos para conocer la zona</summary>
         <dl className="mt-2 space-y-3 text-xs leading-relaxed text-stone-700">
           <div>
-            <dt className="font-semibold">Pobreza multidimensional · 2025</dt>
-            <dd>{poverty === undefined ? "Sin dato para este límite territorial." : (
-              <><strong>{formatColombianNumber(poverty)} %.</strong> El índice recoge privaciones en vivienda, educación, salud y trabajo.</>
-            )}{" "}<a className="underline" href={livingConditionsSource}>Encuesta de Calidad de Vida · informe oficial</a>.</dd>
-          </div>
-          <div>
             <dt className="font-semibold">Seguridad y convivencia</dt>
             <dd>
-              {homicides && (
-                <p className="mb-1">
-                  <strong>{homicides[1]} homicidios registrados en 2026</strong> y {homicides[0]} en 2025,
-                  del 1 de enero al 9 de octubre de cada año.{" "}
-                  <a className="underline" href={homicideSource}>Balance SISC · semana 41</a>.
-                </p>
-              )}
-              {residentialTheft && (
-                <p className="mb-1">
-                  <strong>{residentialTheft[1]} denuncias de hurto a residencias en 2026</strong> y {residentialTheft[0]} en 2025,
-                  del 1 de enero al 9 de octubre de cada año.
-                </p>
-              )}
               <a className="underline" href="https://www.medellin.gov.co/es/secretaria-seguridad/sisc/">Balances oficiales por comuna y corregimiento</a>.</dd>
           </div>
           <div>
