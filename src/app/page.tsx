@@ -45,7 +45,7 @@ export default function Home() {
         </div>
         <figure className="relative aspect-[16/10] overflow-hidden rounded-[1.4rem] bg-emerald-900 md:aspect-[6/5]">
           <Image src="/medellin-valle.webp" fill preload sizes="(min-width: 1280px) 640px, (min-width: 768px) 52vw, 100vw"
-            className="object-cover" alt="Ilustración del Valle de Aburrá con edificios de ladrillo y una cabina del Metrocable entre las montañas" />
+            className="object-cover object-right" alt="Ilustración del Valle de Aburrá con edificios de ladrillo y una cabina del Metrocable entre las montañas" />
           <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#f9f6ee] px-3 py-1.5 text-xs font-semibold text-emerald-950 sm:bottom-4 sm:left-4">
             Valle de Aburrá · Ilustración
           </figcaption>
