@@ -1,4 +1,20 @@
 import { expect, test } from "@playwright/test";
+import { populationMetadata, sourceLicense, type TerritoryCollection } from "../../src/config/map";
+
+test("la API pública entrega las 21 zonas de referencia con su fuente y licencia", { tag: "@release-smoke" }, async ({ request }) => {
+  const response = await request.get("/api/territories");
+  await expect(response).toBeOK();
+  const collection: TerritoryCollection = await response.json();
+  expect(collection.type).toBe("FeatureCollection");
+  const reference = collection.features.filter(({ properties }) => properties.sourceUrl === populationMetadata);
+  expect(reference.filter(({ properties }) => properties.kind === "comuna")).toHaveLength(16);
+  expect(reference.filter(({ properties }) => properties.kind === "corregimiento")).toHaveLength(5);
+  expect(new Set(reference.map(({ properties }) => properties.kind + ":" + properties.code)).size).toBe(21);
+  for (const { properties } of reference) {
+    expect(properties.licenseUrl).toBe(sourceLicense);
+    expect(properties.projections).toHaveLength(13);
+  }
+});
 
 test("la versión pública permite consultar una ficha, exportar y leer la serie municipal", { tag: "@release-smoke" }, async ({ page }) => {
   await page.goto("/");
