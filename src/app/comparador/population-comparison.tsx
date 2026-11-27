@@ -41,19 +41,29 @@ function csvPercent(ratio: number | undefined) {
   return ratio === undefined ? "" : (ratio * 100).toFixed(2);
 }
 
+function perTenThousand(count: number, population: number | undefined) {
+  return population !== undefined && population > 0 ? count * 10_000 / population : undefined;
+}
+
 function comparisonCsv(zones: PopulationOption[], year: number, transportDate: string, amenitiesDate: string) {
   const rows = [
     ["Tipo de zona", "Código", "Zona", "Indicador", "Valor", "Año de proyección", "Fecha de corte", "Fuente"],
     ...zones.flatMap((zone) => {
       const territory = [zone.kind, zone.code, zone.name];
       const change = annualPopulationChange(zone.projections, year);
+      const population = populationProjection(zone.projections, year);
       return [
-        [...territory, "Habitantes proyectados", populationProjection(zone.projections, year) ?? "", year, "", populationMetadata],
+        [...territory, "Habitantes proyectados", population ?? "", year, "", populationMetadata],
         [...territory, annualChangeLabel, change?.difference ?? "", year, "", populationMetadata],
         [...territory, annualPercentLabel, csvPercent(change?.ratio), year, "", populationMetadata],
-        ...mappedIndicators.map(({ key, label }) => [
-          ...territory, label, zone[key], "", key === "transportPoints" ? transportDate : amenitiesDate, transportSource.copyright,
-        ]),
+        ...mappedIndicators.flatMap(({ key, label }) => {
+          const date = key === "transportPoints" ? transportDate : amenitiesDate;
+          const rate = perTenThousand(zone[key], population);
+          return [
+            [...territory, label, zone[key], "", date, transportSource.copyright],
+            [...territory, label + " por cada 10.000 habitantes", rate?.toFixed(2) ?? "", year, date, transportSource.copyright],
+          ];
+        }),
       ];
     }),
   ];
@@ -238,16 +248,17 @@ export function PopulationComparison({ options, initialSelection, transportDate,
               {mappedIndicators.map(({ key, label }) => (
                 <tr key={key} className="border-b border-stone-100">
                   <th scope="row" className="py-2 font-medium">{label}</th>
-                  {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => (
-                    <td key={option.code} className="py-2 pl-2 text-right tabular-nums">
+                  {[{ option: first, total: firstTotal }, { option: second, total: secondTotal }].map(({ option, total }) => {
+                    const rate = perTenThousand(option[key], total);
+                    return <td key={option.code} className="py-2 pl-2 text-right tabular-nums">
                       {formatColombianNumber(option[key])}
                       {showRates && (
                         <span className="block text-xs text-stone-600">
-                          {total && total > 0 ? rateNumber.format(option[key] * 10_000 / total) + " por 10.000" : "Tasa sin datos"}
+                          {rate === undefined ? "Tasa sin datos" : rateNumber.format(rate) + " por 10.000"}
                         </span>
                       )}
-                    </td>
-                  ))}
+                    </td>;
+                  })}
                 </tr>
               ))}
             </tbody>

@@ -19,7 +19,8 @@ test("descarga las cifras y fuentes de la selección en CSV", async ({ page }) =
   ]);
   expect(download.suggestedFilename()).toBe("comparacion-medellin-01-02-2018.csv");
   const csv = await readFile(await download.path(), "utf8");
-  expect(csv.trim().split("\r\n")).toHaveLength(13);
+  expect(csv.trim().split("\r\n")).toHaveLength(19);
+  expect(csv).toMatch(/"Popular","Parques con nombre por cada 10\.000 habitantes","0\.73","2018","\d{4}-\d{2}-\d{2}","https:\/\//);
   expect(csv).toContain('"Popular","Habitantes proyectados","136986","2018"');
   expect(csv).toContain('"Santa Cruz","Habitantes proyectados","113064","2018"');
   expect(csv).toContain('"Popular","Variación frente al año anterior","","2018"');
