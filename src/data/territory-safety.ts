@@ -1,4 +1,30 @@
-export const homicideSource = "https://www.medellin.gov.co/es/wp-content/uploads/2026/10/Balance-delictivo-y-operativo-semana-41-2026.pdf";
+export const territorySafetySource = "https://www.medellin.gov.co/es/wp-content/uploads/2026/10/Balance-delictivo-y-operativo-semana-41-2026.pdf";
+
+// Denuncias de hurto a personas, página 4 del balance, del 1 de enero al 9 de octubre.
+// Los totales de 18.066 y 19.077 incluyen 58 y 84 denuncias sin territorio, respectivamente.
+export const personalTheftReports: Readonly<Partial<Record<string, readonly [number, number]>>> = {
+  "comuna:01": [171, 166],
+  "comuna:02": [194, 173],
+  "comuna:03": [329, 359],
+  "comuna:04": [910, 994],
+  "comuna:05": [804, 1019],
+  "comuna:06": [350, 281],
+  "comuna:07": [739, 841],
+  "comuna:08": [410, 437],
+  "comuna:09": [789, 684],
+  "comuna:10": [4902, 5147],
+  "comuna:11": [2627, 2418],
+  "comuna:12": [690, 688],
+  "comuna:13": [329, 296],
+  "comuna:14": [2333, 2973],
+  "comuna:15": [688, 719],
+  "comuna:16": [1148, 1371],
+  "corregimiento:50": [8, 8],
+  "corregimiento:60": [187, 171],
+  "corregimiento:70": [94, 35],
+  "corregimiento:80": [173, 116],
+  "corregimiento:90": [133, 97],
+};
 
 // Balance SISC, semana 41 de 2026, sección 9 de Homicidios.
 // Casos del 1 de enero al 9 de octubre de cada año. Totales: 260 y 186.

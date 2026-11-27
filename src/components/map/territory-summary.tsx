@@ -8,7 +8,7 @@ import { formatColombianNumber } from "@/config/project";
 import { transportModes, type TransportMode, type TransportSnapshot } from "@/config/transport";
 import { buildTerritoryFacts, type TerritoryFeature } from "@/services/territory-facts";
 import { livingConditionsSource, multidimensionalPoverty2025 } from "@/data/living-conditions";
-import { homicideSource, residentialTheftReports, territorialHomicides } from "@/data/territory-safety";
+import { personalTheftReports, residentialTheftReports, territorialHomicides, territorySafetySource } from "@/data/territory-safety";
 
 const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
@@ -38,6 +38,8 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   const poverty = multidimensionalPoverty2025[territoryKey];
   const homicides = territorialHomicides[territoryKey];
   const residentialTheft = residentialTheftReports[territoryKey];
+  const personalTheft = personalTheftReports[territoryKey];
+  const hasSafety = Boolean(homicides || residentialTheft || personalTheft);
   const previous = population?.previousYear;
   const change = population && previous ? population.projected - previous.projected : undefined;
   const mappedPlaces = facts.amenities
@@ -58,23 +60,24 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
       {properties.updatedAt && (
         <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(properties.updatedAt))}</p>
       )}
-      {(homicides || residentialTheft || poverty !== undefined) && (
+      {(hasSafety || poverty !== undefined) && (
         <section aria-label="Seguridad y condiciones de vida" className="mt-3 rounded-lg border border-emerald-200 bg-white/75 p-3">
-          {(homicides || residentialTheft) && (
+          {hasSafety && (
             <>
               <h3 className="font-semibold">Seguridad y convivencia</h3>
               <ul className="mt-1 space-y-1 text-xs leading-relaxed">
                 {homicides && <li><strong>{homicides[1]} homicidios registrados en 2026</strong> · {homicides[0]} en 2025</li>}
+                {personalTheft && <li><strong>{formatColombianNumber(personalTheft[1])} denuncias de hurto a personas en 2026</strong> · {formatColombianNumber(personalTheft[0])} en 2025</li>}
                 {residentialTheft && <li><strong>{residentialTheft[1]} denuncias de hurto a residencias en 2026</strong> · {residentialTheft[0]} en 2025</li>}
               </ul>
               <p className="mt-1 text-xs text-stone-600">
                 Del 1 de enero al 9 de octubre de cada año.{" "}
-                <a className="underline" href={homicideSource}>Balance SISC · semana 41</a>.
+                <a className="underline" href={territorySafetySource}>Balance SISC · semana 41</a>.
               </p>
             </>
           )}
           {poverty !== undefined && (
-            <div className={homicides || residentialTheft ? "mt-2 border-t border-emerald-100 pt-2" : undefined}>
+            <div className={hasSafety ? "mt-2 border-t border-emerald-100 pt-2" : undefined}>
               <h3 className="font-semibold">Pobreza multidimensional · 2025</h3>
               <p className="mt-1 text-xs leading-relaxed">
                 <strong>{formatColombianNumber(poverty)} %.</strong> El índice recoge privaciones en vivienda, educación, salud y trabajo.{" "}

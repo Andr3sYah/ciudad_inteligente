@@ -27,6 +27,7 @@ test("la versión pública permite consultar una ficha, exportar y leer la serie
   const conditions = profile.getByRole("region", { name: "Seguridad y condiciones de vida" });
   await expect(conditions.getByText("24,05 %.", { exact: true })).toBeVisible();
   await expect(conditions.getByText("12 homicidios registrados en 2026", { exact: true })).toBeVisible();
+  await expect(conditions.getByRole("listitem").filter({ hasText: "166 denuncias de hurto a personas en 2026" })).toContainText("171 en 2025");
   await expect(conditions.getByText("22 denuncias de hurto a residencias en 2026", { exact: true })).toBeVisible();
   await profile.getByText("Datos para conocer la zona", { exact: true }).click();
   await expect(profile.getByRole("link", { name: "Mapas del Área Metropolitana" })).toBeVisible();
