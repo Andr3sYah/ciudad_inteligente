@@ -2,12 +2,13 @@
 
 import { geoJSON, type LatLngBoundsExpression } from "leaflet";
 import { useEffect } from "react";
-import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
+import { GeoJSON, MapContainer, useMap } from "react-leaflet";
 import { medellinBounds, type TerritoryCollection } from "@/config/map";
 
 import type { MapPoint, TransportStop } from "@/config/transport";
 import { ProximityPoint } from "./proximity-point";
 import { TransportLayer } from "./transport-layer";
+import { OpenStreetMapTiles } from "./open-street-map-tiles";
 
 type Feature = TerritoryCollection["features"][number];
 const bounds: LatLngBoundsExpression = [
@@ -36,11 +37,7 @@ export default function BaseMap({ data, selected, select, stops, selectedStop, s
 }) {
   return (
     <MapContainer bounds={bounds} minZoom={10} scrollWheelZoom={false} className={pickingPoint ? "h-full w-full !cursor-crosshair" : "h-full w-full"}>
-      <TileLayer
-        attribution={'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
+      <OpenStreetMapTiles />
       <GeoJSON
         key={data.features.map(({ properties }) => properties.kind + ":" + properties.code).join(",")}
         data={data}

@@ -9,6 +9,7 @@ export default function MapPage() {
       <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-stone-300 py-4">
         <Link href="/" className="font-semibold text-emerald-950">Ciudad Inteligente</Link>
         <nav aria-label="Navegación principal" className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-emerald-950">
+          <Link href="/ciudades" className="hover:underline">Ciudades de Colombia</Link>
           <Link href="/zonas" className="hover:underline">Directorio de zonas</Link>
           <Link href="/comparador" className="hover:underline">Comparar población</Link>
           <Link href="/seguridad" className="hover:underline">Cifras de seguridad</Link>

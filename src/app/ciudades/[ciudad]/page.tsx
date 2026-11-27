@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { additionalCities } from "@/config/cities";
+import { CityMapPanel } from "../city-map-panel";
+
+type CityPageProps = { params: Promise<{ ciudad: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return additionalCities.map(({ slug }) => ({ ciudad: slug }));
+}
+
+export async function generateMetadata({ params }: CityPageProps) {
+  const { ciudad } = await params;
+  const city = additionalCities.find(({ slug }) => slug === ciudad);
+  return city ? { title: `Mapa de ${city.name}` } : {};
+}
+
+export default async function CityPage({ params }: CityPageProps) {
+  const { ciudad } = await params;
+  const city = additionalCities.find(({ slug }) => slug === ciudad);
+  if (!city) notFound();
+
+  return (
+    <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9">
+      <Link href="/ciudades" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Ciudades de Colombia</Link>
+      <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Mapa de {city.name}</h1>
+      <CityMapPanel name={city.name} center={city.center} />
+      <section aria-labelledby="city-coverage" className="mt-5">
+        <h2 id="city-coverage" className="font-editorial text-2xl text-emerald-950">Datos disponibles</h2>
+        <p className="mt-2 text-sm text-stone-700">Consulta el mapa base y las fuentes de la ciudad. Las fichas con indicadores por zona están disponibles en Medellín.</p>
+        <a href={city.dataUrl} className="mt-2 inline-block text-sm font-semibold text-emerald-950 underline underline-offset-4">Datos abiertos de {city.name}</a>
+      </section>
+    </main>
+  );
+}
