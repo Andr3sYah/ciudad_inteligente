@@ -91,6 +91,7 @@ test("compara dos zonas verificadas de forma pública y cambia el año", async (
   await expect(history.getByRole("row")).toHaveCount(14);
   await expect(history.getByRole("row", { name: /2018/ })).toContainText("113.064");
   await expect(history.getByRole("row", { name: /2030/ })).toContainText("164.029");
+  await chart.getByRole("button", { name: "2030" }).click();
   await page.getByRole("link", { name: "Popular", exact: true }).click();
   const territory = page.getByRole("region", { name: "Ficha territorial" });
   await expect(territory.getByRole("heading", { name: "Popular" })).toBeVisible();
