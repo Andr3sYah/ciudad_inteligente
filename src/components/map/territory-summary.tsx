@@ -9,7 +9,7 @@ import { transportModes, type TransportMode, type TransportSnapshot } from "@/co
 import { buildTerritoryFacts, type TerritoryFeature } from "@/services/territory-facts";
 import { livingConditionsSource, multidimensionalPoverty2025 } from "@/data/living-conditions";
 import { personalTheftReports, residentialTheftReports, territorialHomicides, territorySafetySource } from "@/data/territory-safety";
-import { NeighborhoodNoise } from "./neighborhood-noise";
+import { communeNoiseNames, NeighborhoodNoise } from "./neighborhood-noise";
 
 const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
@@ -36,6 +36,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
   const facts = buildTerritoryFacts(feature, year, transport, amenities ?? undefined);
   const population = facts.population;
   const territoryKey = properties.kind + ":" + properties.code;
+  const noiseNames = properties.kind === "comuna" ? communeNoiseNames[properties.code] : undefined;
   const poverty = multidimensionalPoverty2025[territoryKey];
   const homicides = territorialHomicides[territoryKey];
   const residentialTheft = residentialTheftReports[territoryKey];
@@ -61,7 +62,7 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
       {properties.updatedAt && (
         <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(properties.updatedAt))}</p>
       )}
-      {territoryKey === "comuna:09" && <NeighborhoodNoise />}
+      {noiseNames && <NeighborhoodNoise key={territoryKey} code={properties.code} names={noiseNames} />}
       {(hasSafety || poverty !== undefined) && (
         <section aria-label="Seguridad y condiciones de vida" className="mt-3 rounded-lg border border-emerald-200 bg-white/75 p-3">
           {hasSafety && (
