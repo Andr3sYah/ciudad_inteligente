@@ -15,6 +15,16 @@ export const communeNoiseNames: Readonly<Partial<Record<string, readonly string[
     "Santa Cruz", "Andalucía", "La Francia", "La Frontera", "La Isla", "La Rosa", "Moscú No 1",
     "Pablo VI", "Playón de Los Comuneros", "Villa Del Socorro", "Villa Niza",
   ],
+  "03": [
+    "La Salle", "Campo Valdés No 2", "El Pomar", "El Raizal", "La Cruz", "Las Granjas",
+    "Manrique Central No 2", "Manrique Oriental", "Maria Cano Carambolas", "Oriente",
+    "San Jose La Cima No 1", "San Jose La Cima No 2", "Santa Inés", "Versalles No 1", "Versalles No 2",
+  ],
+  "04": [
+    "Aranjuez", "Berlín", "Bermejal Los Álamos", "Brasilia", "Campo Valdés No 1", "La Piñuela",
+    "Las Esmeraldas", "Manrique Central No 1", "Miranda", "Moravia", "Palermo",
+    "San Isidro", "San Pedro", "Sevilla",
+  ],
   "09": [
     "Buenos Aires", "Alejandro Echavarria", "Asomadera No 1", "Asomadera No 2", "Asomadera No 3",
     "Barrios de Jesus", "Bombona No 2", "Caicedo", "Cataluña", "El Salvador", "Gerona", "Juan Pablo II",

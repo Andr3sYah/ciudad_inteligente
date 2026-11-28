@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("conserva los sectores numerados en su comuna", async ({ page }) => {
+  await page.goto("/mapa?zona=comuna%3A03");
+  const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
+  const manrique = noise.getByLabel("Barrio de la Comuna 3");
+  await expect(manrique.getByRole("option")).toHaveCount(15);
+  await manrique.selectOption("Manrique Central No 2");
+  await expect(noise.getByText("63,09 dB(A)")).toBeVisible();
+  await expect(manrique.getByRole("option", { name: "Campo Valdés No 1", exact: true })).toHaveCount(0);
+  await page.getByRole("region", { name: "Explorar territorios" }).getByRole("button", { name: "Aranjuez", exact: true }).click();
+  const aranjuez = noise.getByLabel("Barrio de la Comuna 4");
+  await expect(aranjuez.getByRole("option")).toHaveCount(14);
+  await aranjuez.selectOption("Manrique Central No 1");
+  await expect(noise.getByText("62,92 dB(A)")).toBeVisible();
+});
+
 test("distingue Aldea Pablo VI de Pablo VI en las fichas del mapa", async ({ page }) => {
   await page.goto("/mapa?zona=comuna%3A01");
   const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
