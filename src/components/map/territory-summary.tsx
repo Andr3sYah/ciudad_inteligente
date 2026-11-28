@@ -14,11 +14,13 @@ import { communeNoiseNames, NeighborhoodNoise } from "./neighborhood-noise";
 const amenityCategories = Object.keys(amenityKinds) as AmenityKind[];
 const modes = Object.keys(transportModes) as TransportMode[];
 
-export function TerritorySummary({ feature, year, onYearChange, transport }: {
+export function TerritorySummary({ feature, year, onYearChange, transport, noiseNeighborhood, onNoiseNeighborhoodChange }: {
   feature: TerritoryFeature;
   year: number;
   onYearChange: (year: number) => void;
   transport: TransportSnapshot;
+  noiseNeighborhood?: string;
+  onNoiseNeighborhoodChange: (name: string) => void;
 }) {
   const { properties } = feature;
   const [amenities, setAmenities] = useState<AmenitySnapshot | null>();
@@ -62,7 +64,8 @@ export function TerritorySummary({ feature, year, onYearChange, transport }: {
       {properties.updatedAt && (
         <p className="mt-1">Datos del {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(properties.updatedAt))}</p>
       )}
-      {noiseNames && <NeighborhoodNoise key={territoryKey} code={properties.code} names={noiseNames} />}
+      {noiseNames && <NeighborhoodNoise code={properties.code} names={noiseNames}
+        neighborhood={noiseNeighborhood} onNeighborhoodChange={onNoiseNeighborhoodChange} />}
       {(hasSafety || poverty !== undefined) && (
         <section aria-label="Seguridad y condiciones de vida" className="mt-3 rounded-lg border border-emerald-200 bg-white/75 p-3">
           {hasSafety && (

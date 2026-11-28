@@ -1,5 +1,18 @@
 import { expect, test } from "@playwright/test";
 
+test("recupera el barrio de ruido desde el enlace y lo limpia al cambiar de comuna", async ({ page }) => {
+  await page.goto("/mapa?zona=comuna%3A09");
+  const selector = page.getByLabel("Barrio de la Comuna 9");
+  await selector.selectOption("Ocho de Marzo");
+  await expect(page).toHaveURL(/barrioRuido=Ocho\+de\+Marzo/);
+  await page.reload();
+  await expect(selector).toHaveValue("Ocho de Marzo");
+  await expect(page.getByText("54,07 dB(A)")).toBeVisible();
+  await page.getByRole("region", { name: "Explorar territorios" }).getByRole("button", { name: "Santa Cruz", exact: true }).click();
+  await expect(page.getByLabel("Barrio de la Comuna 2")).toHaveValue("Santa Cruz");
+  await expect(page).not.toHaveURL(/barrioRuido=/);
+});
+
 test("abre el selector de ruido en Villa Hermosa, San Javier, Guayabal y Belén", async ({ page }) => {
   for (const [code, count, startingNeighborhood] of [
     ["08", 18, "Villa Hermosa"],

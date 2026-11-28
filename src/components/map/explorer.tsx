@@ -54,6 +54,7 @@ export default function Explorer() {
   const [projectionYear, setProjectionYear] = useState(() => resolvePopulationYear(undefined));
   const [kind, setKind] = useState<TerritoryKind>("comuna");
   const [selected, setSelected] = useState<TerritoryCollection["features"][number]>();
+  const [noiseNeighborhood, setNoiseNeighborhood] = useState<string>();
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/territories", { signal: controller.signal })
@@ -72,6 +73,7 @@ export default function Explorer() {
         setKind(linkedZone?.properties.kind ?? linkedKind ?? "comuna");
         setQuery(params.get("buscar") ?? "");
         setSelected(linkedZone);
+        setNoiseNeighborhood(linkedZone ? params.get("barrioRuido") ?? undefined : undefined);
         setStatus("ready");
       })
       .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
@@ -89,7 +91,17 @@ export default function Explorer() {
   function selectZone(feature: TerritoryFeature) {
     setSelected(feature);
     setSelectedStop(undefined);
-    updateMapUrl({ zona: zoneKey(feature) });
+    if (selected && zoneKey(selected) === zoneKey(feature)) {
+      updateMapUrl({ zona: zoneKey(feature) });
+    } else {
+      setNoiseNeighborhood(undefined);
+      updateMapUrl({ zona: zoneKey(feature), barrioRuido: null });
+    }
+  }
+
+  function changeNoiseNeighborhood(name: string) {
+    setNoiseNeighborhood(name);
+    updateMapUrl({ barrioRuido: name });
   }
 
   function changeProjectionYear(year: number) {
@@ -105,7 +117,8 @@ export default function Explorer() {
   function changeKind(value: TerritoryKind) {
     setKind(value);
     setSelected(undefined);
-    updateMapUrl({ tipo: value === "comuna" ? null : value, zona: null });
+    setNoiseNeighborhood(undefined);
+    updateMapUrl({ tipo: value === "comuna" ? null : value, zona: null, barrioRuido: null });
   }
 
   return (
@@ -136,8 +149,9 @@ export default function Explorer() {
             visible.features.length === 0 ? (query.trim() ? "No hay territorios que coincidan con la búsqueda." : "No hay límites publicados para este tipo de territorio.") :
             visible.features.length === 1 ? "1 territorio" : new Intl.NumberFormat("es-CO").format(visible.features.length) + " territorios"}
         </p>
-        {current && <TerritorySummary feature={current} year={projectionYear} onYearChange={changeProjectionYear} transport={transport} />}
-        <CopyPageLink key={JSON.stringify([kind, query, projectionYear, selected && zoneKey(selected)])}
+        {current && <TerritorySummary feature={current} year={projectionYear} onYearChange={changeProjectionYear} transport={transport}
+          noiseNeighborhood={noiseNeighborhood} onNoiseNeighborhoodChange={changeNoiseNeighborhood} />}
+        <CopyPageLink key={JSON.stringify([kind, query, projectionYear, selected && zoneKey(selected), noiseNeighborhood])}
           label="Copiar enlace del mapa" disabled={status !== "ready"} />
         {visible.features.length > 0 && (
           <ul className="max-h-48 overflow-y-auto lg:max-h-64">

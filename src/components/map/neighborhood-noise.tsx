@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { noiseReportUrl } from "@/config/noise";
 import noise from "@/data/medellin-noise-2022.json";
 
@@ -88,9 +88,14 @@ export const communeNoiseNames: Readonly<Partial<Record<string, readonly string[
 };
 const level = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function NeighborhoodNoise({ code, names }: { code: string; names: readonly string[] }) {
+export function NeighborhoodNoise({ code, names, neighborhood, onNeighborhoodChange }: {
+  code: string;
+  names: readonly string[];
+  neighborhood?: string;
+  onNeighborhoodChange: (name: string) => void;
+}) {
   const id = useId();
-  const [selected, setSelected] = useState(names[0]);
+  const selected = neighborhood && names.includes(neighborhood) ? neighborhood : names[0];
   const matches = noise.filter(({ name }) => name === selected);
   const reading = matches.length === 1 ? matches[0] : undefined;
 
@@ -98,7 +103,7 @@ export function NeighborhoodNoise({ code, names }: { code: string; names: readon
     <section aria-labelledby={id + "-title"} className="mt-3 border-t border-emerald-200 pt-3">
       <h3 id={id + "-title"} className="font-semibold">Ruido ambiental por barrio</h3>
       <label htmlFor={id} className="mt-2 block text-xs font-medium">Barrio de la Comuna {Number(code)}</label>
-      <select id={id} value={selected} onChange={(event) => setSelected(event.target.value)}
+      <select id={id} value={selected} onChange={(event) => onNeighborhoodChange(event.target.value)}
         className="mt-1 w-full rounded-lg border border-emerald-200 bg-white px-2 py-2 text-sm">
         {names.map((name) => <option key={name}>{name}</option>)}
       </select>
