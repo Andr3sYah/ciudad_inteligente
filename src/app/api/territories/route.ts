@@ -7,13 +7,13 @@ type BoundaryRow = Omit<TerritoryFeature["properties"], "updatedAt"> & Pick<Terr
 let pool: Pool | undefined;
 const featureKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
 
-function territoryResponse(data: TerritoryCollection, maxAge = 60) {
-  return Response.json(data, { headers: { "Cache-Control": "public, max-age=" + maxAge + ", s-maxage=" + maxAge } });
+function territoryResponse(data: TerritoryCollection, maxAge = 60, sharedMaxAge = maxAge) {
+  return Response.json(data, { headers: { "Cache-Control": "public, max-age=" + maxAge + ", s-maxage=" + sharedMaxAge } });
 }
 
 export async function GET() {
   const connection = process.env.DATABASE_URL?.trim();
-  if (!connection) return territoryResponse(populationReference);
+  if (!connection) return territoryResponse(populationReference, 300, 86_400);
 
   pool ??= new Pool({
     connectionString: connection,

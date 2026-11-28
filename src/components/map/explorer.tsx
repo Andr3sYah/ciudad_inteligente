@@ -7,7 +7,6 @@ import { matchesTerritory, resolvePopulationYear, territoryKinds, type Territory
 
 import transportData from "../../../public/datos/transport-osm.json";
 import type { MapPoint, TransportMode, TransportSnapshot, TransportStop } from "@/config/transport";
-import { TerritorySummary } from "./territory-summary";
 import { TransportControls } from "./transport-controls";
 
 const transport = transportData as TransportSnapshot;
@@ -15,6 +14,11 @@ const transport = transportData as TransportSnapshot;
 const BaseMap = dynamic(() => import("./base-map"), {
   ssr: false,
   loading: () => <p className="p-5 text-sm text-stone-700">Cargando mapa…</p>,
+});
+
+const TerritorySummary = dynamic(() => import("./territory-summary").then((module) => module.TerritorySummary), {
+  ssr: false,
+  loading: () => <p className="text-sm text-stone-700">Cargando ficha…</p>,
 });
 
 const empty: TerritoryCollection = { type: "FeatureCollection", features: [] };
