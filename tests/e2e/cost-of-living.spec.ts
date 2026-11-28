@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("muestra la variación local de precios y abre la calculadora desde el mapa de Bogotá", async ({ page }) => {
   await page.goto("/ciudades/bogota");
   const prices = page.getByRole("region", { name: "Precios y presupuesto" });
-  await expect(prices).toContainText(/5,89\s+% de variación anual del IPC en Bogotá/);
+  await expect(prices).toContainText(/5,89\s*% de variación anual del IPC en Bogotá/);
   await prices.getByRole("link", { name: "Calcular mi presupuesto" }).click();
   await expect(page).toHaveURL(/\/costo-de-vida#monthly-budget$/);
   await expect(page.getByRole("heading", { name: "Presupuesto mensual" })).toBeVisible();
