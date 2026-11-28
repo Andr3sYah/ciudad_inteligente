@@ -23,7 +23,8 @@ async function findBand(layer: 1 | 3, lat: number, lon: number): Promise<Band> {
     const result = await response.json();
     if (result.error || result.exceededTransferLimit || !Array.isArray(result.features)) return { status: "unavailable" };
     if (!result.features.length) return { status: "outside" };
-    const labels = new Set(result.features.map((feature: { attributes?: { rango?: unknown } }) => bandLabel(feature?.attributes?.rango)));
+    const features: { attributes?: { rango?: unknown } }[] = result.features;
+    const labels = new Set(features.map((feature) => bandLabel(feature?.attributes?.rango)));
     const label = labels.size === 1 ? [...labels][0] : undefined;
     return label ? { status: "available", label } : { status: "unavailable" };
   } catch {
