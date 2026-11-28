@@ -16,7 +16,7 @@ export default function NoisePage() {
       <section aria-labelledby="noise-method" className="mt-6 max-w-prose border-t border-stone-300 pt-4 text-sm leading-relaxed text-stone-700">
         <h2 id="noise-method" className="font-semibold text-emerald-950">Cómo leer estas cifras</h2>
         <p className="mt-1">Gdn y Gnight resumen la exposición al ruido ambiental en un indicador por barrio para cada periodo. El modelo incluye tráfico, transporte férreo, aeropuerto e industria. La exposición puede variar entre calles y dentro de una vivienda. Para bares y otros comercios se requieren mediciones específicas.</p>
-        <p className="mt-1">La consulta reproduce los 271 registros visibles en la tabla. Los valores de 0,00 se muestran como «Sin dato» para evitar interpretarlos como silencio.</p>
+        <p className="mt-1">La consulta muestra 270 registros territoriales de la tabla. El total distrital está en el informe. Los valores de 0,00 se muestran como «Sin dato» para evitar interpretarlos como silencio.</p>
         <a className="mt-2 inline-block font-medium underline underline-offset-4" href={noiseReportUrl + "#page=30"}>Informe oficial · tabla 7</a>
       </section>
     </main>

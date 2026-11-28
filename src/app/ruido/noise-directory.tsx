@@ -6,15 +6,48 @@ import { noiseReportUrl } from "@/config/noise";
 import noise from "@/data/medellin-noise-2022.json";
 
 const level = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const ordered = [...noise].sort((a, b) => a.name.localeCompare(b.name, "es-CO"));
+const ordered = noise.filter(({ name }) => name !== "Total").sort((a, b) => a.name.localeCompare(b.name, "es-CO"));
 const repeatedNames = new Set(ordered.filter((row, index) => row.name === ordered[index - 1]?.name).map(({ name }) => name));
+type NoiseRow = (typeof noise)[number];
+
+function rowKey({ name, page }: NoiseRow) {
+  return name + ":" + page;
+}
+
+function showLevel(value: number) {
+  return value > 0 ? level.format(value) : "Sin dato";
+}
 
 export function NoiseDirectory() {
   const [query, setQuery] = useState("");
+  const [comparison, setComparison] = useState<NoiseRow[]>([]);
   const rows = ordered.filter(({ name }) => matchesTerritory({ name, code: "" }, query));
 
   return (
     <section aria-label="Indicadores por barrio" className="mt-6 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
+      {comparison.length > 0 && (
+        <section aria-labelledby="noise-comparison-title" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 sm:p-4">
+          <h2 id="noise-comparison-title" className="font-semibold text-emerald-950">Comparación de ruido</h2>
+          {comparison.length === 1 && <p className="mt-1 text-sm text-stone-700">Busca y agrega otro barrio para comparar.</p>}
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {comparison.map((row) => (
+              <div key={rowKey(row)} className="rounded-lg bg-white p-3 text-sm">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <a className="font-semibold underline underline-offset-2" href={noiseReportUrl + "#page=" + row.page}>
+                    {row.name}{repeatedNames.has(row.name) && " · PDF pág. " + row.page}
+                  </a>
+                  <button type="button" className="text-xs underline" aria-label={"Quitar " + row.name + " de la comparación"}
+                    onClick={() => setComparison((current) => current.filter((item) => rowKey(item) !== rowKey(row)))}>Quitar</button>
+                </div>
+                <dl className="mt-2 grid grid-cols-2 gap-2">
+                  <div><dt>Día</dt><dd className="font-semibold">{showLevel(row.day)}{row.day > 0 && " dB(A)"}</dd></div>
+                  <div><dt>Noche</dt><dd className="font-semibold">{showLevel(row.night)}{row.night > 0 && " dB(A)"}</dd></div>
+                </dl>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <label htmlFor="noise-neighborhood" className="block text-sm font-semibold text-emerald-950">Buscar barrio</label>
       <input id="noise-neighborhood" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
         placeholder="Ej. Carlos E. Restrepo" className="mt-2 w-full max-w-md rounded-lg border border-stone-300 px-3 py-2 text-base" />
@@ -33,17 +66,23 @@ export function NoiseDirectory() {
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
-              {rows.map(({ name, day, night, page }) => (
-                <tr key={name + ":" + page}>
+              {rows.map((row) => {
+                const { name, day, night, page } = row;
+                const selected = comparison.some((item) => rowKey(item) === rowKey(row));
+                return <tr key={rowKey(row)}>
                   <th scope="row" className="py-2 text-left font-medium">
                     <a className="underline decoration-stone-300 underline-offset-2" href={noiseReportUrl + "#page=" + page}>
                       {name}{repeatedNames.has(name) && <span className="ml-1 text-xs text-stone-600">· PDF pág. {page}</span>}
                     </a>
+                    <button type="button" disabled={selected || comparison.length === 2}
+                      aria-label={"Agregar " + name + (repeatedNames.has(name) ? " (PDF pág. " + page + ")" : "") + " a la comparación"}
+                      className="mt-1 block text-xs font-normal text-emerald-800 underline disabled:text-stone-600 disabled:no-underline"
+                      onClick={() => setComparison((current) => [...current, row])}>{selected ? "En comparación" : "Comparar"}</button>
                   </th>
-                  <td className="px-2 py-2 text-right tabular-nums">{day > 0 ? level.format(day) : "Sin dato"}</td>
-                  <td className="px-2 py-2 text-right tabular-nums">{night > 0 ? level.format(night) : "Sin dato"}</td>
-                </tr>
-              ))}
+                  <td className="px-2 py-2 text-right tabular-nums">{showLevel(day)}</td>
+                  <td className="px-2 py-2 text-right tabular-nums">{showLevel(night)}</td>
+                </tr>;
+              })}
             </tbody>
           </table>
         </div>

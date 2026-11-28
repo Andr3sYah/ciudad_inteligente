@@ -1,5 +1,19 @@
 import { expect, test } from "@playwright/test";
 
+test("compara dos barrios aunque cambie el filtro de búsqueda", async ({ page }) => {
+  await page.goto("/ruido");
+  const search = page.getByRole("searchbox", { name: "Buscar barrio" });
+  await search.fill("Andalucía");
+  await page.getByRole("button", { name: "Agregar Andalucía a la comparación" }).click();
+  await search.fill("Ocho de Marzo");
+  await page.getByRole("button", { name: "Agregar Ocho de Marzo a la comparación" }).click();
+  const comparison = page.getByRole("region", { name: "Comparación de ruido" });
+  await expect(comparison).toContainText("57,31 dB(A)");
+  await expect(comparison).toContainText("54,07 dB(A)");
+  await comparison.getByRole("button", { name: "Quitar Andalucía de la comparación" }).click();
+  await expect(comparison).not.toContainText("Andalucía");
+});
+
 test("recupera el barrio de ruido desde el enlace y lo limpia al cambiar de comuna", async ({ page }) => {
   await page.goto("/mapa?zona=comuna%3A09");
   const selector = page.getByLabel("Barrio de la Comuna 9");
