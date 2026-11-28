@@ -1,5 +1,14 @@
 import { expect, test } from "@playwright/test";
 
+test("agrupa Envigado e Itagüí en Antioquia y muestra información ambiental local", async ({ page }) => {
+  await page.goto("/ciudades");
+  const antioquia = page.getByRole("region", { name: "Antioquia" });
+  await expect(antioquia.getByRole("link", { name: /^Envigado/ })).toBeVisible();
+  await antioquia.getByRole("link", { name: /^Itagüí/ }).click();
+  await expect(page.getByRole("heading", { name: "Mapa de Itagüí" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Calidad del aire en 2025" })).toContainText("Casa de Justicia");
+});
+
 test("consulta una banda de ruido y distingue la cobertura por periodo", async ({ page, request }) => {
   expect((await request.get("/api/ruido/bogota?lat=&lon=-74")).status()).toBe(400);
   expect((await request.get("/api/ruido/bogota?lat=4.711&lon=-74.0721&jornada=otra")).status()).toBe(400);

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { additionalCities } from "@/config/cities";
 import bogotaStations from "@/data/bogota-transmilenio.json";
+import { airQualityArchive, airQualityObservations } from "@/data/aburra-air-2025";
 import { CityMapPanel } from "../city-map-panel";
 
 type CityPageProps = { params: Promise<{ ciudad: string }> };
@@ -22,16 +23,30 @@ export default async function CityPage({ params }: CityPageProps) {
   const { ciudad } = await params;
   const city = additionalCities.find(({ slug }) => slug === ciudad);
   if (!city) notFound();
+  const air = airQualityObservations[city.slug];
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9">
       <Link href="/ciudades" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Ciudades de Colombia</Link>
       <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Mapa de {city.name}</h1>
       <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
+      {air && (
+        <section aria-labelledby="local-air" className="mt-5 border-t border-stone-300 pt-4">
+          <h2 id="local-air" className="font-editorial text-2xl text-emerald-950">Calidad del aire en 2025</h2>
+          <p className="mt-2 max-w-prose text-sm text-stone-800">{air}</p>
+          <p className="mt-1 text-sm text-stone-600">PM2,5 son partículas finas. La comparación corresponde a estaciones de monitoreo.</p>
+          <a href={airQualityArchive} className="mt-2 inline-block text-sm font-semibold underline underline-offset-4">Informe anual 2025 del Área Metropolitana · figura 70</a>
+        </section>
+      )}
       <section aria-labelledby="city-coverage" className="mt-5">
         <h2 id="city-coverage" className="font-editorial text-2xl text-emerald-950">Datos disponibles</h2>
         <p className="mt-2 text-sm text-stone-700">Consulta el mapa base y las fuentes de la ciudad. Las fichas con indicadores por zona están disponibles en Medellín.</p>
-        <a href={city.dataUrl} className="mt-2 inline-block text-sm font-semibold text-emerald-950 underline underline-offset-4">Datos abiertos de {city.name}</a>
+        <a href={city.dataUrl} className="mt-2 inline-block text-sm font-semibold text-emerald-950 underline underline-offset-4">
+          {city.slug === "envigado" ? "Visor geográfico de Envigado" : "Datos abiertos de " + city.name}
+        </a>
+        {air && <p className="mt-2 text-sm text-stone-700">
+          <a className="underline underline-offset-4" href="https://www.metropol.gov.co/area-metropolitana/Pages/Aire/Acciones-%20por-el-territorio/Mapas_de_ruido.aspx">Mapas de ruido de 2022 del Área Metropolitana</a>.
+        </p>}
         {city.slug === "bogota" && (
           <p className="mt-2 text-sm text-stone-700">
             Estaciones existentes y operativas según el registro, incluidas las que tienen obras.{" "}
