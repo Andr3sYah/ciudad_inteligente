@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("abre el selector de ruido en Villa Hermosa, San Javier, Guayabal y Belén", async ({ page }) => {
+  for (const [code, count, startingNeighborhood] of [
+    ["08", 18, "Villa Hermosa"],
+    ["13", 19, "San Javier No 1"],
+    ["15", 10, "Guayabal"],
+    ["16", 21, "Belén"],
+  ] as const) {
+    await page.goto("/mapa?zona=comuna%3A" + code);
+    const selector = page.getByRole("region", { name: "Ruido ambiental por barrio" }).getByLabel("Barrio de la Comuna " + Number(code));
+    await expect(selector).toHaveValue(startingNeighborhood);
+    await expect(selector.getByRole("option")).toHaveCount(count);
+  }
+  const belen = page.getByLabel("Barrio de la Comuna 16");
+  await belen.selectOption("Altavista");
+  await expect(page.getByText("Sin lectura conciliada para este barrio.")).toBeVisible();
+});
+
 test("mantiene sin asignar una lectura de ruido cuando hay dos barrios homónimos", async ({ page }) => {
   await page.goto("/mapa?zona=comuna%3A06");
   const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
