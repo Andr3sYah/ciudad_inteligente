@@ -64,10 +64,29 @@ export function MonthlyBudget() {
         {comparing && <BudgetFields label="Opción B" expenses={second} onChange={setSecond} />}
       </div>
       {hasComparison && (
-        <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-950">
-          {difference === 0 ? "Las dos opciones tienen el mismo total mensual." :
-            "La opción B cuesta $ " + formatColombianNumber(Math.abs(difference)) + " COP " + (difference > 0 ? "más" : "menos") + " al mes que la opción A."}
-        </p>
+        <div className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-950">
+          <p role="status">
+            {difference === 0 ? "Las dos opciones tienen el mismo total mensual." :
+              "La opción B cuesta $ " + formatColombianNumber(Math.abs(difference)) + " COP " + (difference > 0 ? "más" : "menos") + " al mes que la opción A."}
+          </p>
+          <details className="mt-2">
+            <summary className="cursor-pointer font-medium">Ver diferencias por gasto</summary>
+            <p className="mt-2 text-stone-700">Cada diferencia indica cuánto cambia el gasto mensual al pasar de A a B.</p>
+            <dl className="mt-2 divide-y divide-emerald-900/10">
+              {categories.map(({ key, label }) => {
+                const change = (second[key] ?? 0) - (first[key] ?? 0);
+                return (
+                  <div key={key} className="flex flex-wrap justify-between gap-x-4 py-2">
+                    <dt>{label}</dt>
+                    <dd className="tabular-nums">
+                      {change === 0 ? "Igual" : `$ ${formatColombianNumber(Math.abs(change))} COP ${change > 0 ? "más" : "menos"}`}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </details>
+        </div>
       )}
       <button type="button" onClick={() => { setFirst({}); setSecond({}); }}
         className="mt-4 text-sm font-medium text-emerald-950 underline underline-offset-4">Limpiar gastos</button>
