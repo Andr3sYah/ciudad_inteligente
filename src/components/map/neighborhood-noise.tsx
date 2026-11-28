@@ -11,6 +11,11 @@ export const communeNoiseNames: Readonly<Partial<Record<string, readonly string[
     "Barrios de Jesus", "Bombona No 2", "Caicedo", "Cataluña", "El Salvador", "Gerona", "Juan Pablo II",
     "La Milagrosa", "Loreto", "Los Cerros El Vergel", "Miraflores", "Ocho de Marzo",
   ],
+  "10": [
+    "La Candelaria", "Bombona No 1", "Boston", "Calle Nueva", "Colon", "Corazón de Jesus",
+    "El Chagualo", "Estación Villa", "Guayaquil", "Jesus Nazareno", "Las Palmas", "Los Ángeles",
+    "Perpetuo Socorro", "Prado", "San Benito", "San Diego", "Villa Nueva",
+  ],
   "11": [
     "Laureles", "Bolivariana", "Carlos E Restrepo", "Cuarta Brigada", "El Estadio", "El Velódromo",
     "Florida Nueva", "La Castellana", "Las Acacias", "Lorena", "Los Colores", "Los Conquistadores",
@@ -19,6 +24,12 @@ export const communeNoiseNames: Readonly<Partial<Record<string, readonly string[
   "12": [
     "La América", "Calasanz", "Calasanz Parte Alta", "Campo Alegre", "Cristóbal", "El Danubio",
     "Ferrini", "La Floresta", "Los Pinos", "Santa Lucia", "Santa Monica", "Santa Teresita", "Simón Bolivar",
+  ],
+  "14": [
+    "El Poblado", "Alejandria", "Altos del Poblado", "Astorga", "Barrio Colombia", "Castropol",
+    "El Castillo", "El Diamante No 2", "El Tesoro", "La Aguacatala", "La Florida", "Lalinde",
+    "Las Lomas No 1", "Las Lomas No 2", "Los Balsos No 1", "Los Balsos No 2", "Los Naranjos",
+    "Manila", "Patio Bonito", "San Lucas", "Santa Maria de Los Ángeles", "Simesa", "Villa Carlota",
   ],
 };
 const level = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

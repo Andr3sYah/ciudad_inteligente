@@ -1,5 +1,21 @@
 import { expect, test } from "@playwright/test";
 
+test("muestra las lecturas verificadas y conserva barrios con datos faltantes", async ({ page }) => {
+  await page.goto("/mapa?zona=comuna%3A14");
+  const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
+  const poblado = noise.getByLabel("Barrio de la Comuna 14");
+  await expect(poblado.getByRole("option")).toHaveCount(23);
+  await expect(noise.getByText("67,28 dB(A)")).toBeVisible();
+  await poblado.selectOption("Simesa");
+  await expect(noise.getByText("Sin lectura conciliada para este barrio.")).toBeVisible();
+  await page.getByRole("region", { name: "Explorar territorios" }).getByRole("button", { name: "La Candelaria", exact: true }).click();
+  const candelaria = noise.getByLabel("Barrio de la Comuna 10");
+  await expect(candelaria.getByRole("option")).toHaveCount(17);
+  await expect(noise.getByText("67,10 dB(A)")).toBeVisible();
+  await candelaria.selectOption("Guayaquil");
+  await expect(noise.getByText("Sin dato", { exact: true })).toHaveCount(2);
+});
+
 test("consulta los barrios de Laureles y La América desde sus fichas", async ({ page }) => {
   await page.goto("/mapa?zona=comuna%3A11");
   const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
