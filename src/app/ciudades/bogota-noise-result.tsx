@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CopyPageLink } from "@/components/copy-page-link";
 import type { MapPoint } from "@/config/transport";
 
 const source = "https://datosabiertos.bogota.gov.co/dataset/mapa-estrategico-de-ruido-";
@@ -8,9 +9,9 @@ type Band = { status: "available"; label: string } | { status: "outside" | "unav
 type Readings = { day: Band; night: Band };
 type Schedule = "ordinaria" | "dominical";
 
-export function BogotaNoiseResult({ point }: { point: MapPoint }) {
+export function BogotaNoiseResult({ point, initialSchedule }: { point: MapPoint; initialSchedule: Schedule }) {
   const { lat, lon } = point;
-  const [schedule, setSchedule] = useState<Schedule>("ordinaria");
+  const [schedule, setSchedule] = useState(initialSchedule);
   const [readings, setReadings] = useState<Readings | null>();
 
   useEffect(() => {
@@ -39,6 +40,10 @@ export function BogotaNoiseResult({ point }: { point: MapPoint }) {
           <option value="dominical">Dominical</option>
         </select>
       </label>
+      <div className="mt-3">
+        <CopyPageLink key={schedule} label="Copiar enlace del punto"
+          parameters={{ ruidoLat: lat.toFixed(6), ruidoLon: lon.toFixed(6), jornada: schedule }} />
+      </div>
       {readings === undefined && <p role="status" className="mt-2 text-sm">Consultando las capas oficiales…</p>}
       {readings === null && <p role="status" className="mt-2 text-sm">No se pudo consultar el ruido en este punto.</p>}
       {readings && (

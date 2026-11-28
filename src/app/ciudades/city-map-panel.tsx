@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { MapPoint } from "@/config/transport";
 import { formatTransportDistance, nearestTransportStops } from "@/services/transport-proximity";
@@ -8,6 +9,16 @@ import type { CityStation } from "./city-map";
 import { BogotaNoiseResult } from "./bogota-noise-result";
 
 type MapQuery = "stations" | "noise";
+type Selection = { point: MapPoint; query: MapQuery };
+
+function readNoisePoint(params: URLSearchParams): MapPoint | undefined {
+  const rawLat = params.get("ruidoLat");
+  const rawLon = params.get("ruidoLon");
+  if (!rawLat?.trim() || !rawLon?.trim()) return;
+  const lat = Number(rawLat);
+  const lon = Number(rawLon);
+  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 85 && Math.abs(lon) <= 180) return { lat, lon };
+}
 
 const CityMap = dynamic(() => import("./city-map"), {
   ssr: false,
@@ -15,14 +26,20 @@ const CityMap = dynamic(() => import("./city-map"), {
 });
 
 export function CityMapPanel({ name, center, stations, noiseEnabled }: { name: string; center: readonly [number, number]; stations?: CityStation[]; noiseEnabled: boolean }) {
+  const params = useSearchParams();
+  const linkedPoint = noiseEnabled ? readNoisePoint(params) : undefined;
   const [showStations, setShowStations] = useState(true);
   const [picking, setPicking] = useState<MapQuery>();
-  const [selection, setSelection] = useState<{ point: MapPoint; query: MapQuery }>();
+  const [localSelection, setSelection] = useState<Selection | null>();
+  const selection = localSelection === undefined && linkedPoint ? { point: linkedPoint, query: "noise" as const } : localSelection;
   const nearby = selection?.query === "stations" && stations ? nearestTransportStops(selection.point, stations) : [];
 
   function clearPoint() {
-    setSelection(undefined);
+    setSelection(null);
     setPicking(undefined);
+    const url = new URL(window.location.href);
+    for (const param of ["ruidoLat", "ruidoLon", "jornada"]) url.searchParams.delete(param);
+    window.history.replaceState(null, "", url);
   }
   return (
     <div className="mt-6">
@@ -38,7 +55,7 @@ export function CityMapPanel({ name, center, stations, noiseEnabled }: { name: s
             <input type="checkbox" checked={showStations} onChange={(event) => {
               setShowStations(event.target.checked);
               if (!event.target.checked) {
-                if (selection?.query === "stations") setSelection(undefined);
+                if (selection?.query === "stations") setSelection(null);
                 if (picking === "stations") setPicking(undefined);
               }
             }} />
@@ -53,10 +70,11 @@ export function CityMapPanel({ name, center, stations, noiseEnabled }: { name: s
         </div>
       )}
       <section aria-label={`Mapa interactivo de ${name}`} className="isolate h-[55vh] min-h-80 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200">
-        <CityMap center={center} stations={showStations ? stations : undefined} point={selection?.point} picking={Boolean(picking)}
+        <CityMap center={linkedPoint ? [linkedPoint.lat, linkedPoint.lon] : center} stations={showStations ? stations : undefined} point={selection?.point} picking={Boolean(picking)}
           onPick={(point) => { if (picking) setSelection({ point, query: picking }); setPicking(undefined); }} />
       </section>
-      {selection?.query === "noise" && <BogotaNoiseResult key={selection.point.lat + ":" + selection.point.lon} point={selection.point} />}
+      {selection?.query === "noise" && <BogotaNoiseResult key={selection.point.lat + ":" + selection.point.lon} point={selection.point}
+        initialSchedule={localSelection === undefined && params.get("jornada") === "dominical" ? "dominical" : "ordinaria"} />}
       {nearby.length > 0 && (
         <section aria-labelledby="city-nearby-stations" className="mt-4 rounded-xl border border-stone-200 bg-white p-4">
           <h2 id="city-nearby-stations" className="font-semibold text-emerald-950">Estaciones más cercanas</h2>

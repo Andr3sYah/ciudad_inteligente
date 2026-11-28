@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { additionalCities } from "@/config/cities";
 import bogotaStations from "@/data/bogota-transmilenio.json";
@@ -29,7 +30,9 @@ export default async function CityPage({ params }: CityPageProps) {
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9">
       <Link href="/ciudades" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Ciudades de Colombia</Link>
       <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Mapa de {city.name}</h1>
-      <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
+      <Suspense fallback={<p className="mt-6 h-[55vh] min-h-80 rounded-2xl bg-stone-200 p-4 text-sm">Cargando mapa…</p>}>
+        <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
+      </Suspense>
       {air && (
         <section aria-labelledby="local-air" className="mt-5 border-t border-stone-300 pt-4">
           <h2 id="local-air" className="font-editorial text-2xl text-emerald-950">Calidad del aire en 2025</h2>

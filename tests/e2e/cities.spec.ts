@@ -9,7 +9,8 @@ test("agrupa Envigado e Itagüí en Antioquia y muestra información ambiental l
   await expect(page.getByRole("region", { name: "Calidad del aire en 2025" })).toContainText("Casa de Justicia");
 });
 
-test("consulta una banda de ruido y distingue la cobertura por periodo", async ({ page, request }) => {
+test("consulta una banda de ruido y comparte el punto con su jornada", async ({ page, request, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   expect((await request.get("/api/ruido/bogota?lat=&lon=-74")).status()).toBe(400);
   expect((await request.get("/api/ruido/bogota?lat=4.711&lon=-74.0721&jornada=otra")).status()).toBe(400);
   const outside = await request.get("/api/ruido/bogota?lat=6.25&lon=-75.57");
@@ -29,6 +30,13 @@ test("consulta una banda de ruido y distingue la cobertura por periodo", async (
   await noise.getByLabel("Jornada del estudio").selectOption("dominical");
   await expect(noise.getByText("60,1–65 dB(A)")).toBeVisible();
   await expect(noise.getByRole("link", { name: "Fuente diurna" })).toHaveAttribute("href", /jornada-dominical/);
+  await noise.getByRole("button", { name: "Copiar enlace del punto" }).click();
+  await expect(noise.getByText("Enlace copiado.", { exact: true })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(Number(new URL(link).searchParams.get("ruidoLat"))).toBeCloseTo(4.665, 3);
+  await page.goto(link);
+  await expect(noise.getByLabel("Jornada del estudio")).toHaveValue("dominical");
+  await expect(noise.getByText("60,1–65 dB(A)")).toBeVisible();
   await page.getByRole("button", { name: "Borrar punto" }).click();
   await expect(noise).toHaveCount(0);
 });
