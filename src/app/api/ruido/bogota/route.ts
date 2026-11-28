@@ -11,7 +11,7 @@ function bandLabel(value: unknown) {
   return range[1] + ",1–" + range[2];
 }
 
-async function findBand(layer: 1 | 3, lat: number, lon: number): Promise<Band> {
+async function findBand(layer: 0 | 1 | 2 | 3, lat: number, lon: number): Promise<Band> {
   const url = new URL(service + "/" + layer + "/query");
   url.search = new URLSearchParams({
     f: "json", geometry: lon + "," + lat, geometryType: "esriGeometryPoint", inSR: "4326",
@@ -34,6 +34,10 @@ async function findBand(layer: 1 | 3, lat: number, lon: number): Promise<Band> {
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
+  const schedule = query.get("jornada") ?? "ordinaria";
+  if (schedule !== "ordinaria" && schedule !== "dominical") {
+    return Response.json({ error: "Selecciona jornada ordinaria o dominical." }, { status: 400 });
+  }
   const lat = Number(query.get("lat") ?? NaN);
   const lon = Number(query.get("lon") ?? NaN);
   if (!query.get("lat")?.trim() || !query.get("lon")?.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) ||
@@ -43,6 +47,9 @@ export async function GET(request: Request) {
   if (lat < 4 || lat > 5 || lon < -75 || lon > -73) {
     return Response.json({ day: { status: "outside" }, night: { status: "outside" } });
   }
-  const [day, night] = await Promise.all([findBand(1, lat, lon), findBand(3, lat, lon)]);
+  const [day, night] = await Promise.all([
+    findBand(schedule === "dominical" ? 0 : 1, lat, lon),
+    findBand(schedule === "dominical" ? 2 : 3, lat, lon),
+  ]);
   return Response.json({ day, night });
 }

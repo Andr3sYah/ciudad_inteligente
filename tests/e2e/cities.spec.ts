@@ -2,17 +2,24 @@ import { expect, test } from "@playwright/test";
 
 test("consulta una banda de ruido y distingue la cobertura por periodo", async ({ page, request }) => {
   expect((await request.get("/api/ruido/bogota?lat=&lon=-74")).status()).toBe(400);
+  expect((await request.get("/api/ruido/bogota?lat=4.711&lon=-74.0721&jornada=otra")).status()).toBe(400);
   const outside = await request.get("/api/ruido/bogota?lat=6.25&lon=-75.57");
   expect(await outside.json()).toEqual({ day: { status: "outside" }, night: { status: "outside" } });
-  await page.route("**/api/ruido/bogota?*", (route) => route.fulfill({
-    json: { day: { status: "available", label: "65,1–70" }, night: { status: "outside" } },
-  }));
+  await page.route("**/api/ruido/bogota?*", (route) => {
+    const schedule = new URL(route.request().url()).searchParams.get("jornada");
+    return route.fulfill({
+      json: { day: { status: "available", label: schedule === "dominical" ? "60,1–65" : "65,1–70" }, night: { status: "outside" } },
+    });
+  });
   await page.goto("/ciudades/bogota");
   await page.getByRole("button", { name: "Consultar ruido en un punto" }).click();
   await page.getByRole("button", { name: "Usar centro del mapa" }).click();
   const noise = page.getByRole("region", { name: "Ruido en el punto elegido" });
   await expect(noise.getByText("65,1–70 dB(A)")).toBeVisible();
   await expect(noise.getByText("Fuera de cobertura")).toBeVisible();
+  await noise.getByLabel("Jornada del estudio").selectOption("dominical");
+  await expect(noise.getByText("60,1–65 dB(A)")).toBeVisible();
+  await expect(noise.getByRole("link", { name: "Fuente diurna" })).toHaveAttribute("href", /jornada-dominical/);
   await page.getByRole("button", { name: "Borrar punto" }).click();
   await expect(noise).toHaveCount(0);
 });
