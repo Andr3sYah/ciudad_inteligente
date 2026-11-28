@@ -31,6 +31,7 @@ export default function CostOfLivingPage() {
             ))}
           </tbody>
           <tfoot className="border-t border-stone-300">
+            <tr><th scope="row" className="py-2 text-left font-medium">Otras áreas urbanas (agrupadas)</th><td className="py-2 text-right tabular-nums">{decimal.format(cityInflation.otherUrbanAreas)} %</td></tr>
             <tr><th scope="row" className="py-2 text-left">Nacional</th><td className="py-2 text-right font-semibold tabular-nums">{decimal.format(cityInflation.national)} %</td></tr>
           </tfoot>
         </table>

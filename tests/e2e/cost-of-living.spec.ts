@@ -33,6 +33,8 @@ test("estima y limpia un presupuesto mensual", async ({ page }) => {
   const ipc = page.getByRole("table", { name: "Variación anual del IPC · octubre de 2026" });
   await expect(ipc.getByRole("row", { name: /Medellín/ })).toContainText("7,11 %");
   await expect(ipc.getByRole("row", { name: /Bogotá/ })).toContainText("5,89 %");
+  await expect(ipc.getByRole("row", { name: /Pereira/ })).toContainText("6,82 %");
+  await expect(ipc.getByRole("row", { name: /Otras áreas urbanas/ })).toContainText("6,05 %");
   await page.getByRole("spinbutton", { name: "Arriendo o cuota de vivienda" }).fill("900000");
   await page.getByRole("spinbutton", { name: "Transporte" }).fill("100000");
   await expect(page.getByRole("status")).toContainText("$ 1.000.000 COP");
