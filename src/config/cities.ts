@@ -10,6 +10,9 @@ export const cities = [
   { slug: "manizales", name: "Manizales", department: "Caldas", center: [5.067, -75.518], dataUrl: "https://manizales.gov.co/transparencia-y-acceso-informacion-publica/publicacion-datos-abiertos/" },
   { slug: "armenia", name: "Armenia", department: "Quindío", center: [4.534, -75.681], dataUrl: "https://www.armenia.gov.co/atencion-y-servicio-a-la-ciudadania/datos-abiertos" },
   { slug: "pereira", name: "Pereira", department: "Risaralda", center: [4.814, -75.695], dataUrl: "https://www.pereira.gov.co/publicaciones/3342/datos-abiertos/" },
+  { slug: "santa-marta", name: "Santa Marta", department: "Magdalena", center: [11.24, -74.21], dataUrl: "https://santamarta.gov.co/datos-abiertos" },
+  { slug: "villavicencio", name: "Villavicencio", department: "Meta", center: [4.15, -73.64], dataUrl: "https://villavicencio.gov.co/consulta/datos-abiertos/" },
+  { slug: "cucuta", name: "Cúcuta", department: "Norte de Santander", center: [7.89, -72.50], dataUrl: "https://ide.cucuta.gov.co/ideep_datos_abiertos/" },
 ] as const;
 
 export const additionalCities = cities.filter(({ slug }) => slug !== "medellin");
