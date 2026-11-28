@@ -26,17 +26,33 @@ export default async function CityPage({ params }: CityPageProps) {
   const city = additionalCities.find(({ slug }) => slug === ciudad);
   if (!city) notFound();
   const air = airQualityObservations[city.slug];
+  const inflation = cityInflation.cities.find(({ slug }) => slug === city.slug);
+  const annualPercent = inflation && new Intl.NumberFormat("es-CO", {
+    style: "percent",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(inflation.annual / 100);
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9">
       <Link href="/ciudades" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Ciudades de Colombia</Link>
       <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Mapa de {city.name}</h1>
-      {cityInflation.cities.some(({ slug }) => slug === city.slug) && (
-        <Link href="/costo-de-vida#precios" prefetch={false} className="mt-2 inline-block text-sm font-medium text-emerald-950 underline underline-offset-4">Consultar variación de precios</Link>
-      )}
       <Suspense fallback={<p className="mt-6 h-[55vh] min-h-80 rounded-2xl bg-stone-200 p-4 text-sm">Cargando mapa…</p>}>
         <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
       </Suspense>
+      {inflation && (
+        <section aria-labelledby="local-prices" className="mt-5 border-t border-stone-300 pt-4">
+          <h2 id="local-prices" className="font-editorial text-2xl text-emerald-950">Precios y presupuesto</h2>
+          <p className="mt-2 text-sm text-stone-800">
+            <strong className="tabular-nums">{annualPercent}</strong> de variación anual del IPC en {city.name} · {cityInflation.period}.
+          </p>
+          <p className="mt-1 text-sm text-stone-600">El DANE compara los precios de su canasta con los del mismo mes del año anterior.</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-emerald-950">
+            <Link href="/costo-de-vida#monthly-budget" prefetch={false} className="underline underline-offset-4">Calcular mi presupuesto</Link>
+            <Link href="/costo-de-vida#precios" prefetch={false} className="underline underline-offset-4">Comparar el IPC de otras ciudades</Link>
+          </div>
+        </section>
+      )}
       {air && (
         <section aria-labelledby="local-air" className="mt-5 border-t border-stone-300 pt-4">
           <h2 id="local-air" className="font-editorial text-2xl text-emerald-950">Calidad del aire en 2025</h2>
