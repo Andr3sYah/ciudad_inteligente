@@ -1,5 +1,19 @@
 import { expect, test } from "@playwright/test";
 
+test("busca ciudades y departamentos sin necesidad de tildes", async ({ page }) => {
+  await page.goto("/ciudades");
+  const search = page.getByRole("searchbox", { name: "Buscar ciudad o departamento" });
+  await search.fill("quindio");
+  await expect(page.getByRole("region", { name: "Quindío" }).getByRole("link", { name: /Armenia/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Pereira/ })).toHaveCount(0);
+  await search.fill("BOGOTA");
+  await expect(page.getByRole("link", { name: /Bogotá/ })).toBeVisible();
+  await search.fill("sin coincidencias");
+  await expect(page.getByRole("status")).toContainText("No encontramos ciudades");
+  await search.clear();
+  await expect(page.getByRole("link", { name: /Pereira/ })).toBeVisible();
+});
+
 test("agrupa Envigado e Itagüí en Antioquia y muestra información ambiental local", async ({ page }) => {
   await page.goto("/ciudades");
   const antioquia = page.getByRole("region", { name: "Antioquia" });
