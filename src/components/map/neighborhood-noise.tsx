@@ -6,6 +6,15 @@ import noise from "@/data/medellin-noise-2022.json";
 
 // Correspondencias entre la lista territorial de la Alcaldía y los nombres de la tabla 7.
 export const communeNoiseNames: Readonly<Partial<Record<string, readonly string[]>>> = {
+  "01": [
+    "Popular", "Aldea Pablo VI", "Carpinelo", "El Compromiso", "Granizal", "La Avanzada",
+    "La Esperanza No 2", "Moscú No 2", "San Pablo", "Santo Domingo Savio No 1",
+    "Santo Domingo Savio No 2", "Villa Guadalupe",
+  ],
+  "02": [
+    "Santa Cruz", "Andalucía", "La Francia", "La Frontera", "La Isla", "La Rosa", "Moscú No 1",
+    "Pablo VI", "Playón de Los Comuneros", "Villa Del Socorro", "Villa Niza",
+  ],
   "09": [
     "Buenos Aires", "Alejandro Echavarria", "Asomadera No 1", "Asomadera No 2", "Asomadera No 3",
     "Barrios de Jesus", "Bombona No 2", "Caicedo", "Cataluña", "El Salvador", "Gerona", "Juan Pablo II",

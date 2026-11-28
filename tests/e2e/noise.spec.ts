@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("distingue Aldea Pablo VI de Pablo VI en las fichas del mapa", async ({ page }) => {
+  await page.goto("/mapa?zona=comuna%3A01");
+  const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
+  const popular = noise.getByLabel("Barrio de la Comuna 1");
+  await expect(popular.getByRole("option")).toHaveCount(12);
+  await expect(noise.getByText("62,09 dB(A)")).toBeVisible();
+  await expect(popular.getByRole("option", { name: "Aldea Pablo VI", exact: true })).toHaveCount(1);
+  await expect(popular.getByRole("option", { name: "Pablo VI", exact: true })).toHaveCount(0);
+  await page.getByRole("region", { name: "Explorar territorios" }).getByRole("button", { name: "Santa Cruz", exact: true }).click();
+  const santaCruz = noise.getByLabel("Barrio de la Comuna 2");
+  await expect(santaCruz.getByRole("option")).toHaveCount(11);
+  await expect(santaCruz.getByRole("option", { name: "Pablo VI", exact: true })).toHaveCount(1);
+  await expect(noise.getByText("60,43 dB(A)")).toBeVisible();
+});
+
 test("muestra las lecturas verificadas y conserva barrios con datos faltantes", async ({ page }) => {
   await page.goto("/mapa?zona=comuna%3A14");
   const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
