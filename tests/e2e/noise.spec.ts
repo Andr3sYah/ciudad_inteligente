@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+test("mantiene sin asignar una lectura de ruido cuando hay dos barrios homónimos", async ({ page }) => {
+  await page.goto("/mapa?zona=comuna%3A06");
+  const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
+  const neighborhood = noise.getByLabel("Barrio de la Comuna 6");
+  await expect(neighborhood.getByRole("option")).toHaveCount(12);
+  await expect(noise.getByText("56,64 dB(A)")).toBeVisible();
+  await neighborhood.selectOption("La Esperanza");
+  await expect(noise.getByText("Sin lectura conciliada para este barrio.")).toBeVisible();
+});
+
 test("conserva los sectores numerados en su comuna", async ({ page }) => {
   await page.goto("/mapa?zona=comuna%3A03");
   const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });

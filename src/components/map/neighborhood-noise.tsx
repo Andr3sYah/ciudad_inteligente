@@ -25,6 +25,20 @@ export const communeNoiseNames: Readonly<Partial<Record<string, readonly string[
     "Las Esmeraldas", "Manrique Central No 1", "Miranda", "Moravia", "Palermo",
     "San Isidro", "San Pedro", "Sevilla",
   ],
+  "05": [
+    "Castilla", "Alfonso Lopez", "Belalcázar", "Boyacá", "Caribe", "El Progreso", "Florencia",
+    "Francisco Antonio Zea", "Girardot", "Hector Abad Gómez", "Las Brisas", "Tejelo", "Toscana", "Tricentenario",
+  ],
+  "06": [
+    "Doce de Octubre No 1", "Doce de Octubre No 2", "El Progreso No 2", "El Triunfo", "Kennedy",
+    "La Esperanza", "Mirador del Doce", "Pedregal", "Picachito", "Picacho", "San Martin de Porras", "Santander",
+  ],
+  "07": [
+    "Robledo", "Altamira", "Aures No 1", "Aures No 2", "Bello Horizonte", "Bosques de San Pablo",
+    "Cerro El Volador", "Cordoba", "Cucaracho", "El Diamante", "Facultad de Minas", "Fuente Clara",
+    "La Pilarica", "Lopez de Mesa", "Monteclaro", "Nueva Villa de la Iguana", "Olaya Herrera",
+    "Pajarito", "Palenque", "San German", "Santa Margarita", "Villa Flora",
+  ],
   "09": [
     "Buenos Aires", "Alejandro Echavarria", "Asomadera No 1", "Asomadera No 2", "Asomadera No 3",
     "Barrios de Jesus", "Bombona No 2", "Caicedo", "Cataluña", "El Salvador", "Gerona", "Juan Pablo II",
