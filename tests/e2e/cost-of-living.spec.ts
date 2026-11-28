@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+test("abre la ficha de Pereira desde la tabla del IPC", async ({ page }) => {
+  await page.goto("/costo-de-vida#precios");
+  await page.getByRole("link", { name: "Pereira", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Mapa de Pereira" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Precios y presupuesto" })).toContainText(/6,82\s*%/);
+  await expect(page.getByRole("link", { name: "Datos abiertos de Pereira" })).toBeVisible();
+});
+
 test("muestra la variación local de precios y abre la calculadora desde el mapa de Bogotá", async ({ page }) => {
   await page.goto("/ciudades/bogota");
   const prices = page.getByRole("region", { name: "Precios y presupuesto" });

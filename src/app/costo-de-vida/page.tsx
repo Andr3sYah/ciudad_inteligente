@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { cityInflation } from "@/data/city-inflation";
+import { additionalCities } from "@/config/cities";
 import { MonthlyBudget } from "./monthly-budget";
 
 export const metadata = { title: "Costo de vida y precios en Colombia" };
 const decimal = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const cityMapSlugs = new Set<string>(additionalCities.map(({ slug }) => slug));
 
 export default function CostOfLivingPage() {
   return (
@@ -25,7 +27,9 @@ export default function CostOfLivingPage() {
           <tbody className="divide-y divide-stone-200">
             {cityInflation.cities.map(({ slug, name, annual }) => (
               <tr key={slug}>
-                <th scope="row" className="py-2 text-left font-medium">{name}</th>
+                <th scope="row" className="py-2 text-left font-medium">
+                  {cityMapSlugs.has(slug) ? <Link href={`/ciudades/${slug}`} prefetch={false} className="underline underline-offset-4">{name}</Link> : name}
+                </th>
                 <td className="py-2 text-right tabular-nums">{decimal.format(annual)} %</td>
               </tr>
             ))}

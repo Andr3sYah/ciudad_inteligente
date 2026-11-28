@@ -7,6 +7,9 @@ export const cities = [
   { slug: "barranquilla", name: "Barranquilla", department: "Atlántico", center: [10.975, -74.806], dataUrl: "https://barranquilla.gov.co/publicacion-de-datos-abiertos" },
   { slug: "cartagena", name: "Cartagena", department: "Bolívar", center: [10.39, -75.49], dataUrl: "https://datosabiertos.cartagena.gov.co/" },
   { slug: "bucaramanga", name: "Bucaramanga", department: "Santander", center: [7.12, -73.12], dataUrl: "https://www.bucaramanga.gov.co/atencion-y-servicios-a-la-ciudadania/centro-de-analitica-de-datos/" },
+  { slug: "manizales", name: "Manizales", department: "Caldas", center: [5.067, -75.518], dataUrl: "https://manizales.gov.co/transparencia-y-acceso-informacion-publica/publicacion-datos-abiertos/" },
+  { slug: "armenia", name: "Armenia", department: "Quindío", center: [4.534, -75.681], dataUrl: "https://www.armenia.gov.co/atencion-y-servicio-a-la-ciudadania/datos-abiertos" },
+  { slug: "pereira", name: "Pereira", department: "Risaralda", center: [4.814, -75.695], dataUrl: "https://www.pereira.gov.co/publicaciones/3342/datos-abiertos/" },
 ] as const;
 
 export const additionalCities = cities.filter(({ slug }) => slug !== "medellin");
