@@ -1,5 +1,19 @@
 import { expect, test } from "@playwright/test";
 
+test("compara dos presupuestos sin guardar sus gastos", async ({ page }) => {
+  await page.goto("/costo-de-vida");
+  await page.getByRole("checkbox", { name: "Comparar con otro presupuesto" }).check();
+  const first = page.getByRole("group", { name: "Opción A" });
+  const second = page.getByRole("group", { name: "Opción B" });
+  await first.getByRole("spinbutton", { name: "Arriendo o cuota de vivienda" }).fill("1200000");
+  await second.getByRole("spinbutton", { name: "Arriendo o cuota de vivienda" }).fill("900000");
+  await second.getByRole("spinbutton", { name: "Transporte" }).fill("100000");
+  await expect(page.getByText("La opción B cuesta $ 200.000 COP menos al mes que la opción A.")).toBeVisible();
+  await page.reload();
+  await expect(first.getByRole("spinbutton", { name: "Arriendo o cuota de vivienda" })).toHaveValue("");
+  await expect(second).toHaveCount(0);
+});
+
 test("estima y limpia un presupuesto mensual", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Costo de vida", exact: true }).click();
