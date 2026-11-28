@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { noiseReportUrl } from "@/config/noise";
 import { NoiseDirectory } from "./noise-directory";
 
@@ -12,7 +13,9 @@ export default function NoisePage() {
       <p className="mt-3 max-w-prose text-stone-700">
         Consulta los indicadores de exposición al ruido de día y de noche por barrio, según el estudio de 2022 del Área Metropolitana del Valle de Aburrá.
       </p>
-      <NoiseDirectory />
+      <Suspense fallback={<p className="mt-6 text-sm text-stone-700">Cargando registros de ruido…</p>}>
+        <NoiseDirectory />
+      </Suspense>
       <section aria-labelledby="noise-method" className="mt-6 max-w-prose border-t border-stone-300 pt-4 text-sm leading-relaxed text-stone-700">
         <h2 id="noise-method" className="font-semibold text-emerald-950">Cómo leer estas cifras</h2>
         <p className="mt-1">Gdn y Gnight resumen la exposición al ruido ambiental en un indicador por barrio para cada periodo. El modelo incluye tráfico, transporte férreo, aeropuerto e industria. La exposición puede variar entre calles y dentro de una vivienda. Para bares y otros comercios se requieren mediciones específicas.</p>

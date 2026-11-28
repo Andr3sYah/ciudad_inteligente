@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { CopyPageLink } from "@/components/copy-page-link";
 import { matchesTerritory } from "@/config/map";
 import { noiseReportUrl } from "@/config/noise";
 import noise from "@/data/medellin-noise-2022.json";
@@ -14,14 +16,30 @@ function rowKey({ name, page }: NoiseRow) {
   return name + ":" + page;
 }
 
+const rowsByKey = new Map(ordered.map((row) => [rowKey(row), row]));
+
 function showLevel(value: number) {
   return value > 0 ? level.format(value) : "Sin dato";
 }
 
 export function NoiseDirectory() {
   const [query, setQuery] = useState("");
-  const [comparison, setComparison] = useState<NoiseRow[]>([]);
+  const params = useSearchParams();
+  const comparison = [...new Set([params.get("barrio1"), params.get("barrio2")])].flatMap((key) => {
+    const row = key && rowsByKey.get(key);
+    return row ? [row] : [];
+  });
   const rows = ordered.filter(({ name }) => matchesTerritory({ name, code: "" }, query));
+
+  function updateComparison(next: NoiseRow[]) {
+    const url = new URL(window.location.href);
+    for (const [index, param] of ["barrio1", "barrio2"].entries()) {
+      const row = next[index];
+      if (row) url.searchParams.set(param, rowKey(row));
+      else url.searchParams.delete(param);
+    }
+    window.history.replaceState(null, "", url);
+  }
 
   return (
     <section aria-label="Indicadores por barrio" className="mt-6 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
@@ -37,7 +55,7 @@ export function NoiseDirectory() {
                     {row.name}{repeatedNames.has(row.name) && " · PDF pág. " + row.page}
                   </a>
                   <button type="button" className="text-xs underline" aria-label={"Quitar " + row.name + " de la comparación"}
-                    onClick={() => setComparison((current) => current.filter((item) => rowKey(item) !== rowKey(row)))}>Quitar</button>
+                    onClick={() => updateComparison(comparison.filter((item) => rowKey(item) !== rowKey(row)))}>Quitar</button>
                 </div>
                 <dl className="mt-2 grid grid-cols-2 gap-2">
                   <div><dt>Día</dt><dd className="font-semibold">{showLevel(row.day)}{row.day > 0 && " dB(A)"}</dd></div>
@@ -46,6 +64,9 @@ export function NoiseDirectory() {
               </div>
             ))}
           </div>
+          {comparison.length === 2 && <div className="mt-3">
+            <CopyPageLink key={JSON.stringify(comparison.map(rowKey))} label="Copiar enlace de la comparación de ruido" />
+          </div>}
         </section>
       )}
       <label htmlFor="noise-neighborhood" className="block text-sm font-semibold text-emerald-950">Buscar barrio</label>
@@ -77,7 +98,7 @@ export function NoiseDirectory() {
                     <button type="button" disabled={selected || comparison.length === 2}
                       aria-label={"Agregar " + name + (repeatedNames.has(name) ? " (PDF pág. " + page + ")" : "") + " a la comparación"}
                       className="mt-1 block text-xs font-normal text-emerald-800 underline disabled:text-stone-600 disabled:no-underline"
-                      onClick={() => setComparison((current) => [...current, row])}>{selected ? "En comparación" : "Comparar"}</button>
+                      onClick={() => updateComparison([...comparison, row])}>{selected ? "En comparación" : "Comparar"}</button>
                   </th>
                   <td className="px-2 py-2 text-right tabular-nums">{showLevel(day)}</td>
                   <td className="px-2 py-2 text-right tabular-nums">{showLevel(night)}</td>

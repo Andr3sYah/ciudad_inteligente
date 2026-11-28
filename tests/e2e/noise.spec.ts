@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test("compara dos barrios aunque cambie el filtro de búsqueda", async ({ page }) => {
+test("comparte la comparación de dos barrios y la recupera al abrir el enlace", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/ruido");
   const search = page.getByRole("searchbox", { name: "Buscar barrio" });
   await search.fill("Andalucía");
@@ -8,6 +9,13 @@ test("compara dos barrios aunque cambie el filtro de búsqueda", async ({ page }
   await search.fill("Ocho de Marzo");
   await page.getByRole("button", { name: "Agregar Ocho de Marzo a la comparación" }).click();
   const comparison = page.getByRole("region", { name: "Comparación de ruido" });
+  await expect(comparison).toContainText("57,31 dB(A)");
+  await expect(comparison).toContainText("54,07 dB(A)");
+  await comparison.getByRole("button", { name: "Copiar enlace de la comparación de ruido" }).click();
+  await expect(comparison.getByText("Enlace copiado.", { exact: true })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(link).searchParams.get("barrio1")).toBe("Andalucía:30");
+  await page.goto(link);
   await expect(comparison).toContainText("57,31 dB(A)");
   await expect(comparison).toContainText("54,07 dB(A)");
   await comparison.getByRole("button", { name: "Quitar Andalucía de la comparación" }).click();
