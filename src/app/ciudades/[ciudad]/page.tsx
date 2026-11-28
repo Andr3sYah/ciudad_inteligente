@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { additionalCities } from "@/config/cities";
+import { cityInflation } from "@/data/city-inflation";
 import bogotaStations from "@/data/bogota-transmilenio.json";
 import { airQualityArchive, airQualityObservations } from "@/data/aburra-air-2025";
 import { CityMapPanel } from "../city-map-panel";
@@ -30,6 +31,9 @@ export default async function CityPage({ params }: CityPageProps) {
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9">
       <Link href="/ciudades" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Ciudades de Colombia</Link>
       <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Mapa de {city.name}</h1>
+      {cityInflation.cities.some(({ slug }) => slug === city.slug) && (
+        <Link href="/costo-de-vida#precios" prefetch={false} className="mt-2 inline-block text-sm font-medium text-emerald-950 underline underline-offset-4">Consultar variación de precios</Link>
+      )}
       <Suspense fallback={<p className="mt-6 h-[55vh] min-h-80 rounded-2xl bg-stone-200 p-4 text-sm">Cargando mapa…</p>}>
         <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
       </Suspense>
