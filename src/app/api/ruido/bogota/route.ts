@@ -1,0 +1,47 @@
+const service = "https://mapas.ambientebogota.gov.co/server/rest/services/Calidad_auditiva/Mapas_Estrategicos_de_Ruido_de_Bogota_DC__2018_2021/MapServer";
+
+type Band = { status: "available"; label: string } | { status: "outside" | "unavailable" };
+
+function bandLabel(value: unknown) {
+  if (value === "< 35") return "Menos de 35";
+  if (value === "80 >") return "Más de 80";
+  if (typeof value !== "string") return undefined;
+  const range = /^(35|40|45|50|55|60|65|70|75)\.1 a (\d{2})$/.exec(value);
+  if (!range || Number(range[1]) + 5 !== Number(range[2])) return undefined;
+  return range[1] + ",1–" + range[2];
+}
+
+async function findBand(layer: 1 | 3, lat: number, lon: number): Promise<Band> {
+  const url = new URL(service + "/" + layer + "/query");
+  url.search = new URLSearchParams({
+    f: "json", geometry: lon + "," + lat, geometryType: "esriGeometryPoint", inSR: "4326",
+    spatialRel: "esriSpatialRelIntersects", outFields: "rango", returnGeometry: "false",
+  }).toString();
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(5_000), redirect: "error" });
+    if (!response.ok) return { status: "unavailable" };
+    const result = await response.json();
+    if (result.error || result.exceededTransferLimit || !Array.isArray(result.features)) return { status: "unavailable" };
+    if (!result.features.length) return { status: "outside" };
+    const labels = new Set(result.features.map((feature: { attributes?: { rango?: unknown } }) => bandLabel(feature?.attributes?.rango)));
+    const label = labels.size === 1 ? [...labels][0] : undefined;
+    return label ? { status: "available", label } : { status: "unavailable" };
+  } catch {
+    return { status: "unavailable" };
+  }
+}
+
+export async function GET(request: Request) {
+  const query = new URL(request.url).searchParams;
+  const lat = Number(query.get("lat") ?? NaN);
+  const lon = Number(query.get("lon") ?? NaN);
+  if (!query.get("lat")?.trim() || !query.get("lon")?.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return Response.json({ error: "Elige un punto en Bogotá." }, { status: 400 });
+  }
+  if (lat < 4 || lat > 5 || lon < -75 || lon > -73) {
+    return Response.json({ day: { status: "outside" }, night: { status: "outside" } });
+  }
+  const [day, night] = await Promise.all([findBand(1, lat, lon), findBand(3, lat, lon)]);
+  return Response.json({ day, night });
+}

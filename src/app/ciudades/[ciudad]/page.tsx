@@ -27,7 +27,7 @@ export default async function CityPage({ params }: CityPageProps) {
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-9">
       <Link href="/ciudades" className="text-sm font-semibold text-emerald-950 underline underline-offset-4">Ciudades de Colombia</Link>
       <h1 className="mt-4 font-editorial text-4xl tracking-tight text-emerald-950 sm:text-5xl">Mapa de {city.name}</h1>
-      <CityMapPanel name={city.name} center={city.center} stations={city.slug === "bogota" ? bogotaStations : undefined} />
+      <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
       <section aria-labelledby="city-coverage" className="mt-5">
         <h2 id="city-coverage" className="font-editorial text-2xl text-emerald-950">Datos disponibles</h2>
         <p className="mt-2 text-sm text-stone-700">Consulta el mapa base y las fuentes de la ciudad. Las fichas con indicadores por zona están disponibles en Medellín.</p>

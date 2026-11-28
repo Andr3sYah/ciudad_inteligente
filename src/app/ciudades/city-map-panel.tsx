@@ -5,45 +5,58 @@ import { useState } from "react";
 import type { MapPoint } from "@/config/transport";
 import { formatTransportDistance, nearestTransportStops } from "@/services/transport-proximity";
 import type { CityStation } from "./city-map";
+import { BogotaNoiseResult } from "./bogota-noise-result";
+
+type MapQuery = "stations" | "noise";
 
 const CityMap = dynamic(() => import("./city-map"), {
   ssr: false,
   loading: () => <p className="p-4 text-sm text-stone-700">Cargando mapa…</p>,
 });
 
-export function CityMapPanel({ name, center, stations }: { name: string; center: readonly [number, number]; stations?: CityStation[] }) {
+export function CityMapPanel({ name, center, stations, noiseEnabled }: { name: string; center: readonly [number, number]; stations?: CityStation[]; noiseEnabled: boolean }) {
   const [showStations, setShowStations] = useState(true);
-  const [picking, setPicking] = useState(false);
-  const [point, setPoint] = useState<MapPoint>();
-  const nearby = point && stations ? nearestTransportStops(point, stations) : [];
+  const [picking, setPicking] = useState<MapQuery>();
+  const [selection, setSelection] = useState<{ point: MapPoint; query: MapQuery }>();
+  const nearby = selection?.query === "stations" && stations ? nearestTransportStops(selection.point, stations) : [];
 
   function clearPoint() {
-    setPoint(undefined);
-    setPicking(false);
+    setSelection(undefined);
+    setPicking(undefined);
   }
   return (
     <div className="mt-6">
-      {stations && (
+      {(stations || noiseEnabled) && (
         <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-emerald-950">
-          <label className="flex items-center gap-2 font-semibold">
-            <input type="checkbox" checked={showStations} onChange={(event) => {
-              setShowStations(event.target.checked);
-              if (!event.target.checked) clearPoint();
-            }} />
-            Estaciones troncales de TransMilenio ({stations.length})
-          </label>
-          {showStations && (
-            <button type="button" onClick={() => setPicking(!picking)} className="rounded-lg border border-emerald-800 px-3 py-2 font-medium">
-              {picking ? "Cancelar selección" : "Buscar estaciones cercanas"}
+          {noiseEnabled && (
+            <button type="button" onClick={() => setPicking(picking === "noise" ? undefined : "noise")}
+              className="rounded-lg bg-emerald-950 px-3 py-2 font-medium text-white">
+              {picking === "noise" ? "Cancelar consulta de ruido" : "Consultar ruido en un punto"}
             </button>
           )}
-          {point && <button type="button" onClick={clearPoint} className="underline underline-offset-4">Borrar punto</button>}
+          {stations && <label className="flex items-center gap-2 font-semibold">
+            <input type="checkbox" checked={showStations} onChange={(event) => {
+              setShowStations(event.target.checked);
+              if (!event.target.checked) {
+                if (selection?.query === "stations") setSelection(undefined);
+                if (picking === "stations") setPicking(undefined);
+              }
+            }} />
+            Estaciones troncales de TransMilenio ({stations.length})
+          </label>}
+          {stations && showStations && (
+            <button type="button" onClick={() => setPicking(picking === "stations" ? undefined : "stations")} className="rounded-lg border border-emerald-800 px-3 py-2 font-medium">
+              {picking === "stations" ? "Cancelar selección" : "Buscar estaciones cercanas"}
+            </button>
+          )}
+          {selection && <button type="button" onClick={clearPoint} className="underline underline-offset-4">Borrar punto</button>}
         </div>
       )}
       <section aria-label={`Mapa interactivo de ${name}`} className="isolate h-[55vh] min-h-80 overflow-hidden rounded-2xl border border-stone-200 bg-stone-200">
-        <CityMap center={center} stations={showStations ? stations : undefined} point={point} picking={picking}
-          onPick={(next) => { setPoint(next); setPicking(false); }} />
+        <CityMap center={center} stations={showStations ? stations : undefined} point={selection?.point} picking={Boolean(picking)}
+          onPick={(point) => { if (picking) setSelection({ point, query: picking }); setPicking(undefined); }} />
       </section>
+      {selection?.query === "noise" && <BogotaNoiseResult key={selection.point.lat + ":" + selection.point.lon} point={selection.point} />}
       {nearby.length > 0 && (
         <section aria-labelledby="city-nearby-stations" className="mt-4 rounded-xl border border-stone-200 bg-white p-4">
           <h2 id="city-nearby-stations" className="font-semibold text-emerald-950">Estaciones más cercanas</h2>

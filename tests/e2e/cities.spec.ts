@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("consulta una banda de ruido y distingue la cobertura por periodo", async ({ page, request }) => {
+  expect((await request.get("/api/ruido/bogota?lat=&lon=-74")).status()).toBe(400);
+  const outside = await request.get("/api/ruido/bogota?lat=6.25&lon=-75.57");
+  expect(await outside.json()).toEqual({ day: { status: "outside" }, night: { status: "outside" } });
+  await page.route("**/api/ruido/bogota?*", (route) => route.fulfill({
+    json: { day: { status: "available", label: "65,1–70" }, night: { status: "outside" } },
+  }));
+  await page.goto("/ciudades/bogota");
+  await page.getByRole("button", { name: "Consultar ruido en un punto" }).click();
+  await page.getByRole("button", { name: "Usar centro del mapa" }).click();
+  const noise = page.getByRole("region", { name: "Ruido en el punto elegido" });
+  await expect(noise.getByText("65,1–70 dB(A)")).toBeVisible();
+  await expect(noise.getByText("Fuera de cobertura")).toBeVisible();
+  await page.getByRole("button", { name: "Borrar punto" }).click();
+  await expect(noise).toHaveCount(0);
+});
+
 test("abre el mapa y la fuente de Bogotá desde el directorio nacional", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Ciudades de Colombia" }).click();
