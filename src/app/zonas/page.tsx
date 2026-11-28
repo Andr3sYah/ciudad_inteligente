@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { populationReference } from "@/data/population";
+import { projectName } from "@/config/project";
 import { ZoneDirectory } from "../zone-directory";
 
 const groups = [
@@ -23,7 +24,7 @@ export default function Home() {
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-stone-300 py-5">
         <span className="flex items-center gap-2.5 text-sm font-semibold text-emerald-950">
           <span aria-hidden="true" className="relative h-6 w-6 rounded-full bg-emerald-950 after:absolute after:inset-1.5 after:rounded-full after:border after:border-[#e7c7a7]" />
-          Ciudad Inteligente
+          {projectName}
         </span>
         <nav aria-label="Navegación principal" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-emerald-950">
           <Link href="/" className="hover:underline">Mapa</Link>

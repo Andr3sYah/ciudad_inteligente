@@ -1,6 +1,6 @@
-# Evaluador inteligente de barrios de Medellín
+# Ciudad Inteligente Colombia
 
-Plataforma pública de inteligencia urbana con Next.js, PostgreSQL en Neon y PostGIS.
+Mapas e indicadores para conocer ciudades y municipios de Colombia. La cobertura se indica en cada ficha.
 
 ## Arranque local
 

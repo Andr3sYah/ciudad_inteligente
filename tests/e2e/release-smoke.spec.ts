@@ -18,6 +18,8 @@ test("la API pública entrega las 21 zonas de referencia con su fuente y licenci
 
 test("la versión pública permite consultar una ficha, exportar y leer la serie municipal", { tag: "@release-smoke" }, async ({ page }) => {
   await page.goto("/");
+  await expect(page).toHaveTitle("Ciudad Inteligente Colombia");
+  await expect(page.getByRole("link", { name: "Ciudad Inteligente Colombia" })).toBeVisible();
   await page.getByLabel("Buscar territorio").fill("Popular");
   await page.getByRole("button", { name: "Popular", exact: true }).click();
   const profile = page.getByRole("region", { name: "Ficha territorial" });

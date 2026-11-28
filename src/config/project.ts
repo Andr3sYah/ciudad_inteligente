@@ -1,4 +1,4 @@
-export const projectName = "Evaluador inteligente de barrios de Medellín";
+export const projectName = "Ciudad Inteligente Colombia";
 
 export function formatColombianNumber(value: number) {
   return new Intl.NumberFormat("es-CO").format(value);

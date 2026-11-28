@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Explorer from "@/components/map/explorer";
+import { projectName } from "@/config/project";
 
 export const metadata = { title: "Mapa de Medellín" };
 
@@ -7,7 +8,7 @@ export default function MapPage() {
   return (
     <main className="mx-auto max-w-[92rem] px-4 pb-8 sm:px-7">
       <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-stone-300 py-4">
-        <Link href="/" className="font-semibold text-emerald-950">Ciudad Inteligente</Link>
+        <Link href="/" className="font-semibold text-emerald-950">{projectName}</Link>
         <nav aria-label="Navegación principal" className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-emerald-950">
           <Link href="/ciudades" className="hover:underline">Ciudades de Colombia</Link>
           <Link href="/zonas" className="hover:underline">Directorio de zonas</Link>
