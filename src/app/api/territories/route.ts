@@ -8,8 +8,12 @@ type BoundaryRow = Omit<TerritoryFeature["properties"], "updatedAt"> & Pick<Terr
 let pool: Pool | undefined;
 const featureKey = ({ properties }: TerritoryFeature) => properties.kind + ":" + properties.code;
 
-const territoryResponse = (data: TerritoryCollection, maxAge = 60, sharedMaxAge = maxAge) =>
-  jsonWithCache(data, maxAge, sharedMaxAge);
+const territoryResponse = (
+  data: TerritoryCollection,
+  maxAge = 60,
+  sharedMaxAge = maxAge,
+  staleWhileRevalidate = 0,
+) => jsonWithCache(data, maxAge, sharedMaxAge, staleWhileRevalidate);
 
 export async function GET() {
   const connection = process.env.DATABASE_URL?.trim();
@@ -50,10 +54,10 @@ export async function GET() {
       type: "FeatureCollection",
       features: [...features.values()],
     };
-    return territoryResponse(result, 300, 86_400);
+    return territoryResponse(result, 300, 86_400, 86_400);
   } catch {
     discard = true;
-    return territoryResponse(populationReference, 15);
+    return territoryResponse(populationReference, 15, 300, 300);
   } finally {
     client?.release(discard);
   }
