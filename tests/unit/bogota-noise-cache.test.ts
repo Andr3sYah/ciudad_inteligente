@@ -26,3 +26,37 @@ it("evita cachear una caída parcial del servicio oficial", async () => {
   expect(response.headers.get("Cache-Control")).toBe("no-store");
   expect(await response.json()).toEqual({ day: { status: "unavailable" }, night: { status: "outside" } });
 });
+
+it.each([
+  { schedule: "ordinaria", layers: ["1", "3"] },
+  { schedule: "dominical", layers: ["0", "2"] },
+])("consulta las capas de ruido diurno y nocturno para la jornada $schedule", async ({ schedule, layers }) => {
+  const fetch = vi.fn<(input: URL) => Promise<Response>>(async () => Response.json({
+    features: [{ attributes: { rango: "65.1 a 70" } }],
+  }));
+  vi.stubGlobal("fetch", fetch);
+  const response = await GET(new Request(point + "&jornada=" + schedule));
+  const queriedLayers = fetch.mock.calls
+    .map(([input]) => new URL(String(input)).pathname.match(/MapServer\/(\d+)\/query$/)?.[1])
+    .sort();
+
+  expect(queriedLayers).toEqual([...layers].sort());
+  expect(await response.json()).toEqual({
+    day: { status: "available", label: "65,1–70" },
+    night: { status: "available", label: "65,1–70" },
+  });
+});
+
+it("no publica una banda fuera de las clases documentadas", async () => {
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(Response.json({ features: [{ attributes: { rango: "80 >" } }] }))
+    .mockResolvedValueOnce(Response.json({ features: [{ attributes: { rango: "80.1 a 85" } }] }));
+  vi.stubGlobal("fetch", fetch);
+  const response = await GET(new Request(point));
+
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(await response.json()).toEqual({
+    day: { status: "available", label: "Más de 80" },
+    night: { status: "unavailable" },
+  });
+});
