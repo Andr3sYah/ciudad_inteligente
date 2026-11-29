@@ -45,7 +45,10 @@ export async function GET(request: Request) {
     return Response.json({ error: "Elige un punto en Bogotá." }, { status: 400 });
   }
   if (lat < 4 || lat > 5 || lon < -75 || lon > -73) {
-    return Response.json({ day: { status: "outside" }, night: { status: "outside" } });
+    return Response.json(
+      { day: { status: "outside" }, night: { status: "outside" } },
+      { headers: { "Cache-Control": "public, max-age=300, s-maxage=86400" } },
+    );
   }
   const [day, night] = await Promise.all([
     findBand(schedule === "dominical" ? 0 : 1, lat, lon),

@@ -84,3 +84,7 @@ Se verificaron los cuatro registros oficiales de Datos Abiertos y su licencia CC
 ## Acceso por teclado al contenido
 
 Se añadió un enlace de salto visible al recibir el foco que lleva a un contenedor principal enfocable. Conserva la navegación pública sin cuentas ni variables y añade una prueba de navegador para Tab y Enter. Esta mejora forma parte de la validación final de accesibilidad F9-01.
+
+## Caché de consultas fuera de Bogotá
+
+Las coordenadas fuera del rectángulo de cobertura devuelven sin consultar el servicio oficial el estado fuera de cobertura y una cabecera pública cacheable. Así se evita gasto de CPU y tráfico repetido en Vercel sin requerir Neon ni credenciales adicionales.
