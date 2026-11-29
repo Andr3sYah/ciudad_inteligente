@@ -63,7 +63,15 @@ export default async function CityPage({ params }: CityPageProps) {
       )}
       <section aria-labelledby="city-coverage" className="mt-5">
         <h2 id="city-coverage" className="font-editorial text-2xl text-emerald-950">Datos disponibles</h2>
-        <p className="mt-2 text-sm text-stone-700">Consulta el mapa base y las fuentes de la ciudad. Las fichas con indicadores por zona están disponibles en Medellín.</p>
+        <ul className="mt-2 space-y-1 text-sm text-stone-700">
+          <li>Ruido ambiental: {city.slug === "bogota"
+            ? "consulta un punto en el mapa y elige horario diurno o nocturno."
+            : air ? "consulta los mapas oficiales del Área Metropolitana enlazados abajo."
+              : "pendiente de incorporar para esta ciudad."}</li>
+          <li>Seguridad por barrio: pendiente de incorporar para esta ciudad.</li>
+          {inflation && <li>Precios: variación del IPC a escala de ciudad.</li>}
+          {air && <li>Calidad del aire: referencias de las estaciones de monitoreo.</li>}
+        </ul>
         <a href={city.dataUrl} className="mt-2 inline-block text-sm font-semibold text-emerald-950 underline underline-offset-4">
           {city.slug === "envigado" ? "Visor geográfico de Envigado" : "Datos abiertos de " + city.name}
         </a>
