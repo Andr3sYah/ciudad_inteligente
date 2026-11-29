@@ -8,6 +8,7 @@ test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
   await noise.getByRole("link", { name: "Comparar municipios del Valle de Aburrá" }).click();
   const comparison = page.getByRole("table", { name: "Población urbana expuesta · 2022" });
   await expect(comparison.getByRole("row")).toHaveCount(11);
+  await expect(comparison.getByRole("link")).toHaveCount(9);
   await expect(comparison.getByRole("row", { name: /Sabaneta/ })).toContainText("61,5 %");
   const order = page.getByRole("combobox", { name: "Ordenar municipios" });
   const municipalities = comparison.getByRole("rowheader");
@@ -21,6 +22,14 @@ test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
   await comparison.getByRole("link", { name: "Sabaneta", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mapa de Sabaneta" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Exposición al ruido en 2022" })).toContainText("61,5 %");
+});
+
+test("abre el indicador de ruido de Girardota desde la comparación municipal", async ({ page }) => {
+  await page.goto("/ruido#municipios");
+  await page.getByRole("table", { name: "Población urbana expuesta · 2022" })
+    .getByRole("link", { name: "Girardota", exact: true }).click();
+  await expect(page).toHaveURL(/\/ciudades\/girardota#local-noise$/);
+  await expect(page.getByRole("region", { name: "Exposición al ruido en 2022" })).toContainText("47,4 %");
 });
 
 test("abre la ficha de Cúcuta desde su departamento", async ({ page }) => {
