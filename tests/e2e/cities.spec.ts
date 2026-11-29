@@ -5,7 +5,8 @@ test("combina la búsqueda por departamento con el filtro de indicadores", async
   await page.getByRole("searchbox", { name: "Buscar ciudad o departamento" }).fill("antioquia");
   const indicator = page.getByRole("combobox", { name: "Indicador disponible" });
   await indicator.selectOption("noise");
-  await expect(page.getByRole("link", { name: /Girardota.*Ruido ambiental/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Girardota.*Ruido en la cabecera urbana/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Medellín.*Ruido por barrio/ })).toBeVisible();
   await indicator.selectOption("air");
   await expect(page.getByRole("link", { name: /Envigado.*Calidad del aire/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Girardota/ })).toHaveCount(0);

@@ -6,7 +6,7 @@ type DirectoryCity = {
   slug: string;
   name: string;
   department: string;
-  noise: boolean;
+  noise?: string;
   air: boolean;
   prices: boolean;
 };
@@ -63,8 +63,9 @@ export function CityDirectory({ cities }: { cities: DirectoryCity[] }) {
                   <Link href={city.slug === "medellin" ? "/" : `/ciudades/${city.slug}`} prefetch={false} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-emerald-950 hover:underline">
                     <span className="font-semibold">{city.name}</span>
                     <span className="text-sm text-stone-700">
-                      {city.slug === "medellin" ? "Fichas de zona · Ruido ambiental" :
-                        indicatorKeys.filter((key) => city[key]).map((key) => indicators[key]).join(" · ") || "Mapa y fuentes locales"}
+                      {indicatorKeys.filter((key) => city[key]).map((key) =>
+                        key === "noise" ? city.noise : indicators[key]
+                      ).join(" · ") || "Mapa y fuentes locales"}
                     </span>
                   </Link>
                 </li>
