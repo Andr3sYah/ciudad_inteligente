@@ -88,3 +88,7 @@ Se añadió un enlace de salto visible al recibir el foco que lleva a un contene
 ## Caché de consultas fuera de Bogotá
 
 Las coordenadas fuera del rectángulo de cobertura devuelven sin consultar el servicio oficial el estado fuera de cobertura y una cabecera pública cacheable. Así se evita gasto de CPU y tráfico repetido en Vercel sin requerir Neon ni credenciales adicionales.
+
+## Caché de la referencia territorial
+
+La respuesta de /api/territories mantiene 300 segundos en navegador y 86.400 segundos en CDN, tanto con referencia pública sin Neon como con datos complementarios de una conexión activa. Se añadieron pruebas unitarias para los dos TTL públicos y se conserva la respuesta corta ante fallos de Neon.
