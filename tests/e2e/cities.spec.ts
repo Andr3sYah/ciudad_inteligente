@@ -9,6 +9,15 @@ test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
   const comparison = page.getByRole("table", { name: "Población urbana expuesta · 2022" });
   await expect(comparison.getByRole("row")).toHaveCount(11);
   await expect(comparison.getByRole("row", { name: /Sabaneta/ })).toContainText("61,5 %");
+  const order = page.getByRole("combobox", { name: "Ordenar municipios" });
+  const municipalities = comparison.getByRole("rowheader");
+  await order.selectOption("daytime");
+  await expect(municipalities.nth(0)).toHaveText("Sabaneta");
+  await expect(municipalities.nth(2)).toHaveText("Envigado");
+  await order.selectOption("nighttime");
+  await expect(municipalities.nth(2)).toHaveText("La Estrella");
+  await order.selectOption("name");
+  await expect(municipalities.nth(0)).toHaveText("Barbosa");
 });
 
 test("abre la ficha de Cúcuta desde su departamento", async ({ page }) => {
