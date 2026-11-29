@@ -70,3 +70,9 @@ F4-08 añadió 474 referencias con nombre de OpenStreetMap. La ficha agrupa bibl
 ## Serie comparativa y fichas
 
 El comparador permite desplegar la serie anual 2018–2030 de las dos zonas elegidas y abrir sus fichas directamente en el mapa. Los años sin proyección se muestran como Sin datos.
+
+## Ruido por barrio en móvil
+
+La ficha de la Comuna 9 muestra el ruido diurno y nocturno de Buenos Aires y de los demás barrios seleccionables, con enlace a la página del informe que contiene cada lectura. La integración disponible extiende la consulta a las 16 comunas; conserva como faltantes las lecturas no conciliadas o ambiguas. Se añadió una prueba de navegador a 375 px para verificar la ficha de Buenos Aires, su fuente y la ausencia de desplazamiento horizontal.
+
+El directorio y las fichas usan datos locales versionados: no requieren claves ni lecturas de Neon para esta consulta. Así se mantiene esta función pública fuera de las cuotas de base de datos del plan gratuito.

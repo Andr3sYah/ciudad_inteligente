@@ -134,6 +134,18 @@ test("la ficha de la Comuna 9 muestra el ruido al seleccionar un barrio", async 
   await expect(noise.getByText("54,07 dB(A)")).toBeVisible();
 });
 
+test("muestra el ruido de la Comuna 9 en móvil sin desbordamiento horizontal", async ({ page }) => {
+  const mobileWidth = 375;
+  await page.setViewportSize({ width: mobileWidth, height: 812 });
+  await page.goto("/mapa?zona=comuna%3A09");
+  const noise = page.getByRole("region", { name: "Ruido ambiental por barrio" });
+  await expect(noise.getByLabel("Barrio de la Comuna 9")).toHaveValue("Buenos Aires");
+  await expect(noise.getByText("69,19 dB(A)")).toBeVisible();
+  await expect(noise.getByRole("link", { name: "Informe del Área Metropolitana" })).toBeVisible();
+  const documentWidth = await page.locator("body").evaluate((body) => body.scrollWidth);
+  expect(documentWidth).toBeLessThanOrEqual(mobileWidth);
+});
+
 test("encuentra el ruido diurno y nocturno de un barrio con su fuente", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Ruido ambiental", exact: true }).click();
