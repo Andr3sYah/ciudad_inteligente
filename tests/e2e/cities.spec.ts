@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("combina la búsqueda por departamento con el filtro de indicadores", async ({ page }) => {
+  await page.goto("/ciudades");
+  await page.getByRole("searchbox", { name: "Buscar ciudad o departamento" }).fill("antioquia");
+  const indicator = page.getByRole("combobox", { name: "Indicador disponible" });
+  await indicator.selectOption("noise");
+  await expect(page.getByRole("link", { name: /Girardota.*Ruido ambiental/ })).toBeVisible();
+  await indicator.selectOption("air");
+  await expect(page.getByRole("link", { name: /Envigado.*Calidad del aire/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Girardota/ })).toHaveCount(0);
+});
+
 test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
   await page.goto("/ciudades/itagui");
   const noise = page.getByRole("region", { name: "Exposición al ruido en 2022" });
