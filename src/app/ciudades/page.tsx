@@ -10,6 +10,7 @@ const directory = cities.map(({ slug, name, department }) => ({
   slug,
   name,
   department,
+  security: slug === "medellin",
   noise: slug === "bogota" ? "Ruido por punto" :
     slug === "medellin" ? "Ruido por barrio" :
       Object.hasOwn(urbanNoiseExposure, slug) ? "Ruido en la cabecera urbana" : undefined,

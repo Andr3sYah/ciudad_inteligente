@@ -1,5 +1,14 @@
 import { expect, test } from "@playwright/test";
 
+test("abre los datos municipales de Medellín desde el filtro de seguridad", async ({ page }) => {
+  await page.goto("/ciudades");
+  await page.getByRole("combobox", { name: "Indicador disponible" }).selectOption("security");
+  await expect(page.getByRole("status")).toHaveText("1 ciudad");
+  await page.getByRole("link", { name: /Medellín.*Seguridad municipal/ }).click();
+  await expect(page.getByRole("heading", { name: "Seguridad en Medellín" })).toBeVisible();
+  await expect(page.getByText(/Casos registrados para todo el municipio/)).toBeVisible();
+});
+
 test("combina la búsqueda por departamento con el filtro de indicadores", async ({ page }) => {
   await page.goto("/ciudades");
   await page.getByRole("searchbox", { name: "Buscar ciudad o departamento" }).fill("antioquia");
