@@ -76,3 +76,7 @@ El comparador permite desplegar la serie anual 2018–2030 de las dos zonas eleg
 La ficha de la Comuna 9 muestra el ruido diurno y nocturno de Buenos Aires y de los demás barrios seleccionables, con enlace a la página del informe que contiene cada lectura. La integración disponible extiende la consulta a las 16 comunas; conserva como faltantes las lecturas no conciliadas o ambiguas. Se añadió una prueba de navegador a 375 px para verificar la ficha de Buenos Aires, su fuente y la ausencia de desplazamiento horizontal.
 
 El directorio y las fichas usan datos locales versionados: no requieren claves ni lecturas de Neon para esta consulta. Así se mantiene esta función pública fuera de las cuotas de base de datos del plan gratuito.
+
+## Ruido ambiental de Bogotá
+
+Se verificaron los cuatro registros oficiales de Datos Abiertos y su licencia CC BY 4.0, la cobertura declarada y las capas diurnas y nocturnas para jornadas ordinarias y dominicales. Las consultas reales devolvieron bandas `rango` para un punto de prueba. Se documentó la diferencia entre la vigencia indicada por el servicio general y la indicada por sus capas. El endpoint sigue mostrando el ciclo 2018–2021, no valores puntuales, y no requiere credenciales ni Neon. Se añadieron pruebas para la selección de capas, bandas desconocidas y el flujo móvil.

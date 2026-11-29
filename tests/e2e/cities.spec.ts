@@ -89,6 +89,8 @@ test("agrupa Envigado e Itagüí en Antioquia y muestra información ambiental l
 
 test("consulta una banda de ruido y comparte el punto con su jornada", async ({ page, request, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const mobileWidth = 375;
+  await page.setViewportSize({ width: mobileWidth, height: 812 });
   expect((await request.get("/api/ruido/bogota?lat=&lon=-74")).status()).toBe(400);
   expect((await request.get("/api/ruido/bogota?lat=4.711&lon=-74.0721&jornada=otra")).status()).toBe(400);
   const outside = await request.get("/api/ruido/bogota?lat=6.25&lon=-75.57");
@@ -115,6 +117,8 @@ test("consulta una banda de ruido y comparte el punto con su jornada", async ({ 
   await page.goto(link);
   await expect(noise.getByLabel("Jornada del estudio")).toHaveValue("dominical");
   await expect(noise.getByText("60,1–65 dB(A)")).toBeVisible();
+  const documentWidth = await page.locator("body").evaluate((body) => body.scrollWidth);
+  expect(documentWidth).toBeLessThanOrEqual(mobileWidth);
   await page.getByRole("button", { name: "Borrar punto" }).click();
   await expect(noise).toHaveCount(0);
 });
