@@ -92,3 +92,7 @@ Las coordenadas fuera del rectángulo de cobertura devuelven sin consultar el se
 ## Caché de la referencia territorial
 
 La respuesta de /api/territories mantiene 300 segundos en navegador y 86.400 segundos en CDN, tanto con referencia pública sin Neon como con datos complementarios de una conexión activa. Se añadieron pruebas unitarias para los dos TTL públicos y se conserva la respuesta corta ante fallos de Neon.
+
+## Revalidación territorial ante fallos
+
+Cuando Neon falla, /api/territories conserva brevemente una respuesta pública mientras revalida en segundo plano durante 300 segundos. Así se limita el volumen de reintentos ante caídas sin cambiar datos ni requerir credenciales adicionales.
