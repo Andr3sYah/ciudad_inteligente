@@ -27,7 +27,7 @@ export default async function CityPage({ params }: CityPageProps) {
   const city = additionalCities.find(({ slug }) => slug === ciudad);
   if (!city) notFound();
   const air = airQualityObservations[city.slug];
-  const noise = city.slug === "envigado" || city.slug === "itagui" ? urbanNoiseExposure[city.slug] : undefined;
+  const noise = Object.entries(urbanNoiseExposure).find(([slug]) => slug === city.slug)?.[1];
   const inflation = cityInflation.cities.find(({ slug }) => slug === city.slug);
   const annualPercent = inflation && new Intl.NumberFormat("es-CO", {
     style: "percent",

@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { noiseReportUrl } from "@/config/noise";
+import { additionalCities } from "@/config/cities";
+import { urbanNoiseExposure } from "@/data/aburra-noise-2022";
 import { MunicipalNoiseTable } from "./municipal-noise-table";
 import { NoiseDirectory } from "./noise-directory";
 
 export const metadata = { title: "Ruido ambiental por barrio en Medellín" };
+const municipalProfileSlugs = additionalCities.map(({ slug }) => slug)
+  .filter((slug) => Object.hasOwn(urbanNoiseExposure, slug));
 
 export default function NoisePage() {
   return (
@@ -27,7 +31,7 @@ export default function NoisePage() {
       <section id="municipios" aria-labelledby="municipal-noise" className="mt-8 scroll-mt-4 border-t border-stone-300 pt-5">
         <h2 id="municipal-noise" className="font-editorial text-2xl text-emerald-950">Ruido en el Valle de Aburrá</h2>
         <p className="mt-2 max-w-prose text-sm text-stone-700">El estudio estima qué proporción de habitantes de cada cabecera urbana estuvo expuesta por encima del umbral de su horario. Los valores resumen el área urbana de cada municipio.</p>
-        <MunicipalNoiseTable />
+        <MunicipalNoiseTable profileSlugs={municipalProfileSlugs} />
         <a href={noiseReportUrl + "#page=8"} className="mt-2 inline-block text-sm font-semibold underline underline-offset-4">Informe del Área Metropolitana · tabla 3</a>
       </section>
     </main>

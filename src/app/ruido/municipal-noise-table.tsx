@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { urbanNoiseExposure } from "@/data/aburra-noise-2022";
 
 const alphabeticalRows = Object.entries(urbanNoiseExposure);
 type Order = "name" | "daytime" | "nighttime";
 
-export function MunicipalNoiseTable() {
+export function MunicipalNoiseTable({ profileSlugs }: { profileSlugs: readonly string[] }) {
   const [order, setOrder] = useState<Order>("name");
   const rows = order === "name" ? alphabeticalRows : [...alphabeticalRows].sort(([, a], [, b]) =>
     Number(b[order].replace(",", ".")) - Number(a[order].replace(",", "."))
@@ -38,7 +39,11 @@ export function MunicipalNoiseTable() {
         <tbody className="divide-y divide-stone-200">
           {rows.map(([slug, { name, daytime, nighttime }]) => (
             <tr key={slug}>
-              <th scope="row" className="py-2 text-left font-medium">{name}</th>
+              <th scope="row" className="py-2 text-left font-medium">
+                {profileSlugs.includes(slug) ? (
+                  <Link href={`/ciudades/${slug}#local-noise`} prefetch={false} className="underline underline-offset-4">{name}</Link>
+                ) : name}
+              </th>
               <td className="py-2 text-right tabular-nums">{daytime} %</td>
               <td className="py-2 text-right tabular-nums">{nighttime} %</td>
             </tr>

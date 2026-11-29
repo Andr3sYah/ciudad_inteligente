@@ -18,6 +18,9 @@ test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
   await expect(municipalities.nth(2)).toHaveText("La Estrella");
   await order.selectOption("name");
   await expect(municipalities.nth(0)).toHaveText("Barbosa");
+  await comparison.getByRole("link", { name: "Sabaneta", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Mapa de Sabaneta" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Exposición al ruido en 2022" })).toContainText("61,5 %");
 });
 
 test("abre la ficha de Cúcuta desde su departamento", async ({ page }) => {

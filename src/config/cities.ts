@@ -3,6 +3,8 @@ export const cities = [
   { slug: "medellin", name: "Medellín", department: "Antioquia", center: [6.25, -75.57], dataUrl: "https://medata.app.medellin.gov.co/" },
   { slug: "envigado", name: "Envigado", department: "Antioquia", center: [6.171, -75.587], dataUrl: "https://sigeme.envigado.gov.co/mapgis9/mapa.jsp?aplicacion=4&css=resources%2Fapp_envigado.css" },
   { slug: "itagui", name: "Itagüí", department: "Antioquia", center: [6.173, -75.614], dataUrl: "https://itagui.gov.co/transparencia/datos_abiertos/0/" },
+  { slug: "bello", name: "Bello", department: "Antioquia", center: [6.337, -75.558], dataUrl: "https://datos.bello.gov.co/" },
+  { slug: "sabaneta", name: "Sabaneta", department: "Antioquia", center: [6.151, -75.616], dataUrl: "https://sabaneta.gov.co/instrumentos/datos-abiertos" },
   { slug: "cali", name: "Cali", department: "Valle del Cauca", center: [3.437, -76.522], dataUrl: "https://www.cali.gov.co/boletines/publicaciones/194203/consulta-los-datos-abiertos-de-santiago-de-cali/" },
   { slug: "barranquilla", name: "Barranquilla", department: "Atlántico", center: [10.975, -74.806], dataUrl: "https://barranquilla.gov.co/publicacion-de-datos-abiertos" },
   { slug: "cartagena", name: "Cartagena", department: "Bolívar", center: [10.39, -75.49], dataUrl: "https://datosabiertos.cartagena.gov.co/" },
