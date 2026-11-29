@@ -71,8 +71,8 @@ Estados permitidos: PENDIENTE, EN PROGRESO, EN VALIDACIÓN, COMPLETADO y BLOQUEA
 
 ## Entregas de datos por ciudad
 
-1. **Medellín, ficha piloto de Buenos Aires.** Mostrar el ruido diurno y nocturno de los 17 barrios de la Comuna 9 dentro de la ficha del mapa. Conciliar nombres con el perfil territorial de la Alcaldía y comprobar que cada lectura enlaza a la tabla del Área Metropolitana.
-2. **Extender las fichas de Medellín.** Repetir la conciliación en otras comunas y probar la lectura en móvil. Ordenar los datos por necesidades del ciudadano, empezando por ruido, seguridad, movilidad cotidiana y costo. Mostrar la escala de cada cifra y conservar los faltantes.
+1. **Medellín, ficha piloto de Buenos Aires — COMPLETADO.** La ficha del mapa muestra el ruido diurno y nocturno de los 17 barrios de la Comuna 9. Los nombres se concilian con el perfil territorial de la Alcaldía y cada lectura enlaza al informe del Área Metropolitana.
+2. **Extender las fichas de Medellín — COMPLETADO para ruido.** Las fichas integran la consulta por barrio en las 16 comunas y conservan como faltantes las lecturas no conciliadas o ambiguas. Una prueba de navegador verifica Buenos Aires y la fuente en una pantalla de 375 px sin desbordamiento horizontal. La ampliación de seguridad, movilidad cotidiana y costo sigue pendiente; cada cifra debe indicar escala y cobertura.
 3. **Bogotá.** Probar la descarga o consulta de los mapas estratégicos de ruido de la Secretaría Distrital de Ambiente, con licencia CC BY 4.0. Verificar rangos, cobertura y periodos antes de mostrar un resultado por punto. Evaluar seguridad por localidad con una fuente y un periodo compatibles.
 4. **Cali, Barranquilla, Cartagena y Bucaramanga.** Priorizar un dato útil por ciudad después de verificar su fuente, vigencia, licencia y nivel geográfico. Registrar qué fuentes se consultan sin credenciales y qué acceso requiere un proveedor. Pedir claves únicamente cuando una fuente concreta lo requiera.
 
