@@ -8,6 +8,10 @@ import { airQualityArchive, airQualityObservations } from "@/data/aburra-air-202
 import { CityMapPanel } from "../city-map-panel";
 
 type CityPageProps = { params: Promise<{ ciudad: string }> };
+const urbanNoiseExposure = {
+  envigado: { daytime: "18,1", nighttime: "50,7" },
+  itagui: { daytime: "22,0", nighttime: "58,3" },
+};
 
 export const dynamicParams = false;
 
@@ -26,6 +30,7 @@ export default async function CityPage({ params }: CityPageProps) {
   const city = additionalCities.find(({ slug }) => slug === ciudad);
   if (!city) notFound();
   const air = airQualityObservations[city.slug];
+  const noise = city.slug === "envigado" || city.slug === "itagui" ? urbanNoiseExposure[city.slug] : undefined;
   const inflation = cityInflation.cities.find(({ slug }) => slug === city.slug);
   const annualPercent = inflation && new Intl.NumberFormat("es-CO", {
     style: "percent",
@@ -40,6 +45,17 @@ export default async function CityPage({ params }: CityPageProps) {
       <Suspense fallback={<p className="mt-6 h-[55vh] min-h-80 rounded-2xl bg-stone-200 p-4 text-sm">Cargando mapa…</p>}>
         <CityMapPanel name={city.name} center={city.center} noiseEnabled={city.slug === "bogota"} stations={city.slug === "bogota" ? bogotaStations : undefined} />
       </Suspense>
+      {noise && (
+        <section aria-labelledby="local-noise" className="mt-5 border-t border-stone-300 pt-4">
+          <h2 id="local-noise" className="font-editorial text-2xl text-emerald-950">Exposición al ruido en 2022</h2>
+          <p className="mt-2 text-sm text-stone-800">Porcentaje estimado de habitantes de la cabecera urbana expuestos por encima del valor de referencia de cada periodo.</p>
+          <ul className="mt-2 space-y-1 text-sm text-stone-800">
+            <li>Día · <strong>{noise.daytime} %</strong> por encima de 65 dB(A)</li>
+            <li>Noche · <strong>{noise.nighttime} %</strong> por encima de 55 dB(A)</li>
+          </ul>
+          <a href="https://www.metropol.gov.co/ambiental/Ruido/An%C3%A1lisis%20Indicadores%20acusticos%20por%20barrio%202023.%20Mapa%202022.pdf" className="mt-2 inline-block text-sm font-semibold underline underline-offset-4">Informe del Área Metropolitana · tabla 3</a>
+        </section>
+      )}
       {inflation && (
         <section aria-labelledby="local-prices" className="mt-5 border-t border-stone-300 pt-4">
           <h2 id="local-prices" className="font-editorial text-2xl text-emerald-950">Precios y presupuesto</h2>
@@ -66,7 +82,7 @@ export default async function CityPage({ params }: CityPageProps) {
         <ul className="mt-2 space-y-1 text-sm text-stone-700">
           <li>Ruido ambiental: {city.slug === "bogota"
             ? "consulta un punto en el mapa y elige horario diurno o nocturno."
-            : air ? "consulta los mapas oficiales del Área Metropolitana enlazados abajo."
+            : noise ? "consulta la estimación para la cabecera urbana y los mapas oficiales."
               : "pendiente de incorporar para esta ciudad."}</li>
           <li>Seguridad por barrio: pendiente de incorporar para esta ciudad.</li>
           {inflation && <li>Precios: variación del IPC a escala de ciudad.</li>}
@@ -75,7 +91,7 @@ export default async function CityPage({ params }: CityPageProps) {
         <a href={city.dataUrl} className="mt-2 inline-block text-sm font-semibold text-emerald-950 underline underline-offset-4">
           {city.slug === "envigado" ? "Visor geográfico de Envigado" : "Datos abiertos de " + city.name}
         </a>
-        {air && <p className="mt-2 text-sm text-stone-700">
+        {noise && <p className="mt-2 text-sm text-stone-700">
           <a className="underline underline-offset-4" href="https://www.metropol.gov.co/area-metropolitana/Pages/Aire/Acciones-%20por-el-territorio/Mapas_de_ruido.aspx">Mapas de ruido de 2022 del Área Metropolitana</a>.
         </p>}
         {city.slug === "bogota" && (

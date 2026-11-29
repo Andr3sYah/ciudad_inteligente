@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
+  await page.goto("/ciudades/itagui");
+  const noise = page.getByRole("region", { name: "Exposición al ruido en 2022" });
+  await expect(noise).toContainText("22,0 % por encima de 65 dB(A)");
+  await expect(noise).toContainText("58,3 % por encima de 55 dB(A)");
+});
+
 test("abre la ficha de Cúcuta desde su departamento", async ({ page }) => {
   await page.goto("/ciudades");
   await page.getByRole("region", { name: "Norte de Santander", exact: true })
