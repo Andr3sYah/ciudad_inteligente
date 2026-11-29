@@ -5,6 +5,10 @@ test("muestra la exposición urbana al ruido de Itagüí", async ({ page }) => {
   const noise = page.getByRole("region", { name: "Exposición al ruido en 2022" });
   await expect(noise).toContainText("22,0 % por encima de 65 dB(A)");
   await expect(noise).toContainText("58,3 % por encima de 55 dB(A)");
+  await noise.getByRole("link", { name: "Comparar municipios del Valle de Aburrá" }).click();
+  const comparison = page.getByRole("table", { name: "Población urbana expuesta · 2022" });
+  await expect(comparison.getByRole("row")).toHaveCount(11);
+  await expect(comparison.getByRole("row", { name: /Sabaneta/ })).toContainText("61,5 %");
 });
 
 test("abre la ficha de Cúcuta desde su departamento", async ({ page }) => {
