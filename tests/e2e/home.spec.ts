@@ -9,6 +9,15 @@ test("carga la aplicación en español colombiano", async ({ page }) => {
   );
 });
 
+test("permite saltar al contenido principal con el teclado", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", { name: "Saltar al contenido principal" });
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#contenido-principal")).toBeFocused();
+});
+
 test("el mapa aparece antes del buscador en una pantalla estrecha", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

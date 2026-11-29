@@ -80,3 +80,7 @@ El directorio y las fichas usan datos locales versionados: no requieren claves n
 ## Ruido ambiental de Bogotá
 
 Se verificaron los cuatro registros oficiales de Datos Abiertos y su licencia CC BY 4.0, la cobertura declarada y las capas diurnas y nocturnas para jornadas ordinarias y dominicales. Las consultas reales devolvieron bandas `rango` para un punto de prueba. Se documentó la diferencia entre la vigencia indicada por el servicio general y la indicada por sus capas. El endpoint sigue mostrando el ciclo 2018–2021, no valores puntuales, y no requiere credenciales ni Neon. Se añadieron pruebas para la selección de capas, bandas desconocidas y el flujo móvil.
+
+## Acceso por teclado al contenido
+
+Se añadió un enlace de salto visible al recibir el foco que lleva a un contenedor principal enfocable. Conserva la navegación pública sin cuentas ni variables y añade una prueba de navegador para Tab y Enter. Esta mejora forma parte de la validación final de accesibilidad F9-01.
