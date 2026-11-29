@@ -18,6 +18,19 @@ it("permite cachear las bandas verificadas del estudio", async () => {
   });
 });
 
+it("cachea sin consultar el origen cuando el punto está fuera de Bogotá", async () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const response = await GET(new Request("http://localhost/api/ruido/bogota?lat=6.25&lon=-75.57"));
+
+  expect(fetch).not.toHaveBeenCalled();
+  expect(response.headers.get("Cache-Control")).toBe("public, max-age=300, s-maxage=86400");
+  expect(await response.json()).toEqual({
+    day: { status: "outside" },
+    night: { status: "outside" },
+  });
+});
+
 it("evita cachear una caída parcial del servicio oficial", async () => {
   const fetch = vi.fn(async () => Response.json({ features: [] }))
     .mockRejectedValueOnce(new Error("Servicio no disponible"));
