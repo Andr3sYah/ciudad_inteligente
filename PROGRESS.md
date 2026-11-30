@@ -104,3 +104,7 @@ La prueba pública release-smoke verifica ahora que /api/territories incluye cac
 ## Validación pública de despliegue
 
 La comprobación pública separa configuración ausente, sintaxis inválida y protocolo no PostgreSQL sin conectar a Neon ni imprimir valores. Las pruebas unitarias cubren publicación sin base de datos y rechazo de formatos inválidos, mientras la versión completa conserva la comprobación de permisos existente.
+
+## Cabeceras públicas de seguridad
+
+Las rutas públicas incluyen bloqueo de incrustación, prevención de detección MIME, política de referencias y permisos mínimos para cámara y micrófono. La geolocalización se conserva para las funciones de cercanía del mapa.
