@@ -4,6 +4,7 @@ import { populationMetadata, sourceLicense, type TerritoryCollection } from "../
 test("la API pública entrega las 21 zonas de referencia con su fuente y licencia", { tag: "@release-smoke" }, async ({ request }) => {
   const response = await request.get("/api/territories");
   await expect(response).toBeOK();
+  expect(response.headers()["x-powered-by"]).toBeUndefined();
   expect(response.headers()["cache-control"]).toContain("max-age=300");
   expect(response.headers()["cache-control"]).toContain("s-maxage=86400");
   const collection: TerritoryCollection = await response.json();

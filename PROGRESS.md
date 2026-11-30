@@ -108,3 +108,7 @@ La comprobación pública separa configuración ausente, sintaxis inválida y pr
 ## Cabeceras públicas de seguridad
 
 Las rutas públicas incluyen bloqueo de incrustación, prevención de detección MIME, política de referencias y permisos mínimos para cámara y micrófono. La geolocalización se conserva para las funciones de cercanía del mapa.
+
+## Identificación del servidor
+
+Next.js deja de enviar X-Powered-By en las respuestas públicas. El smoke release verifica la ausencia de esa cabecera junto con el caché territorial.
