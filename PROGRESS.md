@@ -100,3 +100,7 @@ Cuando Neon falla, /api/territories conserva brevemente una respuesta pública m
 ## Smoke de caché territorial
 
 La prueba pública release-smoke verifica ahora que /api/territories incluye caché de navegador de 300 segundos y caché compartida de 86.400 segundos. Esta comprobación protege el presupuesto de Vercel y confirma que la optimización se conserva en el build de publicación.
+
+## Validación pública de despliegue
+
+La comprobación pública separa configuración ausente, sintaxis inválida y protocolo no PostgreSQL sin conectar a Neon ni imprimir valores. Las pruebas unitarias cubren publicación sin base de datos y rechazo de formatos inválidos, mientras la versión completa conserva la comprobación de permisos existente.

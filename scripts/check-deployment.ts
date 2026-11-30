@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { Client } from "pg";
+import { inspectPublicDatabase } from "../src/lib/deployment-config";
 
 const checks = [
   { key: "DATABASE_URL", role: "ciudad_reader", direct: false },
@@ -64,8 +65,16 @@ async function main() {
   }
   if (existsSync(".env")) process.loadEnvFile(".env");
   if (publicOnly) {
-    const issue = process.env.DATABASE_URL?.trim() ? await checkDatabase(checks[0]) : null;
-    const state = issue ?? (process.env.DATABASE_URL?.trim() ? "verificada" : "sin configurar, se usará la referencia incluida");
+    const configured = process.env.DATABASE_URL?.trim();
+    const publicState = inspectPublicDatabase(configured);
+    const issue = publicState === "sin configurar"
+      ? null
+      : publicState === "verificada"
+        ? await checkDatabase(checks[0])
+        : publicState;
+    const state = publicState === "sin configurar"
+      ? "sin configurar, se usará la referencia incluida"
+      : issue ?? "verificada";
     console.log("DATABASE_URL — " + state);
     console.log("La consulta pública funciona con los datos incluidos y sin claves de IA.");
     if (issue) process.exitCode = 1;
