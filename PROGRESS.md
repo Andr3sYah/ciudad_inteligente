@@ -96,3 +96,7 @@ La respuesta de /api/territories mantiene 300 segundos en navegador y 86.400 seg
 ## Revalidación territorial ante fallos
 
 Cuando Neon falla, /api/territories conserva brevemente una respuesta pública mientras revalida en segundo plano durante 300 segundos. Así se limita el volumen de reintentos ante caídas sin cambiar datos ni requerir credenciales adicionales.
+
+## Smoke de caché territorial
+
+La prueba pública release-smoke verifica ahora que /api/territories incluye caché de navegador de 300 segundos y caché compartida de 86.400 segundos. Esta comprobación protege el presupuesto de Vercel y confirma que la optimización se conserva en el build de publicación.
