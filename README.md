@@ -47,6 +47,8 @@ La primera versión pública cubre 16 comunas y 5 corregimientos. Incluye mapa, 
 
 La prueba de humo se ejecuta con `npm run test:smoke` después de `npm run build`. Para verificar una publicación, define `SMOKE_BASE_URL` con el origen HTTPS de Vercel y ejecuta el mismo comando. Con esa variable, Playwright usa la URL indicada y ejecuta únicamente la prueba de humo.
 
+El smoke test también comprueba las cabeceras públicas de seguridad en una página y en la API de territorios.
+
 La cobertura de barrios y veredas depende de validar la licencia vectorial. El [plan original](PLAN.md) registra la ampliación de cobertura y los indicadores adicionales pendientes.
 
 Si se incorpora Neon a la publicación:

@@ -1,6 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { populationMetadata, sourceLicense, type TerritoryCollection } from "../../src/config/map";
 
+test("la versión pública conserva las cabeceras de seguridad en páginas y API", { tag: "@release-smoke" }, async ({ request }) => {
+  for (const path of ["/", "/api/territories"]) {
+    const response = await request.get(path);
+    await expect(response).toBeOK();
+    expect(response.headers()).toMatchObject({
+      "x-frame-options": "DENY",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+    });
+  }
+});
+
 test("la API pública entrega las 21 zonas de referencia con su fuente y licencia", { tag: "@release-smoke" }, async ({ request }) => {
   const response = await request.get("/api/territories");
   await expect(response).toBeOK();
