@@ -17,19 +17,33 @@ test("la versión pública conserva las cabeceras de seguridad en páginas y API
 test("la versión pública ofrece robots y un sitemap cacheables", { tag: "@release-smoke" }, async ({ request }) => {
   const robotsResponse = await request.get("/robots.txt");
   await expect(robotsResponse).toBeOK();
+  expect(robotsResponse.headers()["content-type"]).toContain("text/plain");
   expect(robotsResponse.headers()["cache-control"]).toContain("max-age=300");
   expect(robotsResponse.headers()["cache-control"]).toContain("s-maxage=86400");
-  expect(await robotsResponse.text()).toContain("Disallow: /api/");
-  expect(await robotsResponse.text()).toContain("/sitemap.xml");
+  const robots = await robotsResponse.text();
+  expect(robots).toContain("Disallow: /api/");
+  expect(robots).toContain("/sitemap.xml");
 
   const sitemapResponse = await request.get("/sitemap.xml");
   await expect(sitemapResponse).toBeOK();
+  expect(sitemapResponse.headers()["content-type"]).toContain("application/xml");
   expect(sitemapResponse.headers()["cache-control"]).toContain("max-age=300");
   expect(sitemapResponse.headers()["cache-control"]).toContain("s-maxage=86400");
   const sitemap = await sitemapResponse.text();
   expect(sitemap).toContain("<urlset");
   expect(sitemap).toContain("/ciudades/bogota");
   expect(sitemap).toContain("/datos");
+
+  const sitemapDirective = robots.match(/^Sitemap: (.+)$/m)?.[1];
+  expect(sitemapDirective).toBe(new URL("/sitemap.xml", robotsResponse.url()).href);
+  const locations = (sitemap.match(/<loc>[^<]+<\/loc>/g) ?? [])
+    .map((entry) => entry.replace(/^<loc>|<\/loc>$/g, ""));
+  expect(locations.length).toBeGreaterThan(0);
+  for (const location of locations) {
+    const url = new URL(location);
+    expect(url.origin).toBe(new URL(sitemapResponse.url()).origin);
+    expect(url.pathname).not.toMatch(/^\/api(?:\/|$)/);
+  }
 });
 
 test("la API pública entrega las 21 zonas de referencia con su fuente y licencia", { tag: "@release-smoke" }, async ({ request }) => {

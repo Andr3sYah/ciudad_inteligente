@@ -136,3 +136,5 @@ La ruta `/datos` presenta el catálogo existente como una página estática, enl
 ## Descubrimiento público
 
 Se añadieron `/robots.txt` y `/sitemap.xml` para los recursos públicos y las fichas de ciudad. Ambos conservan caché de navegador por 300 segundos y caché compartida por 86.400 segundos, sin claves, Neon ni fuentes externas en tiempo de ejecución.
+
+La prueba de humo valida los tipos de contenido y comprueba que las ubicaciones del sitemap sean absolutas, del mismo origen y no apunten a rutas de API. Pasaron el build de producción y las cinco pruebas de humo. Es una verificación adicional de F9-01; la validación completa de publicación y operación sigue pendiente.
