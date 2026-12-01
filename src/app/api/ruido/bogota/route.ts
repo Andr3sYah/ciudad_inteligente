@@ -16,12 +16,15 @@ async function findBand(layer: 0 | 1 | 2 | 3, lat: number, lon: number): Promise
   url.search = new URLSearchParams({
     f: "json", geometry: lon + "," + lat, geometryType: "esriGeometryPoint", inSR: "4326",
     spatialRel: "esriSpatialRelIntersects", outFields: "rango", returnGeometry: "false",
+    resultRecordCount: "2",
   }).toString();
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(5_000), redirect: "error" });
     if (!response.ok) return { status: "unavailable" };
     const result = await response.json();
-    if (result.error || result.exceededTransferLimit || !Array.isArray(result.features)) return { status: "unavailable" };
+    if (result.error || result.exceededTransferLimit || !Array.isArray(result.features) || result.features.length > 2) {
+      return { status: "unavailable" };
+    }
     if (!result.features.length) return { status: "outside" };
     const features: { attributes?: { rango?: unknown } }[] = result.features;
     const labels = new Set(features.map((feature) => bandLabel(feature?.attributes?.rango)));

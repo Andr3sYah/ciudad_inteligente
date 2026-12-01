@@ -138,3 +138,9 @@ La ruta `/datos` presenta el catálogo existente como una página estática, enl
 Se añadieron `/robots.txt` y `/sitemap.xml` para los recursos públicos y las fichas de ciudad. Ambos conservan caché de navegador por 300 segundos y caché compartida por 86.400 segundos, sin claves, Neon ni fuentes externas en tiempo de ejecución.
 
 La prueba de humo valida los tipos de contenido y comprueba que las ubicaciones del sitemap sean absolutas, del mismo origen y no apunten a rutas de API. Pasaron el build de producción y las cinco pruebas de humo. Es una verificación adicional de F9-01; la validación completa de publicación y operación sigue pendiente.
+
+## Límite de respuesta para ruido de Bogotá
+
+Las consultas al servicio oficial del ruido solicitan como máximo dos entidades por capa y rechazan respuestas que superen el límite. Así se acota el procesamiento de puntos de borde sin cambiar la banda publicada ni añadir datos, llamadas a Neon o variables. La prueba unitaria verifica el límite en ambas jornadas y el estado no cacheable ante respuestas excesivas.
+
+Pasaron las siete pruebas focalizadas, ESLint para la ruta y el test, TypeScript y el build de producción. La comprobación acotada del endpoint oficial con `resultRecordCount=2` agotó el timeout de 15 segundos; queda pendiente confirmar en vivo que el proveedor aplique ese parámetro.

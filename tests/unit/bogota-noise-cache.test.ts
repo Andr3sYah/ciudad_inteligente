@@ -52,11 +52,32 @@ it.each([
   const queriedLayers = fetch.mock.calls
     .map(([input]) => new URL(String(input)).pathname.match(/MapServer\/(\d+)\/query$/)?.[1])
     .sort();
+  const resultLimits = fetch.mock.calls
+    .map(([input]) => new URL(String(input)).searchParams.get("resultRecordCount"));
 
   expect(queriedLayers).toEqual([...layers].sort());
+  expect(resultLimits).toEqual(["2", "2"]);
   expect(await response.json()).toEqual({
     day: { status: "available", label: "65,1–70" },
     night: { status: "available", label: "65,1–70" },
+  });
+});
+
+it("no usa ni cachea respuestas con más de dos entidades por capa", async () => {
+  const fetch = vi.fn(async () => Response.json({
+    features: [
+      { attributes: { rango: "60.1 a 65" } },
+      { attributes: { rango: "60.1 a 65" } },
+      { attributes: { rango: "60.1 a 65" } },
+    ],
+  }));
+  vi.stubGlobal("fetch", fetch);
+  const response = await GET(new Request(point));
+
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(await response.json()).toEqual({
+    day: { status: "unavailable" },
+    night: { status: "unavailable" },
   });
 });
 
