@@ -14,6 +14,24 @@ test("la versión pública conserva las cabeceras de seguridad en páginas y API
   }
 });
 
+test("la versión pública ofrece robots y un sitemap cacheables", { tag: "@release-smoke" }, async ({ request }) => {
+  const robotsResponse = await request.get("/robots.txt");
+  await expect(robotsResponse).toBeOK();
+  expect(robotsResponse.headers()["cache-control"]).toContain("max-age=300");
+  expect(robotsResponse.headers()["cache-control"]).toContain("s-maxage=86400");
+  expect(await robotsResponse.text()).toContain("Disallow: /api/");
+  expect(await robotsResponse.text()).toContain("/sitemap.xml");
+
+  const sitemapResponse = await request.get("/sitemap.xml");
+  await expect(sitemapResponse).toBeOK();
+  expect(sitemapResponse.headers()["cache-control"]).toContain("max-age=300");
+  expect(sitemapResponse.headers()["cache-control"]).toContain("s-maxage=86400");
+  const sitemap = await sitemapResponse.text();
+  expect(sitemap).toContain("<urlset");
+  expect(sitemap).toContain("/ciudades/bogota");
+  expect(sitemap).toContain("/datos");
+});
+
 test("la API pública entrega las 21 zonas de referencia con su fuente y licencia", { tag: "@release-smoke" }, async ({ request }) => {
   const response = await request.get("/api/territories");
   await expect(response).toBeOK();
