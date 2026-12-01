@@ -18,6 +18,19 @@ test("permite saltar al contenido principal con el teclado", async ({ page }) =>
   await expect(page.locator("#contenido-principal")).toBeFocused();
 });
 
+test("muestra un foco visible al navegar a un enlace con Tab", async ({ page }) => {
+  await page.goto("/mapa");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+
+  const firstNavigationLink = page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link").first();
+  await expect(firstNavigationLink).toBeFocused();
+  await expect(firstNavigationLink).toHaveCSS("outline-style", "solid");
+  await expect(firstNavigationLink).toHaveCSS("outline-width", "3px");
+  await expect(firstNavigationLink).toHaveCSS("outline-offset", "3px");
+});
+
 test("el mapa aparece antes del buscador en una pantalla estrecha", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

@@ -25,6 +25,7 @@ npm run test:e2e
 ```
 
 Playwright arranca la compilación de producción en el puerto local 3190. En Linux CI se instalan también las dependencias de Chromium con `--with-deps`.
+Las pruebas de navegador cubren la navegación por teclado y el indicador de foco visible.
 
 - [Plan y criterios de aceptación](PLAN.md)
 - [Progreso](PROGRESS.md) y [decisiones](DECISIONS.md)
