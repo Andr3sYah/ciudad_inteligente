@@ -82,3 +82,7 @@ La Secretaría Distrital de Ambiente publica cuatro capas de los Mapas Estratég
 Cada capa devuelve el campo `rango` en bandas de dB(A), desde «< 35» hasta «80 >», no una medición puntual exacta. La ficha consulta la banda que contiene el punto y conserva el periodo de estudio 2018–2021. Los registros del catálogo indican escala 1:10.000, fecha de citación 31 de diciembre de 2021 y un área que cubre Bogotá. La descripción del servicio general indica vigencia hasta 2022, mientras las descripciones individuales de las capas indican vigencia hasta 2025; no se interpreta esa diferencia como un nuevo periodo de medición. El 29 de noviembre de 2026 se verificaron las cuatro consultas al punto de prueba y sus bandas de respuesta.
 
 La consulta pública no requiere API key ni conexión a Neon. El endpoint del proyecto limita las solicitudes a coordenadas plausibles de Bogotá, solicita solo `rango`, no descarga geometrías y permite caché de CDN cuando ambas jornadas responden correctamente.
+
+## Catálogo público de conjuntos locales
+
+La página `/datos` presenta los cinco conjuntos locales expuestos por `GET /api/catalog`, con cobertura, cantidad de registros, fecha de corte disponible, fuente y enlace de licencia cuando está verificada. La página se genera estáticamente desde los archivos versionados: no consulta Neon ni fuentes externas al atender una visita. El conjunto de ruido de Medellín se muestra con licencia pendiente de verificación; no se atribuye una licencia hasta confirmar el permiso aplicable.

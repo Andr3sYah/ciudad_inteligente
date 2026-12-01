@@ -48,6 +48,8 @@ La primera versión pública cubre 16 comunas y 5 corregimientos. Incluye mapa, 
 
 `GET /api/catalog` publica un inventario breve de los conjuntos locales habilitados, sus licencias, cobertura y cantidad de registros. No usa Neon ni solicita credenciales. La respuesta conserva caché de navegador por 300 segundos y caché compartida por 86.400 segundos.
 
+La página [/datos](/datos) presenta ese catálogo con fuentes, cobertura, cantidad y licencias verificadas; los conjuntos pendientes de validación se identifican claramente. Se genera desde los datos locales y no hace consultas de base de datos en tiempo de ejecución.
+
 La prueba de humo se ejecuta con `npm run test:smoke` después de `npm run build`. Para verificar una publicación, define `SMOKE_BASE_URL` con el origen HTTPS de Vercel y ejecuta el mismo comando. Con esa variable, Playwright usa la URL indicada y ejecuta únicamente la prueba de humo.
 
 El smoke test también comprueba las cabeceras públicas de seguridad en una página y en la API de territorios.
