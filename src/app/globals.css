@@ -4,3 +4,8 @@
 @theme {
   --font-editorial: Georgia, "Times New Roman", serif;
 }
+
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid #047857;
+  outline-offset: 3px;
+}
