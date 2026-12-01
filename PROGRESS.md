@@ -128,3 +128,7 @@ Se añadió una prueba de navegador que verifica a 375 px de ancho las rutas pú
 ## Catálogo público de conjuntos
 
 Se añadió `GET /api/catalog` para mostrar sin cuenta los conjuntos locales habilitados, su cobertura, licencia, corte y conteo. La respuesta no usa Neon ni credenciales y conserva caché pública de 300 segundos en navegador y 86.400 segundos en CDN. Las pruebas unitarias verifican los cinco conjuntos disponibles y sus cantidades. El ruido de Medellín conserva licencia `null` hasta completar su validación específica; el catálogo no presenta una licencia sin comprobar. El smoke público incluye la respuesta y sus TTL.
+
+## Vista pública del catálogo
+
+La ruta `/datos` presenta el catálogo existente como una página estática, enlazada desde la navegación del mapa. Expone cobertura, cantidad, corte disponible, procedencia y licencia verificada, y distingue el ruido de Medellín como pendiente de validación de licencia. Se genera desde los datos locales, sin solicitar la API ni invocar funciones de servidor o Neon por visita; el tráfico estático sigue sujeto al límite de transferencia de Vercel. Playwright comprueba su contenido y presentación móvil.

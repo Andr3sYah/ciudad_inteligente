@@ -16,6 +16,7 @@ export default function MapPage() {
           <Link href="/seguridad" className="hover:underline">Cifras de seguridad</Link>
           <Link href="/costo-de-vida" prefetch={false} className="hover:underline">Costo de vida</Link>
           <Link href="/ruido" prefetch={false} className="hover:underline">Ruido ambiental</Link>
+          <Link href="/datos" className="hover:underline">Fuentes y datos</Link>
         </nav>
       </header>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">

@@ -18,10 +18,30 @@ test("las pantallas públicas principales no desbordan una ventana móvil", asyn
     "/ruido",
     "/costo-de-vida",
     "/ciudades",
+    "/datos",
   ]) {
     const response = await page.goto(path);
     expect(response?.ok(), `La ruta ${path} debe cargar`).toBe(true);
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth, `${path} no debe desbordar ${width}px`).toBeLessThanOrEqual(width);
   }
+});
+
+test("el catálogo público explica la cobertura y no afirma licencias pendientes", async ({ page }) => {
+  let catalogRequests = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/api/catalog") catalogRequests += 1;
+  });
+  await page.goto("/datos");
+
+  await expect(page.getByRole("heading", { name: "Fuentes y conjuntos de datos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Proyección poblacional de comunas y corregimientos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ruido por barrios de Medellín" })).toBeVisible();
+  await expect(page.getByRole("article")).toHaveCount(5);
+  await expect(page.getByRole("link", { name: "CC BY-SA 4.0" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "ODbL 1.0" }).first()).toBeVisible();
+  await expect(page.getByText("No verificada para este conjunto")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Descargar el inventario en JSON" })).toHaveAttribute("href", "/api/catalog");
+  await expect(page.getByText("No requiere cuenta, credenciales ni conexión a Neon.")).toBeVisible();
+  expect(catalogRequests).toBe(0);
 });
