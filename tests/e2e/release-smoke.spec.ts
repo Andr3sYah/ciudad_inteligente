@@ -32,6 +32,20 @@ test("la API pública entrega las 21 zonas de referencia con su fuente y licenci
   }
 });
 
+test("la API pública presenta el catálogo sin credenciales ni Neon", { tag: "@release-smoke" }, async ({ request }) => {
+  const response = await request.get("/api/catalog");
+  await expect(response).toBeOK();
+  expect(response.headers()["cache-control"]).toContain("max-age=300");
+  expect(response.headers()["cache-control"]).toContain("s-maxage=86400");
+  const catalog = await response.json();
+  expect(catalog).toMatchObject({
+    credentialsRequired: false,
+    neonRequired: false,
+  });
+  expect(catalog.datasets).toHaveLength(5);
+  expect(catalog.datasets.find((item: { id: string }) => item.id === "medellin-noise").licenseUrl).toBeNull();
+});
+
 test("la versión pública permite consultar una ficha, exportar y leer la serie municipal", { tag: "@release-smoke" }, async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Ciudad Inteligente Colombia");

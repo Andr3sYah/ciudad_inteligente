@@ -124,3 +124,7 @@ Los mapas de Medellín y de ciudades usan controles de acercar y alejar con nomb
 ## Regresión de diseño móvil
 
 Se añadió una prueba de navegador que verifica a 375 px de ancho las rutas públicas de zonas, comparador, seguridad, ruido, costo de vida y directorio de ciudades. La prueba dirigida pasó con Chromium y un servidor local de desarrollo; no consulta fuentes externas ni requiere acceso a Neon. F9-01 sigue pendiente para las verificaciones de publicación y operación que requieren un entorno aprobado.
+
+## Catálogo público de conjuntos
+
+Se añadió `GET /api/catalog` para mostrar sin cuenta los conjuntos locales habilitados, su cobertura, licencia, corte y conteo. La respuesta no usa Neon ni credenciales y conserva caché pública de 300 segundos en navegador y 86.400 segundos en CDN. Las pruebas unitarias verifican los cinco conjuntos disponibles y sus cantidades. El ruido de Medellín conserva licencia `null` hasta completar su validación específica; el catálogo no presenta una licencia sin comprobar. El smoke público incluye la respuesta y sus TTL.
