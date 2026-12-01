@@ -109,4 +109,6 @@ La comprobación pública separa configuración ausente, sintaxis inválida y pr
 
 Las rutas públicas incluyen bloqueo de incrustación, prevención de detección MIME, política de referencias y permisos mínimos para cámara y micrófono. La geolocalización se conserva para las funciones de cercanía del mapa.
 
-La prueba release-smoke ahora comprueba esas cuatro cabeceras en respuestas reales de una página y de la API de territorios. Pasaron `npm run lint`, `npm run typecheck`, `npm test` (32 pruebas), `npm run build` y `npm run test:smoke` (3 pruebas). Esta validación local no despliega ni modifica producción; F9-01 sigue pendiente de sus demás criterios.
+## Identificación del servidor
+
+Next.js deja de enviar X-Powered-By en las respuestas públicas. El smoke release verifica la ausencia de esa cabecera junto con el caché territorial.
