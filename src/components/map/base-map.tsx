@@ -2,7 +2,7 @@
 
 import { geoJSON, type LatLngBoundsExpression } from "leaflet";
 import { useEffect } from "react";
-import { GeoJSON, MapContainer, useMap } from "react-leaflet";
+import { GeoJSON, MapContainer, ZoomControl, useMap } from "react-leaflet";
 import { medellinBounds, type TerritoryCollection } from "@/config/map";
 
 import type { MapPoint, TransportStop } from "@/config/transport";
@@ -36,8 +36,10 @@ export default function BaseMap({ data, selected, select, stops, selectedStop, s
   pickPoint: (point: MapPoint) => void;
 }) {
   return (
-    <MapContainer bounds={bounds} minZoom={10} scrollWheelZoom={false} className={pickingPoint ? "h-full w-full !cursor-crosshair" : "h-full w-full"}>
+    <MapContainer bounds={bounds} minZoom={10} scrollWheelZoom={false} zoomControl={false}
+      className={pickingPoint ? "h-full w-full !cursor-crosshair" : "h-full w-full"}>
       <OpenStreetMapTiles />
+      <ZoomControl zoomInTitle="Acercar" zoomOutTitle="Alejar" />
       <GeoJSON
         key={data.features.map(({ properties }) => properties.kind + ":" + properties.code).join(",")}
         data={data}

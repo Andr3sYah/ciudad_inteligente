@@ -116,3 +116,7 @@ Next.js deja de enviar X-Powered-By en las respuestas públicas. El smoke releas
 ## Foco visible por teclado
 
 Se unificó el indicador de foco de enlaces, botones y controles de formulario con un contorno de alto contraste. Una prueba de navegador recorre la navegación con Tab y comprueba el foco del primer enlace; se conserva el funcionamiento local sin API ni conexión a Neon. Pasaron lint, typecheck, 32 pruebas unitarias, build y las 49 pruebas de navegador con un worker. La primera ejecución paralela tuvo cinco timeouts en pruebas existentes; las cinco pasaron al repetirlas serialmente. Es una mejora parcial de accesibilidad F9-01.
+
+## Controles de zoom accesibles
+
+Los mapas de Medellín y de ciudades usan controles de acercar y alejar con nombres en español para lectores de pantalla. Las pruebas de navegador comprueban que ambos botones estén disponibles en los dos mapas; no se añaden llamadas de red, credenciales ni consultas a Neon. Pasaron ESLint, TypeScript, 32 pruebas unitarias, build de producción y las 49 pruebas de Playwright con un worker.

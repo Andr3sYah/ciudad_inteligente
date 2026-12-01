@@ -95,7 +95,8 @@ test("muestra el mapa base y el estado vacío en móvil", async ({ page }) => {
   await expect(page.getByRole("status")).toHaveText("Todavía no hay límites territoriales publicados.");
   const map = page.getByRole("region", { name: "Mapa interactivo de Medellín" });
   await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeVisible();
-  await expect(map.locator(".leaflet-control-zoom-in")).toBeVisible();
+  await expect(map.getByRole("button", { name: "Acercar" })).toBeVisible();
+  await expect(map.getByRole("button", { name: "Alejar" })).toBeVisible();
 });
 
 test("filtra por nombre y selecciona la ficha desde el polígono y el teclado", async ({ page }) => {
