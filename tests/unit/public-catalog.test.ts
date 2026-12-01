@@ -1,0 +1,31 @@
+import { expect, it } from "vitest";
+import { buildPublicCatalog } from "../../src/lib/public-catalog";
+import { GET } from "../../src/app/api/catalog/route";
+
+it("describe los conjuntos públicos disponibles sin credenciales ni Neon", () => {
+  const catalog = buildPublicCatalog();
+  expect(catalog.credentialsRequired).toBe(false);
+  expect(catalog.neonRequired).toBe(false);
+  expect(catalog.datasets.map((item) => item.id)).toEqual([
+    "population",
+    "municipal-security",
+    "medellin-noise",
+    "transport",
+    "amenities",
+  ]);
+  expect(catalog.datasets.find((item) => item.id === "population")?.records).toBe(21);
+  expect(catalog.datasets.find((item) => item.id === "municipal-security")?.records).toBe(147);
+  expect(catalog.datasets.find((item) => item.id === "medellin-noise")?.records).toBe(271);
+  expect(catalog.datasets.find((item) => item.id === "transport")?.records).toBe(47);
+  expect(catalog.datasets.find((item) => item.id === "amenities")?.records).toBe(474);
+  expect(catalog.datasets.find((item) => item.id === "medellin-noise")?.licenseUrl).toBeNull();
+});
+
+it("entrega el catálogo con caché pública compartida", async () => {
+  const response = GET();
+  expect(response.headers.get("Cache-Control")).toBe("public, max-age=300, s-maxage=86400");
+  expect(await response.json()).toMatchObject({
+    credentialsRequired: false,
+    neonRequired: false,
+  });
+});

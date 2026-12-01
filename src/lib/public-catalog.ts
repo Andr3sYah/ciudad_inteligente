@@ -1,0 +1,75 @@
+import medellinNoise from "../data/medellin-noise-2022.json";
+import securityAnnual from "../data/security-annual.json";
+import { populationReference } from "../data/population";
+import transportSnapshot from "../../public/datos/transport-osm.json";
+import amenitySnapshot from "../../public/datos/amenities-osm.json";
+
+export interface PublicCatalogItem {
+  id: "population" | "municipal-security" | "medellin-noise" | "transport" | "amenities";
+  name: string;
+  coverage: string;
+  licenseUrl: string | null;
+  sourceUrl: string;
+  records: number;
+  sourceTimestamp: string | null;
+}
+
+export interface PublicCatalog {
+  datasets: PublicCatalogItem[];
+  credentialsRequired: false;
+  neonRequired: false;
+}
+
+export function buildPublicCatalog(): PublicCatalog {
+  return {
+    credentialsRequired: false,
+    neonRequired: false,
+    datasets: [
+      {
+        id: "population",
+        name: "Proyección poblacional de comunas y corregimientos",
+        coverage: "Medellín · 16 comunas y 5 corregimientos",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://www.medellin.gov.co/giscatalogacion/srv/api/records/ec0cb4a3-5774-4eb3-8cd4-d0b4ec1c6682",
+        records: populationReference.features.length,
+        sourceTimestamp: null,
+      },
+      {
+        id: "municipal-security",
+        name: "Consolidado anual municipal de seguridad",
+        coverage: "Medellín · 2003–2023",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://medata.app.medellin.gov.co/node/16668",
+        records: securityAnnual.length,
+        sourceTimestamp: null,
+      },
+      {
+        id: "medellin-noise",
+        name: "Ruido por barrios de Medellín",
+        coverage: "Comunas y barrios · 2022",
+        licenseUrl: null,
+        sourceUrl: "https://portalarea.metropol.gov.co/ambiental/Ruido/INFORME%20MAPA%20DE%20RUIDO%202022%20-%20%20MEDELLIN.pdf",
+        records: medellinNoise.length,
+        sourceTimestamp: null,
+      },
+      {
+        id: "transport",
+        name: "Paradas de transporte de OpenStreetMap",
+        coverage: "Medellín · Metro, Metrocable y tranvía",
+        licenseUrl: transportSnapshot.license,
+        sourceUrl: "https://www.openstreetmap.org/copyright",
+        records: transportSnapshot.stops.length,
+        sourceTimestamp: transportSnapshot.sourceTimestamp,
+      },
+      {
+        id: "amenities",
+        name: "Bibliotecas y parques de OpenStreetMap",
+        coverage: "Medellín · puntos nombrados",
+        licenseUrl: amenitySnapshot.license,
+        sourceUrl: "https://www.openstreetmap.org/copyright",
+        records: amenitySnapshot.points.length,
+        sourceTimestamp: amenitySnapshot.sourceTimestamp,
+      },
+    ],
+  };
+}

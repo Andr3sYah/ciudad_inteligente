@@ -46,6 +46,8 @@ La primera versión pública cubre 16 comunas y 5 corregimientos. Incluye mapa, 
 - [ ] Verificar que el commit a publicar tenga CI en verde, incluida la comprobación pública, el build y Playwright.
 - [ ] Tras autorizar el despliegue, comprobar en la URL de Vercel que el inicio abre una ficha, el mapa carga sus capas, el comparador descarga el CSV y la página de seguridad muestra la serie municipal.
 
+`GET /api/catalog` publica un inventario breve de los conjuntos locales habilitados, sus licencias, cobertura y cantidad de registros. No usa Neon ni solicita credenciales. La respuesta conserva caché de navegador por 300 segundos y caché compartida por 86.400 segundos.
+
 La prueba de humo se ejecuta con `npm run test:smoke` después de `npm run build`. Para verificar una publicación, define `SMOKE_BASE_URL` con el origen HTTPS de Vercel y ejecuta el mismo comando. Con esa variable, Playwright usa la URL indicada y ejecuta únicamente la prueba de humo.
 
 El smoke test también comprueba las cabeceras públicas de seguridad en una página y en la API de territorios.
