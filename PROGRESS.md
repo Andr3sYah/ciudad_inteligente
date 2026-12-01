@@ -132,3 +132,7 @@ Se añadió `GET /api/catalog` para mostrar sin cuenta los conjuntos locales hab
 ## Vista pública del catálogo
 
 La ruta `/datos` presenta el catálogo existente como una página estática, enlazada desde la navegación del mapa. Expone cobertura, cantidad, corte disponible, procedencia y licencia verificada, y distingue el ruido de Medellín como pendiente de validación de licencia. Se genera desde los datos locales, sin solicitar la API ni invocar funciones de servidor o Neon por visita; el tráfico estático sigue sujeto al límite de transferencia de Vercel. Playwright comprueba su contenido y presentación móvil.
+
+## Descubrimiento público
+
+Se añadieron `/robots.txt` y `/sitemap.xml` para los recursos públicos y las fichas de ciudad. Ambos conservan caché de navegador por 300 segundos y caché compartida por 86.400 segundos, sin claves, Neon ni fuentes externas en tiempo de ejecución.

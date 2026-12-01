@@ -86,3 +86,7 @@ La consulta pública no requiere API key ni conexión a Neon. El endpoint del pr
 ## Catálogo público de conjuntos locales
 
 La página `/datos` presenta los cinco conjuntos locales expuestos por `GET /api/catalog`, con cobertura, cantidad de registros, fecha de corte disponible, fuente y enlace de licencia cuando está verificada. La página se genera estáticamente desde los archivos versionados: no consulta Neon ni fuentes externas al atender una visita. El conjunto de ruido de Medellín se muestra con licencia pendiente de verificación; no se atribuye una licencia hasta confirmar el permiso aplicable.
+
+## Descubrimiento público de páginas
+
+Las rutas `/robots.txt` y `/sitemap.xml` indican a los rastreadores las páginas públicas y las fichas de ciudad incluidas en el directorio. `/api/` se excluye del rastreo mediante `robots.txt`; ambos recursos conservan caché pública sin API keys, Neon ni solicitudes externas.

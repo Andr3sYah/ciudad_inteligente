@@ -54,6 +54,8 @@ La prueba de humo se ejecuta con `npm run test:smoke` después de `npm run build
 
 El smoke test también comprueba las cabeceras públicas de seguridad en una página y en la API de territorios.
 
+Las rutas `/robots.txt` y `/sitemap.xml` facilitan el descubrimiento público de las páginas locales y de las fichas de ciudad. Se sirven con caché compartida de 300 segundos en navegador y 86.400 segundos en CDN, sin variables ni consultas de base de datos.
+
 La cobertura de barrios y veredas depende de validar la licencia vectorial. El [plan original](PLAN.md) registra la ampliación de cobertura y los indicadores adicionales pendientes.
 
 Si se incorpora Neon a la publicación:
