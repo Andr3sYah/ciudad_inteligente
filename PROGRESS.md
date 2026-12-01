@@ -18,6 +18,7 @@ Vercel queda en espera hasta revisar las variables y aprobar el despliegue. Se d
 
 - F3-00 completada. Se añadió /mapa con Leaflet, React Leaflet y OpenStreetMap. Busca por nombre, filtra por tipo y muestra fichas y fuentes para registros publicables.
 - F2-03 y F3-01 conservan el bloqueo de licencia vectorial. El mapa base permanece disponible cuando el catálogo no devuelve límites publicados.
+- La revisión de licencia no pudo vincular los metadatos CC BY-SA de los PDF de 2023 con las capas vectoriales CartografiaBase 9/10, cuyos metadatos no declaran licencia ni linaje y cuyos datos consultados corresponden a 2014. La circular de 2026 no confirma por sí sola que esas capas estén cubiertas ni que no aplique la excepción de terceros. DANE–Medellín CC BY-SA cubre solo las 16 comunas y 5 corregimientos; OSM no quedó verificado para cobertura completa de barrios y veredas. No se importó ni publicó geometría nueva; F2-03/F3-01 siguen bloqueadas. Evidencia y límites en [DATA_SOURCES.md](docs/DATA_SOURCES.md).
 - La API pasó una prueba real con PostGIS aislado. De tres geometrías de prueba, se devolvió únicamente la publicada con licencia. Pasaron ESLint, TypeScript, 4 pruebas de Vitest, 3 pruebas de Playwright y el build de producción.
 - Despliegue de Vercel en espera. Se mantiene la lista de variables y verificaciones de producción del README.
 
