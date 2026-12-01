@@ -141,6 +141,12 @@ La prueba de humo valida los tipos de contenido y comprueba que las ubicaciones 
 
 ## Límite de respuesta para ruido de Bogotá
 
-Las consultas al servicio oficial del ruido solicitan como máximo dos entidades por capa y rechazan respuestas que superen el límite. Así se acota el procesamiento de puntos de borde sin cambiar la banda publicada ni añadir datos, llamadas a Neon o variables. La prueba unitaria verifica el límite en ambas jornadas y el estado no cacheable ante respuestas excesivas.
+Las consultas al servicio oficial del ruido solicitan como máximo dos entidades por capa y rechazan respuestas que superen el límite. Así se acota el procesamiento de puntos de borde sin cambiar la banda publicada ni añadir datos, llamadas a Neon o variables. Las pruebas verifican el límite en ambas jornadas y el tratamiento breve de respuestas no disponibles.
 
 Pasaron las siete pruebas focalizadas, ESLint para la ruta y el test, TypeScript y el build de producción. La comprobación acotada del endpoint oficial con `resultRecordCount=2` agotó el timeout de 15 segundos; queda pendiente confirmar en vivo que el proveedor aplique ese parámetro.
+
+## Reintentos acotados del ruido de Bogotá
+
+Las respuestas temporalmente no disponibles del servicio reciben caché pública de 60 segundos en navegador y 300 segundos en CDN. Esto reduce reintentos iguales durante una interrupción sin cambiar la retención de resultados completos ni consultar Neon.
+
+Pasaron las siete pruebas focalizadas, ESLint, TypeScript y el build de producción.

@@ -31,12 +31,12 @@ it("cachea sin consultar el origen cuando el punto está fuera de Bogotá", asyn
   });
 });
 
-it("evita cachear una caída parcial del servicio oficial", async () => {
+it("cachea brevemente una caída parcial del servicio oficial", async () => {
   const fetch = vi.fn(async () => Response.json({ features: [] }))
     .mockRejectedValueOnce(new Error("Servicio no disponible"));
   vi.stubGlobal("fetch", fetch);
   const response = await GET(new Request(point));
-  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(response.headers.get("Cache-Control")).toBe("public, max-age=60, s-maxage=300");
   expect(await response.json()).toEqual({ day: { status: "unavailable" }, night: { status: "outside" } });
 });
 
@@ -63,7 +63,7 @@ it.each([
   });
 });
 
-it("no usa ni cachea respuestas con más de dos entidades por capa", async () => {
+it("rechaza y cachea brevemente respuestas con más de dos entidades por capa", async () => {
   const fetch = vi.fn(async () => Response.json({
     features: [
       { attributes: { rango: "60.1 a 65" } },
@@ -74,7 +74,7 @@ it("no usa ni cachea respuestas con más de dos entidades por capa", async () =>
   vi.stubGlobal("fetch", fetch);
   const response = await GET(new Request(point));
 
-  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(response.headers.get("Cache-Control")).toBe("public, max-age=60, s-maxage=300");
   expect(await response.json()).toEqual({
     day: { status: "unavailable" },
     night: { status: "unavailable" },
@@ -88,7 +88,7 @@ it("no publica una banda fuera de las clases documentadas", async () => {
   vi.stubGlobal("fetch", fetch);
   const response = await GET(new Request(point));
 
-  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(response.headers.get("Cache-Control")).toBe("public, max-age=60, s-maxage=300");
   expect(await response.json()).toEqual({
     day: { status: "available", label: "Más de 80" },
     night: { status: "unavailable" },

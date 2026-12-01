@@ -58,7 +58,7 @@ export async function GET(request: Request) {
     findBand(schedule === "dominical" ? 2 : 3, lat, lon),
   ]);
   const cacheControl = day.status === "unavailable" || night.status === "unavailable"
-    ? "no-store"
+    ? "public, max-age=60, s-maxage=300"
     : "public, max-age=300, s-maxage=86400";
   return Response.json({ day, night }, { headers: { "Cache-Control": cacheControl } });
 }
