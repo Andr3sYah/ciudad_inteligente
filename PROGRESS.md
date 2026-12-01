@@ -120,3 +120,7 @@ Se unificó el indicador de foco de enlaces, botones y controles de formulario c
 ## Controles de zoom accesibles
 
 Los mapas de Medellín y de ciudades usan controles de acercar y alejar con nombres en español para lectores de pantalla. Las pruebas de navegador comprueban que ambos botones estén disponibles en los dos mapas; no se añaden llamadas de red, credenciales ni consultas a Neon. Pasaron ESLint, TypeScript, 32 pruebas unitarias, build de producción y las 49 pruebas de Playwright con un worker.
+
+## Regresión de diseño móvil
+
+Se añadió una prueba de navegador que verifica a 375 px de ancho las rutas públicas de zonas, comparador, seguridad, ruido, costo de vida y directorio de ciudades. La prueba dirigida pasó con Chromium y un servidor local de desarrollo; no consulta fuentes externas ni requiere acceso a Neon. F9-01 sigue pendiente para las verificaciones de publicación y operación que requieren un entorno aprobado.
